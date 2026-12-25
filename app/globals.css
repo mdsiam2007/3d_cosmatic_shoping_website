@@ -1622,3 +1622,111 @@ header.scrolled{background:rgba(253,234,240,.94)}
 
 .act-copy.center h2{font-size:clamp(34px,4.2vw,56px)}
 .act-copy.center p{margin:12px auto 18px}
+
+/* ================= MOBILE FIX PASS (2026-12-25 night, Md screenshot) =================
+   Root cause of "black stage": act gradients ended near-black (#2B0614/#12041A)
+   and on a portrait phone the lit centre hides behind the product, so the
+   visible stage read as solid black at landing. Gradients now stay clearly
+   burgundy/plum at every stop; vignette lightened. Palette per Md reference:
+   deep burgundy stage + gold CTA/accents + blush header/nav/commerce. */
+.act1 .act-bg{background:radial-gradient(120% 90% at 50% 36%,#B12A54 0%,#7A1E42 46%,#4B0E26 100%)}
+.act1 .act-bg::after{background:radial-gradient(85% 70% at 50% 42%,rgba(232,195,122,.38),rgba(231,84,128,.18) 55%,transparent 72%);opacity:calc(.45 + var(--p,0)*.55)}
+.act3 .act-bg{background:radial-gradient(120% 90% at 50% 36%,#6E2158 0%,#42143E 50%,#2A0A2E 100%)}
+.act3 .act-bg::after{opacity:calc(.5 + var(--p,0)*.5)}
+.act2 .act-bg{background:radial-gradient(120% 90% at 50% 38%,#FFF9F1 0%,#FBE7D2 52%,#EFC9A8 100%)}
+.act4 .act-bg{background:radial-gradient(120% 95% at 50% 40%,#FDEAF0 0%,#F3C3D2 55%,#D98CA8 100%)}
+.act-vignette{background:radial-gradient(80% 80% at 50% 48%,transparent 62%,rgba(43,6,20,.26) 100%);opacity:.5}
+.act.glow .act-vignette{opacity:.85}
+.act1 .act-word{color:rgba(255,214,228,.22)}
+.act3 .act-word{color:rgba(232,195,122,.22)}
+
+/* fluid typography: auto-adjusts with screen width (350/390/430/desktop) */
+:root{
+  --fs-h2:clamp(26px,7.2vw,58px);
+  --fs-act-h:clamp(30px,8.6vw,76px);
+  --fs-lede:clamp(13.5px,3.6vw,16.5px);
+  --fs-btn:clamp(13px,3.4vw,15px);
+  --fs-micro:clamp(9px,2.4vw,11px);
+  --fs-card-h:clamp(16px,4.4vw,19.5px);
+}
+h2{font-size:var(--fs-h2)}
+.lede{font-size:var(--fs-lede)}
+.btn{font-size:var(--fs-btn);padding:clamp(11px,3vw,15px) clamp(18px,5vw,28px);min-height:clamp(44px,11vw,50px)}
+.eyebrow{font-size:var(--fs-micro)}
+.act-copy h2{font-size:var(--fs-act-h)}
+.act-copy.center h2{font-size:clamp(26px,6.4vw,56px)}
+.act-copy p{font-size:var(--fs-lede)}
+.act-micro{font-size:var(--fs-micro)}
+.act-claims span{font-size:clamp(15px,4.4vw,30px)}
+.act-label{font-size:clamp(9.5px,2.6vw,12px)}
+.card h3{font-size:var(--fs-card-h)}
+.cat h3{font-size:clamp(22px,6vw,32px)}
+.offer h3{font-size:clamp(24px,6.4vw,34px)}
+.mq span{font-size:clamp(20px,5.6vw,42px)}
+.logo{font-size:clamp(17px,4.8vw,23px)}
+.act-pop h3{font-size:clamp(19px,5vw,24px)}
+@media(max-width:820px){
+  .act-copy{bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:min(88vw,430px);left:clamp(14px,4.5vw,24px)}
+  .act-copy h2{font-size:clamp(28px,8.4vw,40px)}
+  .act-copy.center{left:50%;max-width:min(92vw,430px);padding:16px 20px 18px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .act-copy p{font-size:clamp(13px,3.5vw,14.5px);margin:10px 0 16px;max-width:92%}
+  .act-claims{right:14px;top:22%}
+  .act-micro{top:calc(var(--head-h) + 12px)}
+}
+
+/* extra animations — transform/opacity only, no filter/backdrop over scroll */
+@keyframes actCopyIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes actEmIn{from{opacity:0;transform:translateY(14px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+.act.landing .act-copy h2{animation:actCopyIn .8s cubic-bezier(.16,.84,.24,1) both}
+.act.landing .act-copy h2 em{display:inline-block;animation:actEmIn .9s cubic-bezier(.16,.84,.24,1) .18s both}
+.act.landing .act-copy p{animation:actCopyIn .8s cubic-bezier(.16,.84,.24,1) .28s both}
+.act.landing .act-copy .btn{animation:actCopyIn .8s cubic-bezier(.16,.84,.24,1) .42s both}
+@keyframes pearlDrift{0%,100%{margin-top:0}50%{margin-top:-14px}}
+.act-pearls span{animation:pearlDrift 5.5s ease-in-out infinite}
+.act-pearls span:nth-child(2){animation-duration:7s;animation-delay:-2s}
+.act-pearls span:nth-child(3){animation-duration:6.2s;animation-delay:-1s}
+.act-pearls span:nth-child(4){animation-duration:8s;animation-delay:-3s}
+.act-pearls span:nth-child(5){animation-duration:5s;animation-delay:-.6s}
+.act-cta{position:relative;overflow:hidden}
+.act-cta::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+.act.landing .act-cta::after{animation:ctaShine 2.8s ease-in-out .9s infinite}
+@keyframes ctaShine{0%{left:-60%}45%,100%{left:125%}}
+.act-cta:hover{transform:translateY(-2px) scale(1.02)}
+/* commerce stagger reveal (existing .cine-pre/.in-view from effects.ts) */
+.cine-on .card.cine-pre,.cine-on .cat.cine-pre,.cine-on .offer.cine-pre,.cine-on .review-card.cine-pre{
+  transition:opacity .8s cubic-bezier(.16,.84,.24,1),transform .8s cubic-bezier(.16,.84,.24,1)}
+.cine-on .grid>.cine-pre:nth-child(2){transition-delay:.07s}
+.cine-on .grid>.cine-pre:nth-child(3){transition-delay:.14s}
+.cine-on .grid>.cine-pre:nth-child(4){transition-delay:.21s}
+.cine-on .grid>.cine-pre:nth-child(5){transition-delay:.28s}
+.cine-on .grid>.cine-pre:nth-child(6){transition-delay:.35s}
+.card{transition:transform .5s cubic-bezier(.16,.84,.24,1),box-shadow .5s}
+.card:hover{transform:translateY(-6px)}
+/* act4 sparkle burst on landing */
+.act-sparkles{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
+.act4.landing .act-sparkles{opacity:1}
+.act-sparkles span{position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle,#FFF6DE 0 30%,var(--gold-2) 60%,transparent 75%);opacity:0}
+.act4.landing .act-sparkles span{animation:sparkBurst 1.6s cubic-bezier(.16,.84,.24,1) both}
+.act-sparkles span:nth-child(1){left:38%;top:34%;--sx:-70px;--sy:-90px}
+.act-sparkles span:nth-child(2){left:52%;top:28%;--sx:20px;--sy:-120px;animation-delay:.08s!important}
+.act-sparkles span:nth-child(3){left:63%;top:36%;--sx:85px;--sy:-70px;animation-delay:.16s!important}
+.act-sparkles span:nth-child(4){left:44%;top:48%;--sx:-95px;--sy:10px;animation-delay:.12s!important}
+.act-sparkles span:nth-child(5){left:60%;top:52%;--sx:100px;--sy:25px;animation-delay:.2s!important}
+.act-sparkles span:nth-child(6){left:50%;top:60%;--sx:-15px;--sy:95px;animation-delay:.24s!important}
+@keyframes sparkBurst{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}
+  100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){
+  .act.landing .act-copy h2,.act.landing .act-copy h2 em,.act.landing .act-copy p,
+  .act.landing .act-copy .btn,.act-pearls span,.act.landing .act-cta::after,
+  .act4.landing .act-sparkles span{animation:none!important}
+}
+@media(max-width:820px){
+  .act-label{letter-spacing:.12em;gap:6px}
+  .act-label-line{width:20px}
+  .act-label.r{transform:translateX(-14px)}
+  .act-label.l{transform:translateX(-86%)}
+  .act-claims{max-width:48vw}
+  .act-claims span{white-space:normal;line-height:1.25}
+}

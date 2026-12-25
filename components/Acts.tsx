@@ -93,12 +93,14 @@ function Act({ cfg }: { cfg: ActCfg }) {
       if (!img || dead) return;
       const W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
-      // fit-height: product fills the stage vertically, gradient fills sides;
-      // slight inset so the product top clears the sticky header
-      const dh = H * 0.905;
-      const scale = dh / img.naturalHeight;
-      const w = img.naturalWidth * scale;
-      ctx.drawImage(img, (W - w) / 2, H * 0.082, w, dh);
+      // fit-height on desktop; on portrait phones cap the width too, so the
+      // product is not cropped to a giant slice and the gradient shows
+      const portrait = W < H;
+      const dh = H * (portrait ? 0.78 : 0.905);
+      let scale = dh / img.naturalHeight;
+      if (portrait) scale = Math.min(scale, (W * 1.45) / img.naturalWidth);
+      const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+      ctx.drawImage(img, (W - w) / 2, portrait ? H * 0.06 : H * 0.082, w, h);
       cur = fi;
     };
     // Preload + decode every frame ahead of the scrub (6 at a time), so
@@ -215,6 +217,11 @@ function Act({ cfg }: { cfg: ActCfg }) {
         <div className="act-pearls" aria-hidden="true">
           <span /><span /><span /><span /><span />
         </div>
+        {cfg.id === "act4" && (
+          <div className="act-sparkles" aria-hidden="true">
+            <span /><span /><span /><span /><span /><span />
+          </div>
+        )}
         <p className="act-micro act-micro-l">{cfg.micro}</p>
         <p className="act-micro act-micro-r">Scroll to play ↓</p>
 
