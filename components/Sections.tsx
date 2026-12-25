@@ -1,9 +1,7 @@
 // Categories, bestsellers, offers, serum film, shade finder, just dropped,
 // quote, insider, FAQ, bag finale.
-import SequenceCanvas from "@/components/SequenceCanvas";
-import { SERUM_SEQUENCE, BAG_SEQUENCE, USE_SERUM_SEQUENCE, USE_BAG_SEQUENCE } from "@/lib/assets";
 // Markup ported from the original single-file build; behaviour lives in lib/effects.ts.
-export default function Sections() {
+export function CommerceA() {
   return (
     <>
       <section className="sec" id="categories">
@@ -34,6 +32,12 @@ export default function Sections() {
       </section>
 
 
+    </>
+  );
+}
+export function CommerceB() {
+  return (
+    <>
       <section className="sec" id="offers">
         <div className="wrap">
           <div className="offers-head rv">
@@ -49,22 +53,6 @@ export default function Sections() {
 
 
 
-      <section className="sec seq-sec" id="serumFilm" data-seq-section aria-label="Serum dropper film">
-        <div className="wrap seq-grid">
-          <div className="rv">
-            <p className="eyebrow">Skin first</p>
-            <h2 style={{margin:"14px 0 16px"}}>One drop,<br /><em>lit from within</em></h2>
-            <p className="lede">Vitamin C + Hyaluronic Acid in the Lumiere Brightening Renewal Serum — scroll and watch the drop fall in slow motion.</p>
-            <div className="seq-benefits">
-              <span>Brightens</span><span>Deep hydration</span><span>Vitamin C + HA</span>
-            </div>
-            <a className="btn btn-solid magnetic" href="#bestsellers">Shop Skincare <span className="arr">→</span></a>
-          </div>
-          <SequenceCanvas desktopDir={SERUM_SEQUENCE.desktopDir} mobileDir={SERUM_SEQUENCE.mobileDir}
-            frames={SERUM_SEQUENCE.frames} enabled={USE_SERUM_SEQUENCE} poster="/assets/cutouts/serum.png"
-            className="seq-serum" label="Serum dropper slow-motion film" />
-        </div>
-      </section>
 
       <section id="shadeSec">
         <div className="wrap">
@@ -86,6 +74,25 @@ export default function Sections() {
         </div>
       </section>
 
+
+    </>
+  );
+}
+export function CommerceC() {
+  return (
+    <>
+      <section className="reviews" id="reviews">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <div><p className="eyebrow">Loved out loud</p><h2>Reviews from<br /><em>the vanity</em></h2></div>
+          </div>
+          <div className="review-grid">
+            <article className="review-card rv"><span className="stars">★★★★★</span><p>“The lipstick glides on like silk and the shade is exactly my lips, but better. I have repurchased three times.”</p><b>Priya S.</b><span>Verified buyer · Pillow Talk</span></article>
+            <article className="review-card rv"><span className="stars">★★★★★</span><p>“One drop every morning and my skin looks lit from within. The glow is real, not glitter.”</p><b>Farhana R.</b><span>Verified buyer · Lumiere Serum</span></article>
+            <article className="review-card rv"><span className="stars">★★★★★</span><p>“The compact blurs everything and survives a full Dhaka day. No flashback in photos either.”</p><b>Nusrat J.</b><span>Verified buyer · Silk Ivory</span></article>
+          </div>
+        </div>
+      </section>
 
       <section className="sec" id="dropped">
         <div className="wrap">
@@ -162,19 +169,6 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="sec seq-sec bag-finale" id="bagFinale" data-seq-section aria-label="Shopping bag finale">
-        <div className="wrap seq-grid">
-          <div className="rv">
-            <p className="eyebrow">The finale</p>
-            <h2 style={{margin:"14px 0 16px"}}>Your beauty,<br /><em>beautifully packed</em></h2>
-            <p className="lede">Free shipping over $75. Gift wrap included. Scroll — your icons pack themselves into the striped bag.</p>
-            <a className="btn btn-solid magnetic" href="#bestsellers">Check Out <span className="arr">→</span></a>
-          </div>
-          <SequenceCanvas desktopDir={BAG_SEQUENCE.desktopDir} mobileDir={BAG_SEQUENCE.mobileDir}
-            frames={BAG_SEQUENCE.frames} enabled={USE_BAG_SEQUENCE} poster="/assets/extracted/img-1375abcaf127.webp"
-            className="seq-bag" label="Products packing into the striped shopping bag" />
-        </div>
-      </section>
     </>
   );
 }

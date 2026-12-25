@@ -44,7 +44,7 @@ $$("[data-toast]").forEach(function(el){ el.addEventListener("click", function()
 (function(){
   var title = $("#heroTitle");
   var words = ["Beauty","without"];
-  title.innerHTML = words.map(function(w,i){
+  if(title) title.innerHTML = words.map(function(w,i){
     return '<span class="w"><span style="transition-delay:'+(0.15+i*0.14)+'s">'+w+'</span></span>';
   }).join(" ") + '<br><span class="w"><span style="transition-delay:.45s"><em>compromise</em></span></span>';
   var pct = 0, fill = $("#loadFill"), label = $("#loadPct"), loader = $("#loader");
@@ -63,6 +63,7 @@ $$("[data-toast]").forEach(function(el){ el.addEventListener("click", function()
 /* ============ pearls & bubbles ============ */
 (function(){
   var host = $("#pearls"), html = "";
+  if(!host) return;
   var pearls = [[30,66,15],[52,84,11],[70,58,13],[88,80,10],[60,18,11],[94,34,12]];
   pearls.forEach(function(p,i){
     html += '<span class="pearl" data-depth="'+(10+i*3)+'" style="left:'+p[0]+'%;bottom:'+p[1]+'%;width:'+p[2]+'px;height:'+p[2]+'px;--d:'+(6+i)+'s"></span>';
@@ -222,16 +223,18 @@ function getHeroGeom(){
 }
 window.addEventListener("resize", function(){ heroGeom=null; });
 window.addEventListener("load", function(){ heroGeom=null; });
-if(window.matchMedia("(pointer:fine)").matches && !reduced){
-  $("#hero").addEventListener("mousemove", function(e){
+var heroEl = $("#hero");
+if(heroEl && window.matchMedia("(pointer:fine)").matches && !reduced){
+  heroEl.addEventListener("mousemove", function(e){
     if(document.querySelector(".hot.sel")){ tiltX=0; tiltY=0; return; } /* pinned detail stays put */
     if(hoverHot) return; /* product under cursor stays put */
     tiltY = (e.clientX/window.innerWidth - .5) * 4;
     tiltX = -(e.clientY/window.innerHeight - .5) * 3;
   });
-  $("#hero").addEventListener("mouseleave", function(){ tiltX=0; tiltY=0; });
+  heroEl.addEventListener("mouseleave", function(){ tiltX=0; tiltY=0; });
 }
 function heroFrame(){
+  if(!heroWrap) return;
   var y = window.scrollY;
   scrollVel = scrollVel*0.9 + (y-lastY)*0.1; lastY = y;
   var g = getHeroGeom(), vh = window.innerHeight;
@@ -846,6 +849,7 @@ $("#checkoutBtn").addEventListener("click", function(){
 
 /* ============ quick-view modal ============ */
 var modal = $("#modal"), modalOpen = false, current = null, currentShade = null, qty = 1, lastFocus = null;
+(window as any).__addToBag = addToBag;
 const openModal = (window as any).__openModal = function openModal(id, sourceEl){
   var p = PRODUCTS[id]; if(!p) return;
   current = p; qty = 1; $("#qVal").textContent = "1";
@@ -994,7 +998,7 @@ $("#newsForm").addEventListener("submit", function(e){
 
   /* ---------- chapter rail ---------- */
   var CHAPTERS=[
-    ["Hero","top"],["Showcase","showcase"],["Categories","categories"],
+    ["Lipstick","act1"],["Categories","categories"],["Compact","act2"],["Serum","act3"],["The Bag","act4"],
     ["Bestsellers","bestsellers"],["Offers","offers"],["Shade Finder","shadeSec"],
     ["Just Dropped","dropped"],["Insider","insider"],["FAQ","faq"]
   ];
@@ -1161,12 +1165,13 @@ $("#newsForm").addEventListener("submit", function(e){
       if(window.__glideTo) window.__glideTo(top+span*(0.63+i*0.095), true); else window.scrollTo(0, top+span*(0.63+i*0.095));
     });
   });
-  $("#filmAdd").addEventListener("click",function(e){
+  var filmAddEl=$("#filmAdd"); if(filmAddEl) filmAddEl.addEventListener("click",function(e){
     addToBag("lipstick",1,e.currentTarget,SHADES[filmShadeIdx].name,$("#filmProduct"));
   });
-  $("#filmQuick").addEventListener("click",function(e){ openModal("lipstick",e.currentTarget); });
+  var filmQuickEl=$("#filmQuick"); if(filmQuickEl) filmQuickEl.addEventListener("click",function(e){ openModal("lipstick",e.currentTarget); });
 
   function renderFilm(p,time){
+    if(!filmProduct) return;
     var vw=window.innerWidth;
     var reveal=easeIO(seg(p,0.02,0.24));
     var explode=easeIO(seg(p,0.27,0.5))*(1-easeIO(seg(p,0.58,0.78)));
