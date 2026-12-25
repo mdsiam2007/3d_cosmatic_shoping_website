@@ -21,7 +21,7 @@ export const SHOWCASE_SEQUENCE = {
   mobileDir: "/sequences/showcase-m/frame_",
   frames: 96,
 } as const;
-export const USE_SHOWCASE_SEQUENCE = false; // flip when frames land
+export const USE_SHOWCASE_SEQUENCE = true; // Flow showcase-exploded.mp4 frames landed
 
 // Hero v2 sequence (live assets, already in place)
 export const HERO_SEQUENCE = {

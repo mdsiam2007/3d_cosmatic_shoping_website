@@ -1442,3 +1442,5 @@ header.scrolled{background:rgba(253,234,240,.94)}
 @media(max-width:820px){.hero-copy .eyebrow{letter-spacing:.18em}.hot[data-hot="serum"]{left:1%!important;width:40px;height:118px}}
 .hot[data-hot="serum"]{left:-90%!important}
 @media(max-width:820px){.hot[data-hot="serum"]{left:1%!important}}
+.film-stage:has(.seq-live) .film-product{opacity:0;pointer-events:none}
+.seq-showcase{inset:4% 3%}
