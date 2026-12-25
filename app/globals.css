@@ -1472,3 +1472,51 @@ header.scrolled{background:rgba(253,234,240,.94)}
   .hot[data-hot="perfume"]{bottom:66%!important}
   .hero-seq{top:62%}
 }
+
+/* ============================================================
+   TRANSPARENT HERO PASS (2026-12-25, Md diagnosis)
+   Frames are alpha WebP: ONE blush gradient, no silk rectangle.
+   SEPHORA text only during callout stage (GSAP opacity).
+   Hover = alpha silhouette only; no ring blob, no cursor ring.
+   ============================================================ */
+#cursor{display:none!important}
+.hero-seq canvas{-webkit-mask-image:none;mask-image:none;border-radius:0;
+  filter:drop-shadow(0 34px 30px rgba(94,18,48,.30))}
+.hero-seq::before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.75),rgba(249,205,220,.38) 55%,transparent 72%);
+  filter:blur(10px)}
+.hero-bgtext{opacity:0}
+/* entry: transparent lipstick only, tall */
+.entry-lip{width:auto;height:min(70svh,640px);aspect-ratio:auto;object-fit:contain;bottom:17%;
+  -webkit-mask-image:none;mask-image:none;
+  filter:drop-shadow(0 40px 34px rgba(0,0,0,.5))}
+@media(max-width:820px){.entry-lip{height:min(64svh,560px);bottom:19%}}
+/* hover strictly via alpha hit-test class, never box :hover */
+.hot .ring{display:none!important}
+.hot:hover .ph{transform:none}
+.hot:hover .ph img{filter:drop-shadow(0 20px 16px rgba(122,30,66,.32))}
+.hot:hover .tip{opacity:0;visibility:hidden}
+.hot.hover{z-index:30!important}
+.hot.hover .ph,.hot:focus-visible .ph,.hot.sel .ph{transform:translateY(-11px) scale(1.05)}
+.hot.hover .ph img,.hot:focus-visible .ph img,.hot.sel .ph img{
+  filter:drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(231,84,128,.7))
+         drop-shadow(0 26px 20px rgba(122,30,66,.38)) brightness(1.06) saturate(1.05)}
+.hot.hover .tip,.hot:focus-visible .tip,.hot.sel .tip{opacity:1;visibility:visible;transition-delay:0s}
+/* tooltip clamped/flipped by JS (--tip-x), never clipped */
+.tip{transform:translate(calc(-50% + var(--tip-x,0px)),10px) scale(.94)}
+.hot.hover .tip,.hot:focus-visible .tip,.hot.sel .tip{transform:translate(calc(-50% + var(--tip-x,0px)),0) scale(1)}
+/* trio balanced, serum fully inside hero */
+.hot[data-hot="serum"]{left:-97%!important;bottom:25%!important;width:64px;height:188px}
+.hot[data-hot="perfume"]{width:108px;height:204px;right:1%!important;bottom:36%!important}
+.hot[data-hot="compact"]{width:136px;height:198px;right:3%!important;bottom:11%!important}
+@media(max-width:820px){
+  .hot[data-hot="serum"]{left:2%!important;bottom:40%!important;width:48px;height:140px}
+  .hot[data-hot="perfume"]{width:60px;height:114px;right:2%!important;bottom:54%!important}
+  .hot[data-hot="compact"]{width:80px;height:116px;right:3%!important;bottom:38%!important}
+}
+
+.hot .ph img{-webkit-box-reflect:none}
+
+.tip{width:196px;padding:14px 15px}
+.tip .tn{font-size:17px}

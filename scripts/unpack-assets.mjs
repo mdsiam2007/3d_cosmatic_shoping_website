@@ -1,19 +1,25 @@
 // Binary assets ship as base64 text chunks (assets-b64/) because the GitHub
 // connector push is UTF-8 text only. prebuild restores them into public/.
+// Line format: path<TAB>offset<TAB>base64-segment (legacy path<TAB>base64 also read).
 import fs from "node:fs";
 import path from "node:path";
 const dir = "assets-b64";
 if (!fs.existsSync(dir)) process.exit(0);
-let n = 0;
+const parts = new Map();
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".txt")).sort()) {
   for (const line of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
     if (!line.trim()) continue;
-    const tab = line.indexOf("\t");
-    const rel = line.slice(0, tab);
-    const dest = path.join("public", rel);
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, Buffer.from(line.slice(tab + 1), "base64"));
-    n++;
+    const seg = line.split("\t");
+    const rel = seg[0];
+    const off = seg.length > 2 ? Number(seg[1]) : 0;
+    const data = seg.length > 2 ? seg[2] : seg[1];
+    if (!parts.has(rel)) parts.set(rel, []);
+    parts.get(rel).push([off, data]);
   }
 }
-console.log(`unpacked ${n} binary assets into public/`);
+for (const [rel, segs] of parts) {
+  const dest = path.join("public", rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, Buffer.from(segs.sort((a, b) => a[0] - b[0]).map((s) => s[1]).join(""), "base64"));
+}
+console.log(`unpacked ${parts.size} binary assets into public/`);

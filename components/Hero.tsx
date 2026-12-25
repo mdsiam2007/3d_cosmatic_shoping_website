@@ -47,6 +47,7 @@ export default function Hero() {
         }
       }
       if (!img || dead) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       cur = i;
     };
@@ -90,7 +91,7 @@ export default function Hero() {
         const serum = q('.hot[data-hot="serum"]'), perfume = q('.hot[data-hot="perfume"]'),
               compact = q('.hot[data-hot="compact"]');
         const play = { f: 0 };
-        gsap.set(".hero-bgtext", { xPercent: -50, yPercent: -50, x: 0, scale: 1, opacity: 0.95 });
+        gsap.set(".hero-bgtext", { xPercent: -50, yPercent: -50, x: 0, scale: 1, opacity: 0 });
         gsap.set(seqEl, { xPercent: -50, yPercent: -50, x: () => window.innerWidth * (mob ? 0.02 : 0.055), scale: mob ? 1.0 : 1.0, rotateZ: 0, rotateY: 0, transformPerspective: 1200 });
         gsap.set([serum, perfume, compact], { scale: 0.92, opacity: 0.96 });
         const tl = gsap.timeline({
@@ -99,8 +100,8 @@ export default function Hero() {
         });
         tl.to(play, { f: 10, duration: 0.4, onUpdate: () => draw(play.f) }, 0)
           .to([serum, perfume, compact], { y: -14, duration: 0.55 }, 0)
-          .to(".hero-bgtext", { x: () => -window.innerWidth * 0.035, scale: 1.05, opacity: 1, duration: 1.45, ease: "power1.inOut" }, 0.55)
-          .to(".hero-bgtext", { x: () => -window.innerWidth * 0.04, y: -30, scale: 0.9, opacity: 0.42, duration: 1.1, ease: "power2.inOut" }, 2.7)
+          .to(".hero-bgtext", { x: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power1.inOut" }, 1.0)
+          .to(".hero-bgtext", { opacity: 0, duration: 0.4, ease: "power1.in" }, 2.55)
           // callouts only once parts settled; hold; out before corner travel
           .to(["#coCap", "#coBullet", "#coCollar", "#coCase"], { autoAlpha: 1, duration: 0.35, stagger: 0.06 }, 1.82)
           .to(["#coCap", "#coBullet", "#coCollar", "#coCase"], { autoAlpha: 0, duration: 0.35 }, 2.55)
@@ -130,7 +131,7 @@ export default function Hero() {
     <div id="heroWrap" ref={rootRef}>
       <div className="entry" id="entry" aria-hidden="true">
         <div className="entry-spot" />
-        <img className="entry-lip" src="/sequences/hero/frame_0001.webp" alt="" />
+        <img className="entry-lip" src="/assets/entry-lip.webp" alt="" />
         <div className="entry-word">LUXURY&nbsp;BEAUTY</div>
         <div className="entry-bar"><span /></div>
       </div>

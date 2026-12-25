@@ -89,13 +89,13 @@ $$(".hot").forEach(function(hot){
     '<span class="stars">★★★★★<b>'+p.rating+'</b></span> <span class="ts">('+p.reviews+')</span>'+
     '<span class="tp"><b>'+money(p.price)+'</b>'+(p.was?'<s>'+money(p.was)+'</s>':'')+'</span>'+
     '<span class="t-slot"></span>'+
-    '<span class="th">Click product for actions · double-click to open</span>';
+    '<span class="th">Tap to explore</span>';
   hot._pin = function(){
     $$(".hot").forEach(function(h){
       h.classList.remove("sel");
       var slot=$(".t-slot",h); if(slot) slot.innerHTML="";
     });
-    hot.classList.add("sel");
+    hot.classList.add("sel"); placeTip(hot);
     var slot=$(".t-slot",tip);
     slot.innerHTML='<span class="t-actions"><button type="button" class="t-add">Add to Bag</button>'+
       '<button type="button" class="t-open">Quick view</button></span>';
@@ -123,11 +123,23 @@ $$(".hot").forEach(function(hot){
     }
   });
 });
+function placeTip(hot){
+  var tip=$(".tip",hot); if(!tip) return;
+  tip.classList.remove("flip"); tip.style.setProperty("--tip-x","0px");
+  var r=hot.getBoundingClientRect();
+  if(r.top<320) tip.classList.add("flip");
+  requestAnimationFrame(function(){
+    var tr=tip.getBoundingClientRect(), dx=0;
+    if(tr.left<12) dx=12-tr.left;
+    if(tr.right>window.innerWidth-12) dx=window.innerWidth-12-tr.right;
+    tip.style.setProperty("--tip-x",dx+"px");
+  });
+}
 var hintEl = $("#heroHint");
 function dismissHint(){ if(hintEl) hintEl.classList.add("gone"); }
 function buildMask(img){
   try{
-    var w=56, h=Math.max(1,Math.round(56*img.naturalHeight/img.naturalWidth));
+    var w=112, h=Math.max(1,Math.round(112*img.naturalHeight/img.naturalWidth));
     var c=document.createElement("canvas"); c.width=w; c.height=h;
     var ctx=c.getContext("2d",{willReadFrequently:true});
     ctx.drawImage(img,0,0,w,h);
@@ -144,7 +156,7 @@ function imgHit(img,x,y){
   if(!img._mask) return true;
   var mx=Math.min(img._mask.w-1,Math.max(0,Math.floor((x-r.left)/r.width*img._mask.w)));
   var my=Math.min(img._mask.h-1,Math.max(0,Math.floor((y-r.top)/r.height*img._mask.h)));
-  return img._mask.data[(my*img._mask.w+mx)*4+3]>40;
+  return img._mask.data[(my*img._mask.w+mx)*4+3]>60;
 }
 var hotList = $$(".hot").slice().sort(function(a,b){
   return (parseInt(getComputedStyle(b).zIndex,10)||0)-(parseInt(getComputedStyle(a).zIndex,10)||0);
@@ -157,24 +169,20 @@ function hitHot(x,y){
   return null;
 }
 if(stageEl){
-  stageEl.addEventListener("pointermove", function(e){
+  document.addEventListener("pointermove", function(e){
     if(e.pointerType==="touch") return;
     var h=hitHot(e.clientX,e.clientY);
     if(h!==hoverHot){
       if(hoverHot) hoverHot.classList.remove("hover");
       hoverHot=h;
-      if(hoverHot){ hoverHot.classList.add("hover"); dismissHint(); }
+      if(hoverHot){ hoverHot.classList.add("hover"); placeTip(hoverHot); dismissHint(); }
       stageEl.style.cursor=h?"pointer":"";
-      var cur=$("#cursor"); if(cur) cur.classList.toggle("big",!!h);
     }
   });
-  stageEl.addEventListener("pointerleave", function(){
-    if(hoverHot) hoverHot.classList.remove("hover");
-    hoverHot=null; stageEl.style.cursor="";
-  });
+  /* no stage pointerleave clear: serum sits outside stage bounds */
   /* single click pins the detail card; clicking the pinned product
      again (or double-clicking) opens the quick-view popup */
-  stageEl.addEventListener("click", function(e){
+  document.addEventListener("click", function(e){
     if(e.target.closest(".tip")) return;
     var h=hitHot(e.clientX,e.clientY);
     if(!h) return;
@@ -182,7 +190,7 @@ if(stageEl){
     if(h.classList.contains("sel")){ h._unpin(); h._open(); }
     else h._pin();
   });
-  stageEl.addEventListener("dblclick", function(e){
+  document.addEventListener("dblclick", function(e){
     if(e.target.closest(".tip")) return;
     var h=hitHot(e.clientX,e.clientY);
     if(!h) return;
@@ -655,14 +663,8 @@ if(window.matchMedia("(pointer:fine)").matches && !reduced){
     });
     btn.addEventListener("mouseleave", function(){ btn.style.transform=""; });
   });
-  var cursor = $("#cursor"), cx=0, cy=0, tx=0, ty=0;
-  document.addEventListener("mousemove", function(e){ tx=e.clientX; ty=e.clientY; });
-  addTicker(function(){
-    cx += (tx-cx)*0.2; cy += (ty-cy)*0.2;
-    cursor.style.transform = "translate("+cx.toFixed(1)+"px,"+cy.toFixed(1)+"px) translate(-50%,-50%)";
-  });
+  /* cursor ring removed per Md */
   document.addEventListener("mouseover", function(e){
-    cursor.classList.toggle("big", !!e.target.closest("button,a,.card,.cat,input"));
   });
 }
 

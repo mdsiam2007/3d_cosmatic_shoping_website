@@ -3,7 +3,7 @@
 export default function Chrome() {
   return (
     <>
-      <div id="cursor" aria-hidden="true"></div>
+      
       <div id="sceneBg" aria-hidden="true"></div>
       <div id="filmBar" aria-hidden="true"></div>
       <nav id="chapterRail" aria-label="Chapters">

@@ -49,8 +49,8 @@ export const PRODUCTS: any = {
   "name": "Brightening Renewal Serum",
   "cat": "Skincare",
   "shade": "30 ml",
-  "price": 6,
-  "was": 9,
+  "price": 68,
+  "was": 84,
   "rating": 4.5,
   "reviews": "41k",
   "art": "dropper",
@@ -112,7 +112,7 @@ export const PRODUCTS: any = {
   "brand": "VELOURS",
   "name": "Silk Finish Compact",
   "cat": "Makeup",
-  "shade": "Pound Cake",
+  "shade": "Silk Ivory",
   "price": 38,
   "was": 46,
   "rating": 4.8,
@@ -129,15 +129,15 @@ export const PRODUCTS: any = {
   ],
   "shades": [
    [
-    "Pound Cake",
+    "Silk Ivory",
     "#F0D3AE"
    ],
    [
-    "Banana Bread",
+    "Honey Glow",
     "#E4BC8A"
    ],
    [
-    "Kunafa",
+    "Amber Veil",
     "#C98F5C"
    ]
   ]
