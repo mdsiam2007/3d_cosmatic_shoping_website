@@ -68,13 +68,18 @@ function Act({ cfg }: { cfg: ActCfg }) {
 
   useEffect(() => {
     const sec = secRef.current!, canvas = canvasRef.current!;
-    const ctx = canvas.getContext("2d")!;
+    const ctx = canvas.getContext("2d", { desynchronized: true })!;
     const mob = window.innerWidth <= 820;
     const frames = mob ? 48 : 72;
     const dir = `/sequences/${cfg.dir}${mob ? "-m" : ""}/frame_`;
     const imgs: HTMLImageElement[] = new Array(frames);
     const loaded = new Array(frames).fill(false);
-    let dead = false, started = false, cur = -1, playhead = 0, target = 0, lastDraw = 0;
+    let dead = false, started = false, cur = -1, playhead = 0, target = 0;
+    let secTop = 0, secH = 1, lastP = -1, lastLanding = false, lastBeat = "", lastT = performance.now();
+    const measure = () => {
+      const r = sec.getBoundingClientRect();
+      secTop = r.top + window.scrollY; secH = r.height;
+    };
 
     const draw = (fi: number) => {
       fi = Math.max(0, Math.min(frames - 1, Math.round(fi)));
@@ -94,67 +99,85 @@ function Act({ cfg }: { cfg: ActCfg }) {
       const scale = dh / img.naturalHeight;
       const w = img.naturalWidth * scale;
       ctx.drawImage(img, (W - w) / 2, H * 0.082, w, dh);
-      cur = fi; lastDraw = performance.now();
+      cur = fi;
     };
-    const loadOne = (i: number) => {
-      if (imgs[i]) return;
-      const im = new Image(); imgs[i] = im;
-      im.onload = () => {
-        loaded[i] = true;
-        if (cur < 0 || i === Math.round(playhead * (frames - 1))) draw(playhead * (frames - 1));
-      };
-      im.src = dir + String(i + 1).padStart(4, "0") + ".webp";
+    // Preload + decode every frame ahead of the scrub (6 at a time), so
+    // scrolling never waits on network or WebP decode mid-gesture.
+    const queue: number[] = [];
+    let inflight = 0;
+    const pump = () => {
+      while (!dead && inflight < 6 && queue.length) {
+        const i = queue.shift()!;
+        inflight++;
+        const im = new Image(); imgs[i] = im;
+        im.decoding = "async";
+        im.src = dir + String(i + 1).padStart(4, "0") + ".webp";
+        const done = () => {
+          inflight--; loaded[i] = true;
+          if (cur < 0 || i === Math.round(playhead * (frames - 1))) draw(playhead * (frames - 1));
+          pump();
+        };
+        if (im.decode) im.decode().then(done, done);
+        else { im.onload = done; im.onerror = done; }
+      }
     };
     const startLoading = () => {
       if (started) return; started = true;
-      loadOne(0); loadOne(frames - 1);
-      let next = 1;
-      const batch = () => {
-        if (dead) return;
-        const end = Math.min(frames, next + 10);
-        for (; next < end; next++) loadOne(next);
-        if (next < frames)
-          (window.requestIdleCallback ? requestIdleCallback(batch, { timeout: 800 }) : setTimeout(batch, 120));
-      };
-      batch();
+      queue.push(0, frames - 1);
+      for (let i = 1; i < frames - 1; i++) queue.push(i);
+      pump();
     };
     const io = new IntersectionObserver(
       (es) => { if (es[0].isIntersecting) startLoading(); },
-      { rootMargin: "120% 0px" }
+      { rootMargin: "300% 0px" }
     );
     io.observe(sec);
     if (cfg.id === "act1") startLoading();
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(1.6, window.devicePixelRatio || 1);
+      // source frames are 1280x720 — a bigger backing store only upscales
+      const dpr = Math.min(1.25, window.devicePixelRatio || 1, 1152 / Math.max(1, r.height));
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
+      measure();
       cur = -1; draw(playhead * (frames - 1));
     };
     resize();
-    window.addEventListener("resize", resize);
+    let resizeT = 0;
+    const onResize = () => { clearTimeout(resizeT); resizeT = window.setTimeout(resize, 120); };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("load", measure);
 
     let raf = 0;
-    const tick = () => {
+    const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const r = sec.getBoundingClientRect();
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+      lastT = now;
       const vh = window.innerHeight;
-      if (r.bottom < -vh || r.top > vh * 2) return;
-      const total = r.height - vh;
-      target = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      // damped playhead: scrub glides like video, never jumps
-      playhead += (target - playhead) * 0.14;
+      const top = secTop - window.scrollY;
+      if (top + secH < -vh || top > vh * 2) return;
+      const total = secH - vh;
+      target = total > 0 ? Math.min(1, Math.max(0, -top / total)) : 0;
+      // snappy time-based playhead: follows the capped scroll ~1:1
+      playhead += (target - playhead) * (1 - Math.exp(-dt * 22));
       if (Math.abs(target - playhead) < 0.0006) playhead = target;
-      sec.style.setProperty("--p", playhead.toFixed(4));
-      sec.classList.toggle("landing", playhead > 0.78);
-      sec.dataset.beat = playhead < 0.34 ? "0" : playhead < 0.67 ? "1" : "2";
+      // quantize --p: a custom-property write invalidates the subtree,
+      // so only write when it visibly changes (~200 steps per act)
+      const qp = Math.round(playhead * 200) / 200;
+      if (qp !== lastP) { lastP = qp; sec.style.setProperty("--p", qp.toFixed(3)); }
+      const landing = playhead > 0.78;
+      if (landing !== lastLanding) { lastLanding = landing; sec.classList.toggle("landing", landing); }
+      const beat = playhead < 0.34 ? "0" : playhead < 0.67 ? "1" : "2";
+      if (beat !== lastBeat) { lastBeat = beat; sec.dataset.beat = beat; }
+      // glow filter is expensive on a full-screen canvas: hover only,
+      // never while the scrub is moving
+      if (Math.abs(target - playhead) > 0.004) sec.classList.remove("glow");
       const fi = playhead * (frames - 1);
-      // redraw on frame change, and periodically to survive canvas resets
-      if (Math.round(fi) !== cur || performance.now() - lastDraw > 700) draw(fi);
+      if (Math.round(fi) !== cur) draw(fi);
     };
     raf = requestAnimationFrame(tick);
-    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", resize); };
+    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", onResize); window.removeEventListener("load", measure); };
   }, [cfg]);
 
   const placePopup = () => {

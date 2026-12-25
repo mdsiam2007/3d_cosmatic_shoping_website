@@ -1294,8 +1294,10 @@ $("#newsForm").addEventListener("submit", function(e){
   window.addEventListener("load",function(){ clearGeom(); placeDots(); });
   function frame(time){
     var yReal=window.scrollY, vh=window.innerHeight;
-    smoothY+=(yReal-smoothY)*0.105;
-    if(Math.abs(yReal-smoothY)<0.05) smoothY=yReal;
+    if(yReal===frame._y && Math.abs(yReal-smoothY)<0.05 && frame._settled) return;
+    frame._y=yReal; frame._settled=false;
+    smoothY+=(yReal-smoothY)*0.16;
+    if(Math.abs(yReal-smoothY)<0.05){ smoothY=yReal; frame._settled=true; }
     window.__cineY=smoothY;
     var y=smoothY;
     var docMax=document.documentElement.scrollHeight-vh;
@@ -1312,11 +1314,10 @@ $("#newsForm").addEventListener("submit", function(e){
       }
       railFill.style.transform="scaleY("+((active+segP)/(CHAPTERS.length-1)).toFixed(4)+")";
     }
-    for(var di=0;di<dots.length;di++) dots[di].classList.toggle("on",di===active);
-    if(sceneBg && !reduced){
-      sceneBg.style.transform="translateY("+(prog*46).toFixed(1)+"px) scale("+(1.02+prog*0.05).toFixed(4)+")";
-      document.documentElement.style.setProperty("--scene",prog.toFixed(3));
-    }
+    if(active!==frame._active){ frame._active=active;
+      for(var di=0;di<dots.length;di++) dots[di].classList.toggle("on",di===active); }
+    /* sceneBg is static: per-frame transform + root --scene write
+       repainted a full-screen fixed gradient every frame (main lag) */
     /* scene transitions: camera push-in on entry, pull-out on exit */
     if(vh>1700){
       scenes.forEach(function(sc){ sc.inner.style.opacity=""; sc.inner.style.transform=""; });
@@ -1477,7 +1478,7 @@ $$("#bottomNav .bn[href]").forEach(function(a){
       return;
     }
     var cap = (fast ? maxSpeed*2.6 : maxSpeed) * dt;
-    var step = diff * 0.11;
+    var step = diff * (1 - Math.exp(-dt * 16));
     if(step > cap) step = cap;
     if(step < -cap) step = -cap;
     if(Math.abs(step) < 0.6) step = diff > 0 ? Math.min(0.6, diff) : Math.max(-0.6, diff);
