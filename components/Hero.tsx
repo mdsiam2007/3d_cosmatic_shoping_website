@@ -16,9 +16,9 @@ import { HERO_TRIO_CUTOUTS, USE_HERO_TRIO_CUTOUTS } from "@/lib/assets";
 
 const CALLOUTS = [
   { id: "coCap", dir: "dir-r", left: "59%", top: "19%", label: "Lacquered Cap" },
-  { id: "coBullet", dir: "dir-l", left: "38.5%", top: "23%", label: "Burgundy Bullet · Creamy Matte" },
+  { id: "coBullet", dir: "dir-l", left: "38%", top: "24%", label: "Burgundy Bullet · Creamy Matte" },
   { id: "coCollar", dir: "dir-r", left: "46%", top: "44%", label: "Gold Collar" },
-  { id: "coCase", dir: "dir-l", left: "40%", top: "71%", label: "Weighted Case" },
+  { id: "coCase", dir: "dir-l", left: "43.8%", top: "72%", label: "Weighted Case" },
 ];
 const SIDE_PRODUCTS = ["serum", "perfume", "compact"] as const;
 
@@ -108,13 +108,13 @@ export default function Hero() {
           .to(play, { f: N - 1, duration: 1.6, onUpdate: () => draw(play.f) }, 0.4)
           .to(seqEl, { scale: mob ? 1.04 : 1.08, x: () => window.innerWidth * (mob ? 0.02 : 0.045), y: 36, rotateZ: -3, rotateY: -5, duration: 1.45, ease: "power1.inOut" }, 0.55)
           .to(".hero-copy", { autoAlpha: 0, x: mob ? 0 : -56, duration: 0.45, ease: "power1.in" }, 0.55)
-          .to(serum, { x: mob ? -14 : -70, y: mob ? -26 : -40, scale: 1.1, duration: 1.45 }, 0.55)
+          .to(serum, { x: mob ? -14 : -40, y: mob ? -26 : -24, scale: 1.1, duration: 1.45 }, 0.55)
           .to(perfume, { x: mob ? 10 : 26, y: mob ? -34 : -66, scale: 1.12, duration: 1.45 }, 0.55)
           .to(compact, { x: mob ? 16 : 40, y: mob ? -20 : -44, scale: 1.08, duration: 1.45 }, 0.55)
           // Stage C: shrink to bottom-right corner, row + headline back
           .to(seqEl, { scale: mob ? 0.55 : 0.58, rotateZ: -8, rotateY: -4, x: () => window.innerWidth * (mob ? 0.22 : 0.29), y: () => window.innerHeight * (mob ? 0.22 : 0.2), duration: 1.1, ease: "power2.inOut" }, 2.7)
           .to(".hero-copy", { autoAlpha: 1, x: 0, y: mob ? -6 : 0, duration: 0.7, ease: "power2.out" }, 2.95)
-          .to(serum, { x: mob ? 58 : -70, y: mob ? -14 : -4, scale: 1, duration: 1.1, ease: "power2.inOut" }, 2.7)
+          .to(serum, { x: mob ? 58 : -40, y: mob ? -14 : 178, scale: 1, duration: 1.1, ease: "power2.inOut" }, 2.7)
           .to(compact, { x: mob ? -78 : -500, y: mob ? -20 : 30, scale: 1, duration: 1.1, ease: "power2.inOut" }, 2.7)
           .to(perfume, { x: mob ? -34 : -270, y: mob ? -12 : 96, scale: 1, duration: 1.1, ease: "power2.inOut" }, 2.7)
           .to(["#heroHint", ".scroll-hint"], { autoAlpha: 0, duration: 0.45 }, 1.15)

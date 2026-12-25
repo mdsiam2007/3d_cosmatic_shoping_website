@@ -1444,3 +1444,31 @@ header.scrolled{background:rgba(253,234,240,.94)}
 @media(max-width:820px){.hot[data-hot="serum"]{left:1%!important}}
 .film-stage:has(.seq-live) .film-product{opacity:0;pointer-events:none}
 .seq-showcase{inset:4% 3%}
+
+/* ============================================================
+   FIX ROUND (2026-12-25, Muse screenshot inspection)
+   1. Desktop serum fully visible far-left mid-height; hint clear
+   2. Callout dots on bullet/case bodies (coords in Hero.tsx)
+   3. Mobile: bg text below copy, case opaque, trio above nav
+   ============================================================ */
+.hot[data-hot="serum"]{left:-97%!important;bottom:31%!important;width:60px;height:176px}
+.hero-hint{left:50%;bottom:112px;transform:translateX(-50%)}
+@keyframes hintOut{to{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(8px)}}
+@media(max-width:820px){
+  .hero-bgtext{top:57%}
+  .hero-bgtext span{font-size:14vw}
+  .hero-seq{top:65%}
+  .hero-seq canvas{-webkit-mask-image:radial-gradient(ellipse 68% 82% at 50% 60%,#000 42%,rgba(0,0,0,.5) 68%,transparent 92%);
+    mask-image:radial-gradient(ellipse 68% 82% at 50% 60%,#000 42%,rgba(0,0,0,.5) 68%,transparent 92%)}
+  .hot[data-hot="serum"]{left:1%!important;bottom:40%!important;width:40px;height:118px}
+  .hot[data-hot="perfume"]{right:2%!important;bottom:54%!important}
+  .hot[data-hot="compact"]{right:3%!important;bottom:38%!important}
+  .hero-hint{left:50%;bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+@media(max-width:820px) and (max-height:790px){
+  .hot[data-hot="serum"]{bottom:56%!important}
+  .hot[data-hot="compact"]{bottom:54%!important}
+  .hot[data-hot="perfume"]{bottom:66%!important}
+  .hero-seq{top:62%}
+}
