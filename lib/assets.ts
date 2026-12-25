@@ -38,10 +38,10 @@ export const SERUM_SEQUENCE = {
   mobileDir: "/sequences/serum-m/frame_",
   frames: 96,
 } as const;
-export const USE_SERUM_SEQUENCE = false; // flip when frames land
+export const USE_SERUM_SEQUENCE = true; // serum-dropper-v2 clean 0-4s stretched
 export const BAG_SEQUENCE = {
   desktopDir: "/sequences/bag/frame_",
   mobileDir: "/sequences/bag-m/frame_",
   frames: 96,
 } as const;
-export const USE_BAG_SEQUENCE = false; // flip when frames land
+export const USE_BAG_SEQUENCE = true; // bag-finale-v2 two handles verified
