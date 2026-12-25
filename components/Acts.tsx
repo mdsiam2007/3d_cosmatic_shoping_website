@@ -136,7 +136,7 @@ function Act({ cfg }: { cfg: ActCfg }) {
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      // source frames are 1280x720 — a bigger backing store only upscales
+      // source frames are 1600x900 — a bigger backing store only upscales
       const dpr = Math.min(1.25, window.devicePixelRatio || 1, 1152 / Math.max(1, r.height));
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
