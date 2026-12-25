@@ -16,7 +16,7 @@ import { HERO_TRIO_CUTOUTS, USE_HERO_TRIO_CUTOUTS } from "@/lib/assets";
 
 const CALLOUTS = [
   { id: "coCap", dir: "dir-r", left: "59%", top: "19%", label: "Lacquered Cap" },
-  { id: "coBullet", dir: "dir-l", left: "38%", top: "24%", label: "Burgundy Bullet · Creamy Matte" },
+  { id: "coBullet", dir: "dir-l", left: "42.5%", top: "24%", label: "Burgundy Bullet · Creamy Matte" },
   { id: "coCollar", dir: "dir-r", left: "46%", top: "44%", label: "Gold Collar" },
   { id: "coCase", dir: "dir-l", left: "43.8%", top: "72%", label: "Weighted Case" },
 ];
