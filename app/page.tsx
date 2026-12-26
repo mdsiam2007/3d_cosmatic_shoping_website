@@ -1,0 +1,179 @@
+"use client";
+import Link from "next/link";
+import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS} from "@/lib/products";
+import {useStore,ProductCard,Reveal} from "@/components/Store";
+import {ShieldCheck,Truck,Headset,Play,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check} from "lucide-react";
+
+const WA="https://wa.me/8801716400425";
+export default function Home(){
+ const s=useStore();
+ const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
+ const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
+ const best=PRODUCTS.filter(p=>p.badge).slice(0,8);
+ const reels=[{t:"Morning glow routine",img:"/assets/site/founder.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Bridal soft glam",img:"/assets/site/bridal.webp",p:byId("rare-highlighter")},{t:"Bouquet unboxing",img:"/assets/site/bouquet.webp",p:byId("elf-lip-oil")}];
+ return <div className="wrap">
+  {/* HERO */}
+  <section className="hero">
+   <div>
+    <p className="eyebrow">Since 2014 · 4 outlets · Dhaka | Chattogram</p>
+    <h1>The trust you know,<br/><em>now online.</em></h1>
+    <p className="lead">Authentic imported cosmetics, loved across Bangladesh since 2014. Prices shown upfront — no inbox needed. Tell us your concern, we match your solution.</p>
+    <div className="herocta">
+     <a className="btn" href="#concerns">Find my solution <ArrowRight size={16}/></a>
+     <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
+    </div>
+    <div className="trustrow">
+     <div><b><ShieldCheck size={17}/> 100% Authentic</b><span>Imported &amp; verified</span></div>
+     <div><b><Truck size={17}/> Fast Delivery</b><span>Inside &amp; outside Dhaka</span></div>
+     <div><b><Headset size={17}/> Expert Advice</b><span>Free skin consultation</span></div>
+    </div>
+   </div>
+   <div className="archwrap">
+    <div className="archring"/>
+    <div className="arch"><img src="/assets/site/founder.webp" alt="Founder portrait placeholder — replace with Mim Mahmud's real photo"/></div>
+    <img className="floatprod fp1" src="/assets/gg/ct-setting-spray.webp" alt=""/>
+    <img className="floatprod fp2" src="/assets/gg/elf-lip-oil.webp" alt=""/>
+    <div className="floatcard fc1"><b><ShieldCheck size={17}/> 100% Authentic</b>Imported &amp; verified<br/>Sealed · batch-checked</div>
+    <div className="floatcard fc2"><b><MessageCircle size={16}/> Ask on WhatsApp</b>Real advice, fast reply</div>
+    <div className="floatcard fc3"><b><Check size={16}/> Since 2014</b>A decade of trust · 4 outlets</div>
+   </div>
+  </section>
+
+  {/* RECENTLY VIEWED */}
+  <Reveal><section className="block"><div className="panel grid recent">
+   <div><p className="serif" style={{fontStyle:"italic",color:"var(--gold)",fontSize:20,margin:0}}>Welcome back,</p>
+    <h2>your routine<br/>is waiting.</h2><p className="sub">Picked for your skin goals, based on your last visit.</p>
+    <button className="btn small" style={{marginTop:14}} onClick={()=>s.openRoutine("acne")}>Resume routine →</button></div>
+   {recent.map(p=><ProductCard key={p.id} p={p}/>)}
+  </div></section></Reveal>
+
+  {/* CONCERNS */}
+  <Reveal><section className="block" id="concerns">
+   <div className="sechead"><div><h2>What is your concern?</h2><p className="sub">Tell us, we&rsquo;ll match you right — one tap to your solution.</p></div><Link href="/shop">View all →</Link></div>
+   <div className="grid concerns">
+    {CONCERNS.map(c=><button key={c.id} className={"tile"+(c.id==="bouquet"?" dark":"")} onClick={()=>c.id==="bouquet"?s.openBouquet():c.id==="shade"?document.getElementById("shade")?.scrollIntoView({behavior:"smooth"}):s.openRoutine(c.id)}>
+     <div className="im"><img src={c.img} alt={c.title} loading="lazy"/></div>
+     <div className="tx"><b>{c.title} →</b><span>{c.sub}</span></div></button>)}
+   </div>
+  </section></Reveal>
+
+  {/* QUIZ */}
+  <Reveal><section className="block"><div className="quizband">
+   <div><p className="eyebrow" style={{color:"var(--gold2)"}}>60-second skin quiz</p>
+    <h2>Your best skin starts<br/>with 60 seconds.</h2>
+    <p>Answer 4 quick questions. Get a routine made for Bangladesh weather.</p>
+    <div className="dots"><i className="on"/><i/><i/><i/></div>
+    <button className="btn" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff"}} onClick={s.openQuiz}>Start skin quiz →</button>
+    <p style={{fontSize:13}}>Free · personalised · no sign-up needed</p></div>
+   <img src="/assets/site/outlet.webp" alt="Inside a Go Go Gorgeous outlet" style={{width:"100%",height:300,objectFit:"cover",borderRadius:20}}/>
+  </div></section></Reveal>
+
+  {/* ROUTINE + SHADE */}
+  <Reveal><section className="block" id="shade">
+   <div className="sechead"><div><p className="eyebrow">Personalised for you</p><h2>Your 3-step routine</h2><p className="sub">Simple. Effective. Made for Bangladesh weather.</p></div></div>
+   <RoutineBuilder/>
+   <div className="panel" style={{marginTop:18}}>
+    <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:10}}><div><h2 style={{fontSize:30}}>Shade Finder</h2><p className="sub">Tap your skin depth — swatches across the store will match skin like yours.</p></div>
+    <span className="chip on">Your depth: {SHADES[s.shade].name}</span></div>
+    <div className="shades" style={{marginTop:18}}>
+     {SHADES.map((sh,i)=><button key={sh.name} className={"shade"+(s.shade===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}><i style={{background:sh.hex}}/>{sh.name}</button>)}
+     <div style={{display:"flex",gap:10,alignItems:"center"}}>{["#b85c48","#c97b63","#a34a3e","#d99a82"].map(c=><span key={c} title="Lip swatch on your depth" style={{width:52,height:34,borderRadius:99,background:`linear-gradient(120deg,${SHADES[s.shade].hex} 55%,${c} 56%)`,border:"2px solid #fff",boxShadow:"0 6px 14px rgba(0,0,0,.15)"}}/>)}</div>
+    </div>
+    <p className="sub">For foundation, concealer &amp; lip shades · Not sure? <a href={WA} target="_blank" rel="noreferrer" style={{color:"var(--maroon)",fontWeight:700}}>Try our live shade check on WhatsApp →</a></p>
+   </div>
+  </section></Reveal>
+
+  {/* FOUNDER PICKS REELS */}
+  <Reveal><section className="block">
+   <div className="sechead"><div><h2>Founder&rsquo;s Picks</h2><p className="sub">Handpicked for you — watch, tap, shop the look.</p></div><Link href="/shop">View all →</Link></div>
+   <div className="rail">{reels.map(r=><button key={r.t} className="reel" onClick={()=>s.quick(r.p)}>
+     <img src={r.img} alt={r.t} loading="lazy"/><span className="play"><Play size={22} fill="currentColor"/></span>
+     <span className="meta"><b>{r.t}</b><span>{r.p.brand} · {taka(r.p.price)} · + Add</span></span></button>)}
+   </div>
+   <div className="grid products" style={{marginTop:8}}>{picks.slice(0,4).map(p=><ProductCard key={p.id} p={p}/>)}</div>
+  </section></Reveal>
+
+  {/* INGREDIENTS */}
+  <Reveal><section className="block">
+   <div className="sechead"><div><h2>Powered by ingredients</h2><p className="sub">Hero ingredients, proven results.</p></div></div>
+   <div className="grid ingredients">
+    {INGREDIENTS.map((g,i)=><Link key={g.name} href={`/shop?q=${g.q}`} className="ing" style={{background:["linear-gradient(135deg,#7a1430,#a62b4c)","linear-gradient(135deg,#d98a2b,#e8b04b)","linear-gradient(135deg,#4a1e3f,#7a2d5e)","linear-gradient(135deg,#2b5e6b,#4a90a4)"][i]}}>
+     <b>{g.name}</b><span>{g.note}</span><div style={{marginTop:26,fontWeight:700}}>Shop {g.name} →</div></Link>)}
+   </div>
+  </section></Reveal>
+
+  {/* BESTSELLERS */}
+  <Reveal><section className="block">
+   <div className="sechead"><div><h2>Bestsellers</h2><p className="sub">Loved most this week, prices upfront.</p></div><Link href="/shop">Shop all →</Link></div>
+   <div className="grid products">{best.map(p=><ProductCard key={p.id} p={p}/>)}</div>
+  </section></Reveal>
+
+  {/* PROOF + OUTLET PICKUP */}
+  <Reveal><section className="block" id="proof">
+   <div className="sechead"><div><h2>Authentic, always.</h2><p className="sub">Proof, not just a promise.</p></div></div>
+   <div className="proof">
+    <div><b><PackageCheck size={20}/> Sealed parcel</b><p className="sub">Every order leaves sealed, with batch &amp; expiry checked before dispatch.</p></div>
+    <div><b><ScanSearch size={20}/> Batch &amp; expiry verified</b><p className="sub">Ask us on WhatsApp and we will share your unit&rsquo;s seal and expiry before it ships.</p></div>
+    <div><b><StoreIcon size={20}/> Outlet pickup</b><p className="sub">Order online, pick up from Banani, Dhanmondi, Uttara or Chattogram — or get delivery nationwide.</p></div>
+   </div>
+   <div className="grid outlets" style={{marginTop:16}}>
+    {OUTLETS.map(o=><div className="outlet" key={o.name}><b>{o.name}</b><p>{o.address}</p>{o.phone&&<p className="phoneline"><Phone size={14}/> {o.phone}</p>}<span className="chip">Pickup available</span></div>)}
+   </div>
+  </section></Reveal>
+
+  {/* REVIEWS (generic, no invented names/ratings) */}
+  <Reveal><section className="block">
+   <div className="sechead"><div><h2>Loved by skin across Bangladesh</h2><p className="sub">Real routines, real results — matched by skin profile, not guesswork.</p></div></div>
+   <div className="grid reviews">
+    {[["Combination · Acne marks","A gentle cleanser, niacinamide and patience — marks fade when the routine fits your skin, not the trend."],
+      ["Oily · Pigmentation","Oil control first, brightening second. The right order matters more than more products."],
+      ["Dry · Dullness","Hydration layered morning and night brings back the glow makeup alone cannot."]]
+     .map(([prof,text])=><div className="review" key={prof}><span className="prof">{prof}</span><p style={{lineHeight:1.65}}>“{text}”</p><p className="sub" style={{fontSize:13}}>— The Go Go Gorgeous routine philosophy</p></div>)}
+   </div>
+  </section></Reveal>
+
+  {/* EID / BRIDAL + BOUQUET */}
+  <Reveal><section className="block"><div className="split">
+   <button className="banner" onClick={()=>s.openRoutine("shade")}><img src="/assets/site/bridal.webp" alt="Bridal soft glam"/>
+    <span className="tx"><span className="eyebrow" style={{color:"var(--gold2)"}}>Eid &amp; Bridal Edit</span><h2>Glow for Eid, curated.</h2><p>Festive skin prep, soft glam &amp; gifts — handpicked for the season.</p><span className="btn small" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff"}}>Shop the look →</span></span></button>
+   <button className="banner" onClick={s.openBouquet}><img src="/assets/site/bouquet.webp" alt="Makeup bouquet"/>
+    <span className="tx"><span className="eyebrow" style={{color:"var(--gold2)"}}>Makeup Bouquet</span><h2>Wrap it your way.</h2><p>Some flowers fade. A bouquet of her favourite makeup doesn&rsquo;t. Classic ৳1,500 · Luxury ৳2,500 wrapping.</p><span className="btn small" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff"}}>Build your bouquet →</span></span></button>
+  </div></section></Reveal>
+
+  {/* LOYALTY */}
+  <Reveal><section className="block">
+   <div className="grid loyal">
+    <div><b><Gift size={20}/> Free Samples</b><span>Coming soon with orders</span></div>
+    <div><b><Crown size={20}/> Go Gorgeous Rewards</b><span>Earn points on every purchase — launching soon</span><div className="progress"><i style={{width:"62%"}}/></div></div>
+    <div><b><Mail size={20}/> Members get early access</b><span>New launches &amp; restocks first</span></div>
+    <div><b><TruckIcon size={20}/> Free delivery</b><span>On orders over ৳3,000</span></div>
+   </div>
+   <div className="panel" style={{marginTop:18,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
+    <img src="/assets/site/founder.webp" alt="" style={{width:84,height:84,objectFit:"cover",objectPosition:"top",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
+    <div style={{flex:1,minWidth:240}}><h2 style={{fontSize:28}}>Confused where to start?</h2>
+     <p className="sub">Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p></div>
+    <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a>
+   </div>
+  </section></Reveal>
+ </div>;
+}
+
+function RoutineBuilder(){
+ const s=useStore();
+ const [items,setItems]=useStateSafe();
+ const total=items.reduce((a,id)=>a+byId(id).price,0);
+ const swap=(i:number)=>{const pool=PRODUCTS.filter(p=>!items.includes(p.id));const next=pool[(i*5+items.join().length)%pool.length];setItems(items.map((x,j)=>j===i?next.id:x))};
+ return <div className="routinegrid">
+  {items.map((id,i)=>{const p=byId(id);return <div className="step" key={i}>
+   <div className="no">STEP 0{i+1} · {["CLEANSE","TREAT","PROTECT"][i]}</div>
+   <img src={p.img} alt={p.name}/><div className="brand">{p.brand}</div>
+   <b style={{display:"block",minHeight:42}}>{p.name}</b><div className="price">{taka(p.price)}</div>
+   <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}><ArrowLeftRight size={14}/> Swap</button></div>})}
+  <div className="totalbox"><span>Total routine</span><span className="big">{taka(total)}</span>
+   <span style={{opacity:.85,fontSize:13.5}}>Free delivery over ৳3,000 · sealed &amp; batch-checked</span>
+   <button className="btn" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff",justifyContent:"center"}} onClick={()=>{items.forEach(id=>s.add(id));s.openCart()}}>Add all 3 to bag →</button>
+   <a href={WA} target="_blank" rel="noreferrer" style={{color:"#f3d3dc",fontSize:13.5}}>Check this routine with a consultant →</a></div>
+ </div>;
+}
+import {useState} from "react";
+function useStateSafe(){return useState<string[]>(["dr-althea-345","ordinary-niacinamide","elf-halo-filter"])}
