@@ -433,3 +433,94 @@ footer.site a{padding:3px 0}
 .cardfoot>*{min-width:0}
 .cardfoot>span{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:400px){.recent .cardfoot,.products .cardfoot{flex-direction:column;align-items:stretch}.recent .cardfoot>span,.products .cardfoot>span{justify-content:stretch}.recent .cardfoot .chip,.recent .cardfoot .addbtn{flex:1;justify-content:center}}
+
+/* --- Md feedback fix (2026-12-27): clean homepage top, mobile type scale, mobile navbar --- */
+/* trending/category chip row removed from header — filters live on /shop only */
+.trending{display:none!important}
+/* hamburger + menu drawer */
+.burger{display:none}
+.menudrawer{left:0;right:auto;box-shadow:20px 0 60px rgba(0,0,0,.25);animation:slideinleft .35s cubic-bezier(.2,.9,.25,1)}
+@keyframes slideinleft{from{transform:translateX(-105%)}}
+.menubody{padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
+.menusearch{width:100%;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 16px;color:var(--muted);font-size:14px;text-align:left}
+.menulabel{margin:20px 4px 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.menuitem{width:100%;display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:9px;text-align:left;color:var(--ink);transition:.2s}
+.menuitem:hover,.menuitem:active{border-color:var(--gold);transform:translateX(3px)}
+.menuicon{width:40px;height:40px;border-radius:12px;background:var(--blush);color:var(--maroon);display:grid;place-items:center;flex:none}
+.menutx{flex:1;min-width:0}.menutx b{display:block;font-size:15px;color:var(--maroon)}
+.menutx small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.menuitem>svg{color:var(--muted)}
+.menuwa{margin-top:20px;display:flex;align-items:center;gap:12px;background:var(--green);color:#fff;border-radius:16px;padding:15px 16px}
+.menuwa b{display:block;font-size:15px}.menuwa small{opacity:.92;font-size:12.5px}
+.menunote{margin-top:18px;color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
+/* bottom nav active state */
+.bottomnav a.active,.bottomnav button.active{color:var(--maroon)}
+.bottomnav a.active svg{stroke-width:2.4}
+@media(max-width:1020px){.burger{display:grid}}
+@media(max-width:680px){
+ /* proper mobile navbar: burger | logo | search wishlist cart */
+ header.site{top:0;margin-top:0}
+ .nav{border-radius:0 0 20px 20px;border-top:0;padding:10px 12px;gap:7px}
+ .burger{width:40px;height:40px}
+ .logo{margin-right:auto}
+ .logo b{font-size:18px}.logo i{font-size:15px}
+ /* mobile typography scale — smaller, tighter */
+ body{font-size:14px}
+ .hero{padding-top:18px;gap:14px}
+ .hero h1{font-size:clamp(30px,8.6vw,34px)!important;line-height:1.14}
+ .hero p.lead{font-size:14.5px;line-height:1.55}
+ .eyebrow{font-size:10px}
+ h2,.sechead h2{font-size:clamp(21px,6vw,24px)!important;line-height:1.18}
+ main h1{font-size:28px!important;line-height:1.15}
+ .sub{font-size:13.5px;line-height:1.5}
+ .btn{padding:11px 18px;font-size:14px}
+ .btn.small{padding:9px 14px;font-size:13px}
+ .herocta .btn{font-size:13.5px;padding:11px 10px}
+ .trustrow b{font-size:12px}.trustrow span{font-size:11px}
+ section.block{padding:28px 0 2px}
+ .sechead{margin-bottom:12px}
+ .sechead a{font-size:13.5px}
+ .panel{padding:16px}
+ .panel .serif{font-size:17px!important}
+ .tile b{font-size:13px}.tile span{font-size:11.5px}
+ .card h3{font-size:14px;line-height:1.35;min-height:38px}
+ .brand{font-size:10px}
+ .price{font-size:15px}
+ .cardfoot .chip{font-size:11.5px;padding:6px 9px;min-height:36px}
+ .addbtn{font-size:13px;padding:8px 12px;min-height:38px}
+ .chip{font-size:12.5px;padding:6px 12px;min-height:36px}
+ .step b{font-size:14px}
+ .totalbox .big{font-size:26px}
+ .ing b{font-size:18px}.ing{font-size:13.5px;min-height:118px;padding:16px}
+ .outlet b{font-size:17px}.outlet p{font-size:13px}
+ .proof b,.loyal b{font-size:14px}
+ .review p{font-size:14px}
+ .banner h2{font-size:23px!important}
+ .banner p{font-size:13.5px}
+ .reel .meta b{font-size:14px}.reel .meta span{font-size:12.5px}
+ .quizband h2{font-size:24px!important}
+ .quizband p{font-size:14px}
+ .modalbox h2{font-size:22px!important;line-height:1.2}
+ .drawerhead h2{font-size:20px!important}
+ .searchinput{font-size:15px;padding:13px 15px}
+ .quizopt{font-size:14.5px;padding:14px 15px}
+ .floatcard{font-size:11.5px;padding:8px 11px}
+ .floatcard b{font-size:12.5px}
+ footer.site h4{font-size:16px}
+ footer.site a,footer.site p{font-size:13.5px}
+ .filters{font-size:13.5px}
+ .filters .searchinput{font-size:14px}
+ /* bottom nav clearly visible */
+ .bottomnav{padding:7px 6px calc(7px + env(safe-area-inset-bottom));border-radius:22px}
+ .bottomnav a,.bottomnav button{font-size:11px;min-height:50px}
+}
+@media(max-width:400px){
+ .hero h1{font-size:30px!important}
+ h2,.sechead h2{font-size:21px!important}
+ .logo b{font-size:16.5px}.logo i{font-size:14px}
+ .iconbtn,.burger{width:38px;height:38px}
+}
+@media(max-width:340px){
+ .hero h1{font-size:28px!important}
+ .logo b{font-size:15px}.logo i{font-size:13px}
+}
