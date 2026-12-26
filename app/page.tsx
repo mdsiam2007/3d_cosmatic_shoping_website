@@ -1,34 +1,40 @@
 "use client";
 import Link from "next/link";
-import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS} from "@/lib/products";
-import {useStore,ProductCard,Reveal} from "@/components/Store";
+import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS,BRANDS} from "@/lib/products";
+import {motion,useReducedMotion} from "framer-motion";
+import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
 import {ShieldCheck,Truck,Headset,Play,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check} from "lucide-react";
 
 const WA="https://wa.me/8801716400425";
+const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
 export default function Home(){
- const s=useStore();
+ const s=useStore();const reduce=useReducedMotion();const [par,setPar]=useState({x:0,y:0});
+ const words=["The","trust","you","know,"];
  const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
  const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
  const best=PRODUCTS.filter(p=>p.badge).slice(0,8);
  const reels=[{t:"Morning glow routine",img:"/assets/site/founder.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Bridal soft glam",img:"/assets/site/bridal.webp",p:byId("rare-highlighter")},{t:"Bouquet unboxing",img:"/assets/site/bouquet.webp",p:byId("elf-lip-oil")}];
  return <div className="wrap">
   {/* HERO */}
-  <section className="hero">
+  <section className="hero" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
    <div>
-    <p className="eyebrow">Since 2014 · 4 outlets · Dhaka | Chattogram</p>
-    <h1>The trust you know,<br/><em>now online.</em></h1>
-    <p className="lead">Authentic imported cosmetics, loved across Bangladesh since 2014. Prices shown upfront — no inbox needed. Tell us your concern, we match your solution.</p>
-    <div className="herocta">
+    <motion.p className="eyebrow" initial={{opacity:0,x:-24}} animate={{opacity:1,x:0}} transition={{duration:.6}}>Since 2014 · 4 outlets · Dhaka | Chattogram</motion.p>
+    <h1 className="herowords">{words.map((w,i)=><motion.span key={w} custom={i} variants={wordV} initial="hidden" animate="show">{w}&nbsp;</motion.span>)}<br/><motion.em custom={4} variants={wordV} initial="hidden" animate="show">now online.</motion.em></h1>
+    <motion.p className="lead" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.62,duration:.65}}>Authentic imported cosmetics, loved across Bangladesh since 2014. Prices shown upfront — no inbox needed. Tell us your concern, we match your solution.</motion.p>
+    <motion.div className="herocta" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.78,duration:.6}}>
      <a className="btn" href="#concerns">Find my solution <ArrowRight size={16}/></a>
      <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
-    </div>
+    </motion.div>
     <div className="trustrow">
      <div><b><ShieldCheck size={17}/> 100% Authentic</b><span>Imported &amp; verified</span></div>
      <div><b><Truck size={17}/> Fast Delivery</b><span>Inside &amp; outside Dhaka</span></div>
      <div><b><Headset size={17}/> Expert Advice</b><span>Free skin consultation</span></div>
     </div>
+    <motion.div className="herostats" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.95,duration:.6}}>
+     <span><b><CountUp to={4}/></b> outlets</span><span><b><CountUp to={100} suffix="%"/></b> authentic</span><span><b><CountUp to={2014}/></b> trusted since</span>
+    </motion.div>
    </div>
-   <div className="archwrap">
+   <motion.div className="archwrap" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.9,delay:.2,ease:[.2,.8,.25,1]}} style={{x:par.x*-10,y:par.y*-8}}>
     <div className="archring"/>
     <div className="arch"><img src="/assets/site/founder.webp" alt="Founder portrait placeholder — replace with Mim Mahmud's real photo"/></div>
     <img className="floatprod fp1" src="/assets/gg/ct-setting-spray.webp" alt=""/>
@@ -36,8 +42,9 @@ export default function Home(){
     <div className="floatcard fc1"><b><ShieldCheck size={17}/> 100% Authentic</b>Imported &amp; verified<br/>Sealed · batch-checked</div>
     <div className="floatcard fc2"><b><MessageCircle size={16}/> Ask on WhatsApp</b>Real advice, fast reply</div>
     <div className="floatcard fc3"><b><Check size={16}/> Since 2014</b>A decade of trust · 4 outlets</div>
-   </div>
+   </motion.div>
   </section>
+  <div className="marquee" aria-label="Brands we carry"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i}>{b}<i/></span>)}</div></div>
 
   {/* RECENTLY VIEWED */}
   <Reveal><section className="block"><div className="panel grid recent">
@@ -51,9 +58,9 @@ export default function Home(){
   <Reveal><section className="block" id="concerns">
    <div className="sechead"><div><h2>What is your concern?</h2><p className="sub">Tell us, we&rsquo;ll match you right — one tap to your solution.</p></div><Link href="/shop">View all →</Link></div>
    <div className="grid concerns">
-    {CONCERNS.map(c=><button key={c.id} className={"tile"+(c.id==="bouquet"?" dark":"")} onClick={()=>c.id==="bouquet"?s.openBouquet():c.id==="shade"?document.getElementById("shade")?.scrollIntoView({behavior:"smooth"}):s.openRoutine(c.id)}>
+    {CONCERNS.map((c,ci)=><motion.button key={c.id} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{delay:ci*.07,duration:.55,ease:[.2,.8,.25,1]}} whileHover={{y:-6}} whileTap={{scale:.97}} className={"tile"+(c.id==="bouquet"?" dark":"")} onClick={()=>c.id==="bouquet"?s.openBouquet():c.id==="shade"?document.getElementById("shade")?.scrollIntoView({behavior:"smooth"}):s.openRoutine(c.id)}>
      <div className="im"><img src={c.img} alt={c.title} loading="lazy"/></div>
-     <div className="tx"><b>{c.title} →</b><span>{c.sub}</span></div></button>)}
+     <div className="tx"><b>{c.title} →</b><span>{c.sub}</span></div></motion.button>)}
    </div>
   </section></Reveal>
 
@@ -86,9 +93,9 @@ export default function Home(){
   {/* FOUNDER PICKS REELS */}
   <Reveal><section className="block">
    <div className="sechead"><div><h2>Founder&rsquo;s Picks</h2><p className="sub">Handpicked for you — watch, tap, shop the look.</p></div><Link href="/shop">View all →</Link></div>
-   <div className="rail">{reels.map(r=><button key={r.t} className="reel" onClick={()=>s.quick(r.p)}>
+   <div className="rail">{reels.map((r,ri)=><motion.button key={r.t} className="reel" initial={{opacity:0,y:36,rotate:ri%2?1.2:-1.2}} whileInView={{opacity:1,y:0,rotate:0}} viewport={{once:true}} transition={{delay:ri*.09,duration:.6}} whileHover={{y:-6}} onClick={()=>s.quick(r.p)}>
      <img src={r.img} alt={r.t} loading="lazy"/><span className="play"><Play size={22} fill="currentColor"/></span>
-     <span className="meta"><b>{r.t}</b><span>{r.p.brand} · {taka(r.p.price)} · + Add</span></span></button>)}
+     <span className="meta"><b>{r.t}</b><span>{r.p.brand} · {taka(r.p.price)} · + Add</span></span></motion.button>)}
    </div>
    <div className="grid products" style={{marginTop:8}}>{picks.slice(0,4).map(p=><ProductCard key={p.id} p={p}/>)}</div>
   </section></Reveal>
@@ -164,11 +171,11 @@ function RoutineBuilder(){
  const total=items.reduce((a,id)=>a+byId(id).price,0);
  const swap=(i:number)=>{const pool=PRODUCTS.filter(p=>!items.includes(p.id));const next=pool[(i*5+items.join().length)%pool.length];setItems(items.map((x,j)=>j===i?next.id:x))};
  return <div className="routinegrid">
-  {items.map((id,i)=>{const p=byId(id);return <div className="step" key={i}>
+  {items.map((id,i)=>{const p=byId(id);return <motion.div className="step routinestep" key={id+i} layout initial={{opacity:0,y:26,rotateY:14}} animate={{opacity:1,y:0,rotateY:0}} transition={{delay:i*.12,duration:.55}}>{i<2&&<span className="connector"><i/></span>}
    <div className="no">STEP 0{i+1} · {["CLEANSE","TREAT","PROTECT"][i]}</div>
    <img src={p.img} alt={p.name}/><div className="brand">{p.brand}</div>
    <b style={{display:"block",minHeight:42}}>{p.name}</b><div className="price">{taka(p.price)}</div>
-   <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}><ArrowLeftRight size={14}/> Swap</button></div>})}
+   <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}><ArrowLeftRight size={14}/> Swap</button></motion.div>})}
   <div className="totalbox"><span>Total routine</span><span className="big">{taka(total)}</span>
    <span style={{opacity:.85,fontSize:13.5}}>Free delivery over ৳3,000 · sealed &amp; batch-checked</span>
    <button className="btn" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff",justifyContent:"center"}} onClick={()=>{items.forEach(id=>s.add(id));s.openCart()}}>Add all 3 to bag →</button>
