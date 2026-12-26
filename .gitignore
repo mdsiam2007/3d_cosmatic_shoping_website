@@ -1,7 +1,4 @@
-node_modules/
-.next/
-public/
-screenshots-*/
-qa-shots.mjs
-dbg.mjs
-tsconfig.tsbuildinfo
+node_modules
+.next
+screenshots
+qa.mjs
