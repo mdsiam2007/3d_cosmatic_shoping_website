@@ -3,6 +3,7 @@ import {use, useState} from "react";
 import Link from "next/link";
 import {PRODUCTS,byId,taka,SHADES,OUTLETS} from "@/lib/products";
 import {useStore,ProductCard} from "@/components/Store";
+import {MessageCircle,Heart,Plus,Minus,Check} from "lucide-react";
 const WA="https://wa.me/8801716400425";
 export default function ProductPage({params}:{params:Promise<{id:string}>}){
  const {id}=use(params);const s=useStore();const [q,setQ]=useState(1);
@@ -22,7 +23,7 @@ export default function ProductPage({params}:{params:Promise<{id:string}>}){
      <b style={{color:"var(--maroon)"}}>Is this my shade?</b>
      <p className="sub">Your saved depth is <b>{SHADES[s.shade].name}</b>. Tap another depth, or let a consultant check before dispatch.</p>
      <div className="shades" style={{marginTop:12}}>{SHADES.map((sh,i)=><button key={sh.name} className={"shade"+(s.shade===i?" on":"")} onClick={()=>s.setShade(i)} style={{width:56}}><i style={{background:sh.hex,width:48,height:48}}/>{sh.name}</button>)}</div>
-     <a className="btn small" style={{background:"var(--green)",borderColor:"var(--green)",marginTop:14}} href={WA} target="_blank" rel="noreferrer">✆ Shade check on WhatsApp</a>
+     <a className="btn small" style={{background:"var(--green)",borderColor:"var(--green)",marginTop:14}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={15}/> Shade check on WhatsApp</a>
     </div>
     <ul style={{lineHeight:2,color:"#5c4650",paddingLeft:18}}>
      <li>100% authentic imported · sealed &amp; batch-checked</li>
@@ -31,9 +32,9 @@ export default function ProductPage({params}:{params:Promise<{id:string}>}){
      <li>Price shown upfront — no inbox needed</li>
     </ul>
     <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap",marginTop:10}}>
-     <span className="qty"><button onClick={()=>setQ(Math.max(1,q-1))}>−</button>{q}<button onClick={()=>setQ(q+1)}>+</button></span>
+     <span className="qty"><button aria-label="Decrease" onClick={()=>setQ(Math.max(1,q-1))}><Minus size={15}/></button>{q}<button aria-label="Increase" onClick={()=>setQ(q+1)}><Plus size={15}/></button></span>
      <button className="btn" onClick={()=>{s.add(p.id,q);s.openCart()}}>Add to bag · {taka(p.price*q)}</button>
-     <button className="btn ghost" onClick={()=>s.toggleWish(p.id)}>{s.wish.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button>
+     <button className="btn ghost" onClick={()=>s.toggleWish(p.id)}><Heart size={16} fill={s.wish.includes(p.id)?"currentColor":"none"}/> {s.wish.includes(p.id)?"Saved":"Wishlist"}</button>
     </div>
    </div>
   </div>

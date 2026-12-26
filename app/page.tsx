@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS} from "@/lib/products";
 import {useStore,ProductCard,Reveal} from "@/components/Store";
+import {ShieldCheck,Truck,Headset,Play,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check} from "lucide-react";
 
 const WA="https://wa.me/8801716400425";
 export default function Home(){
@@ -18,13 +19,13 @@ export default function Home(){
     <h1>The trust you know,<br/><em>now online.</em></h1>
     <p className="lead">Authentic imported cosmetics, loved across Bangladesh since 2014. Prices shown upfront — no inbox needed. Tell us your concern, we match your solution.</p>
     <div className="herocta">
-     <a className="btn" href="#concerns">Find my solution →</a>
+     <a className="btn" href="#concerns">Find my solution <ArrowRight size={16}/></a>
      <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
     </div>
     <div className="trustrow">
-     <div><b>🛡 100% Authentic</b><span>Imported &amp; verified</span></div>
-     <div><b>🚚 Fast Delivery</b><span>Inside &amp; outside Dhaka</span></div>
-     <div><b>🎧 Expert Advice</b><span>Free skin consultation</span></div>
+     <div><b><ShieldCheck size={17}/> 100% Authentic</b><span>Imported &amp; verified</span></div>
+     <div><b><Truck size={17}/> Fast Delivery</b><span>Inside &amp; outside Dhaka</span></div>
+     <div><b><Headset size={17}/> Expert Advice</b><span>Free skin consultation</span></div>
     </div>
    </div>
    <div className="archwrap">
@@ -32,9 +33,9 @@ export default function Home(){
     <div className="arch"><img src="/assets/site/founder.webp" alt="Founder portrait placeholder — replace with Mim Mahmud's real photo"/></div>
     <img className="floatprod fp1" src="/assets/gg/ct-setting-spray.webp" alt=""/>
     <img className="floatprod fp2" src="/assets/gg/elf-lip-oil.webp" alt=""/>
-    <div className="floatcard fc1"><b>🛡 100% Authentic</b>Imported &amp; verified<br/>Sealed · batch-checked</div>
-    <div className="floatcard fc2"><b>Ask on WhatsApp</b>Real advice, fast reply</div>
-    <div className="floatcard fc3"><b>Since 2014</b>A decade of trust · 4 outlets</div>
+    <div className="floatcard fc1"><b><ShieldCheck size={17}/> 100% Authentic</b>Imported &amp; verified<br/>Sealed · batch-checked</div>
+    <div className="floatcard fc2"><b><MessageCircle size={16}/> Ask on WhatsApp</b>Real advice, fast reply</div>
+    <div className="floatcard fc3"><b><Check size={16}/> Since 2014</b>A decade of trust · 4 outlets</div>
    </div>
   </section>
 
@@ -86,7 +87,7 @@ export default function Home(){
   <Reveal><section className="block">
    <div className="sechead"><div><h2>Founder&rsquo;s Picks</h2><p className="sub">Handpicked for you — watch, tap, shop the look.</p></div><Link href="/shop">View all →</Link></div>
    <div className="rail">{reels.map(r=><button key={r.t} className="reel" onClick={()=>s.quick(r.p)}>
-     <img src={r.img} alt={r.t} loading="lazy"/><span className="play">▶</span>
+     <img src={r.img} alt={r.t} loading="lazy"/><span className="play"><Play size={22} fill="currentColor"/></span>
      <span className="meta"><b>{r.t}</b><span>{r.p.brand} · {taka(r.p.price)} · + Add</span></span></button>)}
    </div>
    <div className="grid products" style={{marginTop:8}}>{picks.slice(0,4).map(p=><ProductCard key={p.id} p={p}/>)}</div>
@@ -111,12 +112,12 @@ export default function Home(){
   <Reveal><section className="block" id="proof">
    <div className="sechead"><div><h2>Authentic, always.</h2><p className="sub">Proof, not just a promise.</p></div></div>
    <div className="proof">
-    <div><b>📦 Sealed parcel</b><p className="sub">Every order leaves sealed, with batch &amp; expiry checked before dispatch.</p></div>
-    <div><b>🔎 Batch &amp; expiry verified</b><p className="sub">Ask us on WhatsApp and we will share your unit&rsquo;s seal and expiry before it ships.</p></div>
-    <div><b>🏬 Outlet pickup</b><p className="sub">Order online, pick up from Banani, Dhanmondi, Uttara or Chattogram — or get delivery nationwide.</p></div>
+    <div><b><PackageCheck size={20}/> Sealed parcel</b><p className="sub">Every order leaves sealed, with batch &amp; expiry checked before dispatch.</p></div>
+    <div><b><ScanSearch size={20}/> Batch &amp; expiry verified</b><p className="sub">Ask us on WhatsApp and we will share your unit&rsquo;s seal and expiry before it ships.</p></div>
+    <div><b><StoreIcon size={20}/> Outlet pickup</b><p className="sub">Order online, pick up from Banani, Dhanmondi, Uttara or Chattogram — or get delivery nationwide.</p></div>
    </div>
    <div className="grid outlets" style={{marginTop:16}}>
-    {OUTLETS.map(o=><div className="outlet" key={o.name}><b>{o.name}</b><p>{o.address}</p>{o.phone&&<p>📞 {o.phone}</p>}<span className="chip">Pickup available</span></div>)}
+    {OUTLETS.map(o=><div className="outlet" key={o.name}><b>{o.name}</b><p>{o.address}</p>{o.phone&&<p className="phoneline"><Phone size={14}/> {o.phone}</p>}<span className="chip">Pickup available</span></div>)}
    </div>
   </section></Reveal>
 
@@ -142,16 +143,16 @@ export default function Home(){
   {/* LOYALTY */}
   <Reveal><section className="block">
    <div className="grid loyal">
-    <div><b>🎁 Free Samples</b><span>Coming soon with orders</span></div>
-    <div><b>👑 Go Gorgeous Rewards</b><span>Earn points on every purchase — launching soon</span><div className="progress"><i style={{width:"62%"}}/></div></div>
-    <div><b>💌 Members get early access</b><span>New launches &amp; restocks first</span></div>
-    <div><b>🚚 Free delivery</b><span>On orders over ৳3,000</span></div>
+    <div><b><Gift size={20}/> Free Samples</b><span>Coming soon with orders</span></div>
+    <div><b><Crown size={20}/> Go Gorgeous Rewards</b><span>Earn points on every purchase — launching soon</span><div className="progress"><i style={{width:"62%"}}/></div></div>
+    <div><b><Mail size={20}/> Members get early access</b><span>New launches &amp; restocks first</span></div>
+    <div><b><TruckIcon size={20}/> Free delivery</b><span>On orders over ৳3,000</span></div>
    </div>
    <div className="panel" style={{marginTop:18,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
     <img src="/assets/site/founder.webp" alt="" style={{width:84,height:84,objectFit:"cover",objectPosition:"top",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
     <div style={{flex:1,minWidth:240}}><h2 style={{fontSize:28}}>Confused where to start?</h2>
      <p className="sub">Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p></div>
-    <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer">✆ Chat on WhatsApp</a>
+    <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a>
    </div>
   </section></Reveal>
  </div>;
@@ -167,7 +168,7 @@ function RoutineBuilder(){
    <div className="no">STEP 0{i+1} · {["CLEANSE","TREAT","PROTECT"][i]}</div>
    <img src={p.img} alt={p.name}/><div className="brand">{p.brand}</div>
    <b style={{display:"block",minHeight:42}}>{p.name}</b><div className="price">{taka(p.price)}</div>
-   <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}>⇄ Swap</button></div>})}
+   <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}><ArrowLeftRight size={14}/> Swap</button></div>})}
   <div className="totalbox"><span>Total routine</span><span className="big">{taka(total)}</span>
    <span style={{opacity:.85,fontSize:13.5}}>Free delivery over ৳3,000 · sealed &amp; batch-checked</span>
    <button className="btn" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff",justifyContent:"center"}} onClick={()=>{items.forEach(id=>s.add(id));s.openCart()}}>Add all 3 to bag →</button>
