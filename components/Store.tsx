@@ -1,8 +1,9 @@
 "use client";
 import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from "react";
 import Link from "next/link";
+import {usePathname} from "next/navigation";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
-import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen} from "lucide-react";
+import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
 type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number)=>void;setQty:(id:string,q:number)=>void;toggleWish:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
@@ -36,7 +37,8 @@ export default function Store({children}:{children:React.ReactNode}){
  const [wish,setWish]=useState<string[]>([]);
  const [recent,setRecent]=useState<string[]>([]);
  const [shade,setShadeState]=useState(2);
- const [panel,setPanel]=useState<null|"cart"|"search"|"quiz"|"bouquet"|"routine">(null);
+ const [panel,setPanel]=useState<null|"cart"|"search"|"quiz"|"bouquet"|"routine"|"menu">(null);
+ const pathname=usePathname();
  const [qv,setQv]=useState<Product|null>(null);
  const [routineId,setRoutineId]=useState("acne");
  const [msg,setMsg]=useState("");
@@ -58,6 +60,7 @@ export default function Store({children}:{children:React.ReactNode}){
  return <C.Provider value={ctx}>
   <header className="site"><div className="wrap">
    <nav className="nav">
+    <button className="iconbtn burger" aria-label="Open menu" aria-expanded={panel==="menu"} onClick={()=>setPanel("menu")}><Menu {...IC}/></button>
     <Link href="/" className="logo"><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
     <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><button onClick={()=>setPanel("bouquet")} style={{border:0,background:"none",fontWeight:550,padding:0}}>Bouquet</button><a href="/#outlets">Outlets</a></div>
     <button className="searchbar" onClick={()=>setPanel("search")}><Search size={16} strokeWidth={1.9}/> Search for glow, brands, concerns…</button>
@@ -66,8 +69,6 @@ export default function Store({children}:{children:React.ReactNode}){
     <button className="iconbtn" aria-label="Wishlist" onClick={()=>toast(wish.length?`${wish.length} item(s) in your wishlist`:"Your wishlist is empty — tap the heart on any product")}><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<span className="badge">{wish.length}</span>}</button>
     <button className="iconbtn" aria-label="Cart" onClick={()=>setPanel("cart")}><ShoppingBag {...IC}/>{count>0&&<span className="badge">{count}</span>}</button>
    </nav>
-   <div className="trending"><span>Trending:</span>{["sunscreen","niacinamide","lipstick","vitamin C","retinol","bridal glow"].map(t=><Link key={t} className="chip" href={`/shop?q=${encodeURIComponent(t)}`}>{t}</Link>)}
-   <span className="sp">Authentic · Imported · Sealed &amp; Verified</span></div>
   </div></header>
   <main>{children}</main>
   <footer className="site" id="outlets"><div className="wrap">
@@ -83,14 +84,15 @@ export default function Store({children}:{children:React.ReactNode}){
    </div>
    <div className="copy"><span>© {new Date().getFullYear()} Go Go Gorgeous. All rights reserved.</span><span>100% Authentic · Sealed &amp; Verified · Made with care in Bangladesh</span><span>bKash · Nagad · Visa · Mastercard · COD</span></div>
   </div></footer>
-  <nav className="bottomnav">
-   <Link href="/"><Home size={20} strokeWidth={1.9}/>Home</Link>
-   <Link href="/shop"><StoreIcon size={20} strokeWidth={1.9}/>Shop</Link>
+  <nav className="bottomnav" aria-label="Mobile navigation">
+   <Link href="/" className={pathname==="/"?"active":""} aria-current={pathname==="/"?"page":undefined}><Home size={20} strokeWidth={1.9}/>Home</Link>
+   <Link href="/shop" className={pathname.startsWith("/shop")||pathname.startsWith("/product")?"active":""} aria-current={pathname.startsWith("/shop")?"page":undefined}><StoreIcon size={20} strokeWidth={1.9}/>Shop</Link>
    <a href={WA} target="_blank" rel="noreferrer"><span className="wa"><MessageCircle size={24} strokeWidth={1.9}/></span>WhatsApp</a>
    <button onClick={()=>setPanel("cart")}><span className="bnbag"><ShoppingBag size={20} strokeWidth={1.9}/>{count>0&&<i>{count}</i>}</span>Cart</button>
   </nav>
   {msg&&<div className="toast" role="status">{msg}</div>}
   {panel&&<div className="overlay" onClick={()=>setPanel(null)}/>}
+  {panel==="menu"&&<MenuDrawer close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>setPanel("bouquet")} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")}/>}
   {panel==="cart"&&<CartDrawer close={()=>setPanel(null)} subtotal={subtotal}/>}
   {panel==="search"&&<SearchModal close={()=>setPanel(null)}/>}
   {panel==="quiz"&&<QuizModal close={()=>setPanel(null)}/>}
@@ -222,4 +224,33 @@ function BouquetModal({close}:{close:()=>void}){
    <span className="sub">{sel.length} item(s) selected</span>
   </div>
  </div></div>;
+}
+
+
+function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,openCart}:{close:()=>void;openSearch:()=>void;openBouquet:()=>void;openQuiz:()=>void;wishCount:number;cartCount:number;openCart:()=>void}){
+ const item=(icon:React.ReactNode,label:string,sub:string,fn:()=>void)=>
+  <button key={label} className="menuitem" onClick={fn}><span className="menuicon">{icon}</span><span className="menutx"><b>{label}</b><small>{sub}</small></span><ChevronRight size={17} strokeWidth={1.9}/></button>;
+ const link=(icon:React.ReactNode,label:string,sub:string,href:string)=>
+  <Link key={label} className="menuitem" href={href} onClick={close}><span className="menuicon">{icon}</span><span className="menutx"><b>{label}</b><small>{sub}</small></span><ChevronRight size={17} strokeWidth={1.9}/></Link>;
+ return <aside className="drawer menudrawer" aria-label="Menu">
+  <div className="drawerhead">
+   <Link href="/" className="logo" onClick={close}><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
+   <button className="iconbtn" onClick={close} aria-label="Close menu"><X size={18} strokeWidth={1.9}/></button>
+  </div>
+  <div className="drawerbody menubody">
+   <button className="menusearch" onClick={openSearch}><Search size={17} strokeWidth={1.9}/> Search product, brand or concern…</button>
+   <p className="menulabel">Menu</p>
+   {link(<StoreIcon size={19} strokeWidth={1.9}/>,"Shop","All beauty · filters & categories","/shop")}
+   {link(<Tag size={19} strokeWidth={1.9}/>,"Brands","Brands A–Z","/shop?cat=Brands")}
+   {link(<Sparkles size={19} strokeWidth={1.9}/>,"Concerns","Problem → solution, one tap","/#concerns")}
+   {item(<Gift size={19} strokeWidth={1.9}/>,"Makeup Bouquet","Build & wrap your gift",openBouquet)}
+   {link(<MapPin size={19} strokeWidth={1.9}/>,"Outlets","Banani · Dhanmondi · Uttara · Chattogram","/#outlets")}
+   <p className="menulabel">Help &amp; account</p>
+   {item(<Sparkles size={19} strokeWidth={1.9}/>,"60-second skin quiz","Personal routine, no sign-up",openQuiz)}
+   {item(<Heart size={19} strokeWidth={1.9}/>,"Wishlist",wishCount?`${wishCount} saved item(s)`:"Your saved products",close)}
+   {item(<ShoppingBag size={19} strokeWidth={1.9}/>,"Your bag",cartCount?`${cartCount} item(s)`:"Your bag is empty",openCart)}
+   <a className="menuwa" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={19} strokeWidth={1.9}/><span><b>Chat on WhatsApp</b><small>Free advice · shade check included</small></span></a>
+   <p className="menunote">Since 2014 · 4 outlets · 100% authentic imported<br/>Prices shown upfront — no inbox needed.</p>
+  </div>
+ </aside>;
 }
