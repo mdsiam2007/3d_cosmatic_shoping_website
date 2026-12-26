@@ -11,6 +11,7 @@
     "pack-assets": "node scripts/pack-assets.mjs"
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
@@ -20,6 +21,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.7.0"
   }
 }

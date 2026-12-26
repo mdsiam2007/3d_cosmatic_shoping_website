@@ -1,35 +1,44 @@
 "use client";
 import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from "react";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
+import {usePathname,useRouter} from "next/navigation";
+import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
 import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
-type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number)=>void;setQty:(id:string,q:number)=>void;toggleWish:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
+type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number,origin?:{x:number;y:number})=>void;setQty:(id:string,q:number)=>void;clearCart:()=>void;toggleWish:(id:string)=>void;moveWishToCart:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
 const C=createContext<Ctx>(null as any);
 export const useStore=()=>useContext(C);
 const WA="https://wa.me/8801716400425";
 
-export function Reveal({children,className=""}:{children:React.ReactNode;className?:string}){
- const ref=useRef<HTMLDivElement>(null);
- useEffect(()=>{const el=ref.current;if(!el)return;const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){el.classList.add("in");o.disconnect()}}),{threshold:0,rootMargin:'240px'});o.observe(el);return()=>o.disconnect()},[]);
- return <div ref={ref} className={"reveal "+className}>{children}</div>;
+export function Reveal({children,className="",delay=0}:{children:React.ReactNode;className?:string;delay?:number}){
+ const reduce=useReducedMotion();
+ return <motion.div className={"reveal-motion "+className} initial={reduce?false:{opacity:0,y:34,scale:.985}} whileInView={{opacity:1,y:0,scale:1}} viewport={{once:true,margin:"-40px"}} transition={{duration:.72,delay,ease:[.2,.8,.25,1]}}>{children}</motion.div>;
+}
+export function CountUp({to,suffix=""}:{to:number;suffix?:string}){
+ const ref=useRef<HTMLSpanElement>(null);const reduce=useReducedMotion();
+ useEffect(()=>{const el=ref.current;if(!el)return;if(reduce){el.textContent=(to===2014?String(to):to.toLocaleString())+suffix;return}
+  let raf=0;const ob=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;ob.disconnect();const t0=performance.now();
+   const tick=(t:number)=>{const k=Math.min(1,(t-t0)/1300);const e=1-Math.pow(1-k,3);el.textContent=(to===2014?String(Math.round(to*e)):Math.round(to*e).toLocaleString())+suffix;if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)},{threshold:.4});
+  ob.observe(el);return()=>{ob.disconnect();cancelAnimationFrame(raf)}},[to,suffix,reduce]);
+ return <span ref={ref}>0{suffix}</span>;
 }
 
 export function ProductCard({p}:{p:Product}){
- const s=useStore();
- return <article className="card">
+ const s=useStore();const [burst,setBurst]=useState(0);
+ const wished=s.wish.includes(p.id);
+ return <motion.article className="card" whileHover={{y:-7}} whileTap={{scale:.985}} transition={{type:"spring",stiffness:320,damping:24}}>
   <div className="im" style={{background:p.bg}}>
    {p.badge&&<span className="tag">{p.badge}</span>}
-   <button className={"heart"+(s.wish.includes(p.id)?" on":"")} aria-label="Wishlist" onClick={()=>s.toggleWish(p.id)}><Heart size={17} strokeWidth={1.9} fill={s.wish.includes(p.id)?"currentColor":"none"}/></button>
+   <button className={"heart"+(wished?" on":"")} aria-label="Wishlist" onClick={()=>{if(!wished)setBurst(Date.now());s.toggleWish(p.id)}}><Heart size={17} strokeWidth={1.9} fill={wished?"currentColor":"none"}/>{burst>0&&<span className="heartburst" key={burst}>{[0,1,2,3,4,5].map(i=><i key={i} style={{"--a":`${i*60}deg`} as React.CSSProperties}/>)}</span>}</button>
    <Link href={`/product/${p.id}`} onClick={()=>s.view(p.id)} aria-label={p.name}><img src={p.img} alt={`${p.brand} ${p.name}`} className={p.photo?"photo":""} loading="lazy"/></Link>
   </div>
   <div className="bd"><span className="brand">{p.brand}</span>
    <h3><Link href={`/product/${p.id}`} onClick={()=>s.view(p.id)}>{p.name}</Link></h3>
    <div className="cardfoot"><span className="price">{p.priceNote?p.priceNote+" ":""}{taka(p.price)}</span>
-   <span style={{display:"flex",gap:6}}><button className="chip" onClick={()=>s.quick(p)}>Quick view</button><button className="addbtn" onClick={()=>s.add(p.id)}>+ Add</button></span></div>
-  </div></article>;
+   <span style={{display:"flex",gap:6}}><button className="chip" onClick={()=>s.quick(p)}>Quick view</button><button className="addbtn" onClick={e=>s.add(p.id,1,{x:e.clientX,y:e.clientY})}>+ Add</button></span></div>
+  </div></motion.article>;
 }
 
 export default function Store({children}:{children:React.ReactNode}){
@@ -38,7 +47,7 @@ export default function Store({children}:{children:React.ReactNode}){
  const [recent,setRecent]=useState<string[]>([]);
  const [shade,setShadeState]=useState(2);
  const [panel,setPanel]=useState<null|"cart"|"search"|"quiz"|"bouquet"|"routine"|"menu">(null);
- const pathname=usePathname();
+ const pathname=usePathname();const router=useRouter();const [fly,setFly]=useState<{id:number;x:number;y:number}|null>(null);
  const [qv,setQv]=useState<Product|null>(null);
  const [routineId,setRoutineId]=useState("acne");
  const [msg,setMsg]=useState("");
@@ -46,8 +55,10 @@ export default function Store({children}:{children:React.ReactNode}){
  useEffect(()=>{try{localStorage.setItem("ggg",JSON.stringify({cart,wish,recent,shade}))}catch{}},[cart,wish,recent,shade]);
  const toast=(m:string)=>{setMsg(m);setTimeout(()=>setMsg(""),2600)};
  const ctx:Ctx={cart,wish,recent,shade,
-  add:(id,q=1)=>{setCart(c=>({...c,[id]:(c[id]||0)+q}));toast(`${byId(id).brand} added to your bag`)},
+  add:(id,q=1,origin)=>{setCart(c=>({...c,[id]:(c[id]||0)+q}));toast(`${byId(id).brand} added to your bag`);if(origin){const fid=Date.now();setFly({id:fid,x:origin.x,y:origin.y});setTimeout(()=>setFly(f=>f?.id===fid?null:f),850)}},
   setQty:(id,q)=>setCart(c=>{const n={...c};if(q<=0)delete n[id];else n[id]=q;return n}),
+  clearCart:()=>setCart({}),
+  moveWishToCart:id=>{setWish(w=>w.filter(x=>x!==id));setCart(c=>({...c,[id]:(c[id]||0)+1}));toast(`${byId(id).brand} moved to your bag`)},
   toggleWish:id=>{setWish(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);toast(wish.includes(id)?"Removed from wishlist":"Saved to wishlist")},
   openCart:()=>setPanel("cart"),openSearch:()=>setPanel("search"),quick:p=>{setQv(p);ctx.view(p.id)},
   openQuiz:()=>setPanel("quiz"),openBouquet:()=>setPanel("bouquet"),
@@ -66,8 +77,8 @@ export default function Store({children}:{children:React.ReactNode}){
     <button className="searchbar" onClick={()=>setPanel("search")}><Search size={16} strokeWidth={1.9}/> Search for glow, brands, concerns…</button>
     <button className="iconbtn" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
     <a className="iconbtn" aria-label="WhatsApp" href={WA} target="_blank" rel="noreferrer" style={{color:"#1faa59"}}><MessageCircle {...IC}/></a>
-    <button className="iconbtn" aria-label="Wishlist" onClick={()=>toast(wish.length?`${wish.length} item(s) in your wishlist`:"Your wishlist is empty — tap the heart on any product")}><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<span className="badge">{wish.length}</span>}</button>
-    <button className="iconbtn" aria-label="Cart" onClick={()=>setPanel("cart")}><ShoppingBag {...IC}/>{count>0&&<span className="badge">{count}</span>}</button>
+    <Link className="iconbtn" aria-label="Wishlist" href="/wishlist"><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<motion.span key={wish.length} className="badge" initial={{scale:.4}} animate={{scale:[.4,1.35,1]}} transition={{duration:.45}}>{wish.length}</motion.span>}</Link>
+    <button className="iconbtn" aria-label="Cart" onClick={()=>setPanel("cart")}><ShoppingBag {...IC}/>{count>0&&<motion.span key={count} className="badge" initial={{scale:.4}} animate={{scale:[.4,1.4,1]}} transition={{duration:.45}}>{count}</motion.span>}</button>
    </nav>
   </div></header>
   <main>{children}</main>
@@ -84,13 +95,15 @@ export default function Store({children}:{children:React.ReactNode}){
    </div>
    <div className="copy"><span>© {new Date().getFullYear()} Go Go Gorgeous. All rights reserved.</span><span>100% Authentic · Sealed &amp; Verified · Made with care in Bangladesh</span><span>bKash · Nagad · Visa · Mastercard · COD</span></div>
   </div></footer>
-  <nav className="bottomnav" aria-label="Mobile navigation">
+  <motion.nav className="bottomnav" aria-label="Mobile navigation" initial={{y:80,opacity:0}} animate={{y:0,opacity:1}} transition={{type:"spring",stiffness:260,damping:26,delay:.15}}>
    <Link href="/" className={pathname==="/"?"active":""} aria-current={pathname==="/"?"page":undefined}><Home size={20} strokeWidth={1.9}/>Home</Link>
    <Link href="/shop" className={pathname.startsWith("/shop")||pathname.startsWith("/product")?"active":""} aria-current={pathname.startsWith("/shop")?"page":undefined}><StoreIcon size={20} strokeWidth={1.9}/>Shop</Link>
-   <a href={WA} target="_blank" rel="noreferrer"><span className="wa"><MessageCircle size={24} strokeWidth={1.9}/></span>WhatsApp</a>
-   <button onClick={()=>setPanel("cart")}><span className="bnbag"><ShoppingBag size={20} strokeWidth={1.9}/>{count>0&&<i>{count}</i>}</span>Cart</button>
-  </nav>
-  {msg&&<div className="toast" role="status">{msg}</div>}
+   <Link href="/wishlist" className={pathname.startsWith("/wishlist")?"active":""} aria-current={pathname.startsWith("/wishlist")?"page":undefined}><span className="bnbag"><Heart size={20} strokeWidth={1.9} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<motion.i key={wish.length} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{wish.length}</motion.i>}</span>Wishlist</Link>
+   <button onClick={()=>setPanel("cart")} className={pathname.startsWith("/checkout")?"active":""}><span className="bnbag"><ShoppingBag size={20} strokeWidth={1.9}/>{count>0&&<motion.i key={count} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{count}</motion.i>}</span>Cart</button>
+   <a href={WA} target="_blank" rel="noreferrer"><span className="wa"><MessageCircle size={22} strokeWidth={1.9}/></span>WhatsApp</a>
+  </motion.nav>
+  <AnimatePresence>{fly&&<motion.span key={fly.id} className="flydot" initial={{x:fly.x-9,y:fly.y-9,scale:1,opacity:1}} animate={{x:innerWidth-52,y:innerHeight-92,scale:.35,opacity:.7}} exit={{opacity:0}} transition={{duration:.8,ease:[.3,.7,.3,1]}}/>}</AnimatePresence>
+  <AnimatePresence>{msg&&<motion.div className="toast" role="status" initial={{opacity:0,y:26,scale:.94}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:16,scale:.96}} transition={{type:"spring",stiffness:380,damping:28}}>{msg}</motion.div>}</AnimatePresence>
   {panel&&<div className="overlay" onClick={()=>setPanel(null)}/>}
   {panel==="menu"&&<MenuDrawer close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>setPanel("bouquet")} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")}/>}
   {panel==="cart"&&<CartDrawer close={()=>setPanel(null)} subtotal={subtotal}/>}
@@ -109,11 +122,11 @@ function CartDrawer({close,subtotal}:{close:()=>void;subtotal:number}){
   <div className="drawerhead"><h2 style={{fontSize:26}}>Your bag</h2><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
   <div className="drawerbody">
    {items.length===0?<div style={{textAlign:"center",padding:"50px 10px"}}><div className="emptybag"><PackageOpen size={44} strokeWidth={1.4}/></div><p className="sub">Your bag is empty — your glow-up is waiting.</p><Link className="btn" href="/shop" onClick={close}>Shop bestsellers</Link></div>
-   :items.map(([id,q])=>{const p=byId(id);return <div className="cartline" key={id}><img src={p.img} alt=""/><div style={{flex:1}}>
+   :items.map(([id,q],idx)=>{const p=byId(id);return <motion.div className="cartline" key={id} initial={{opacity:0,x:34}} animate={{opacity:1,x:0}} transition={{delay:idx*.07,duration:.42,ease:[.2,.8,.25,1]}}><img src={p.img} alt=""/><div style={{flex:1}}>
      <span className="brand">{p.brand}</span><div style={{fontWeight:600}}>{p.name}</div>
      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:8}}>
       <span className="qty"><button aria-label="Decrease" onClick={()=>s.setQty(id,q-1)}><Minus size={15}/></button>{q}<button aria-label="Increase" onClick={()=>s.setQty(id,q+1)}><Plus size={15}/></button></span>
-      <b style={{color:"var(--maroon)"}}>{taka(p.price*q)}</b></div></div></div>})}
+      <b style={{color:"var(--maroon)"}}>{taka(p.price*q)}</b></div></div></motion.div>})}
   </div>
   {items.length>0&&<div className="drawerfoot">
    <div className="progress"><i style={{width:Math.min(100,subtotal/30)+"%"}}/></div>
@@ -121,7 +134,7 @@ function CartDrawer({close,subtotal}:{close:()=>void;subtotal:number}){
    <div style={{display:"flex",justifyContent:"space-between"}}><span>Subtotal</span><b>{taka(subtotal)}</b></div>
    <div style={{display:"flex",justifyContent:"space-between",color:"var(--muted)"}}><span>Delivery (Dhaka/Chattogram)</span><span>{subtotal>=3000?"Free":taka(delivery)}</span></div>
    <div style={{display:"flex",justifyContent:"space-between",fontSize:19,margin:"8px 0 14px"}}><b>Total</b><b style={{color:"var(--maroon)"}}>{taka(subtotal+(subtotal>=3000?0:delivery))}</b></div>
-   <button className="btn" style={{width:"100%",justifyContent:"center"}} onClick={()=>s.toast("Checkout demo — order confirmation will connect to payment & WhatsApp")}>Checkout securely →</button>
+   <Link className="btn" style={{width:"100%",justifyContent:"center"}} href="/checkout" onClick={close}>Checkout securely →</Link>
    <p className="sub" style={{fontSize:12.5,textAlign:"center"}}>Sealed &amp; batch-checked before dispatch · COD, bKash, Nagad, cards</p>
   </div>}
  </aside>;
@@ -247,7 +260,7 @@ function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,o
    {link(<MapPin size={19} strokeWidth={1.9}/>,"Outlets","Banani · Dhanmondi · Uttara · Chattogram","/#outlets")}
    <p className="menulabel">Help &amp; account</p>
    {item(<Sparkles size={19} strokeWidth={1.9}/>,"60-second skin quiz","Personal routine, no sign-up",openQuiz)}
-   {item(<Heart size={19} strokeWidth={1.9}/>,"Wishlist",wishCount?`${wishCount} saved item(s)`:"Your saved products",close)}
+   {link(<Heart size={19} strokeWidth={1.9}/>,"Wishlist",wishCount?`${wishCount} saved item(s)`:"Your saved products","/wishlist")}
    {item(<ShoppingBag size={19} strokeWidth={1.9}/>,"Your bag",cartCount?`${cartCount} item(s)`:"Your bag is empty",openCart)}
    <a className="menuwa" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={19} strokeWidth={1.9}/><span><b>Chat on WhatsApp</b><small>Free advice · shade check included</small></span></a>
    <p className="menunote">Since 2014 · 4 outlets · 100% authentic imported<br/>Prices shown upfront — no inbox needed.</p>

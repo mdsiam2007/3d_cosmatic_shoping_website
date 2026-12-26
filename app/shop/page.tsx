@@ -1,5 +1,6 @@
 "use client";
-import {Suspense,useMemo,useState} from "react";
+import {Suspense,useEffect,useMemo,useState} from "react";
+import {motion,AnimatePresence} from "framer-motion";
 import {useSearchParams} from "next/navigation";
 import {PRODUCTS} from "@/lib/products";
 import {ProductCard,Reveal} from "@/components/Store";
@@ -9,7 +10,8 @@ function ShopInner(){
  const [cat,setCat]=useState(sp.get("cat")||"All");
  const [q,setQ]=useState(sp.get("q")||"");
  const [sort,setSort]=useState("featured");
- const [max,setMax]=useState(11000);
+ const [max,setMax]=useState(11000);const [loading,setLoading]=useState(true);
+ useEffect(()=>{const t=setTimeout(()=>setLoading(false),650);return()=>clearTimeout(t)},[]);
  const cats=["All","Makeup","Lips","Skincare","K-Beauty","Brands"];
  const brands=[...new Set(PRODUCTS.map(p=>p.brand))].sort();
  const list=useMemo(()=>{
@@ -34,9 +36,10 @@ function ShopInner(){
    </select>
    <span className="sub">{list.length} product(s)</span>
   </div>
-  {list.length===0?<div className="panel" style={{textAlign:"center",padding:50}}><h2>No match found</h2><p className="sub">Try a different brand, concern or price — or ask us on WhatsApp, we will find it for you.</p>
+  {loading?<div className="grid products" aria-label="Loading products">{Array.from({length:8}).map((_,i)=><div className="skeletoncard" key={i}><i/><b/><span/><span className="short"/></div>)}</div>
+  :list.length===0?<div className="panel" style={{textAlign:"center",padding:50}}><h2>No match found</h2><p className="sub">Try a different brand, concern or price — or ask us on WhatsApp, we will find it for you.</p>
    <button className="btn" onClick={()=>{setQ("");setCat("All");setMax(11000)}}>Clear filters</button></div>
-  :<div className="grid products">{list.map(p=><Reveal key={p.id}><ProductCard p={p}/></Reveal>)}</div>}
+  :<motion.div className="grid products" layout><AnimatePresence mode="popLayout">{list.map((p,i)=><motion.div key={p.id} layout initial={{opacity:0,y:26,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,scale:.94}} transition={{delay:Math.min(i,11)*.045,duration:.45,ease:[.2,.8,.25,1]}}><ProductCard p={p}/></motion.div>)}</AnimatePresence></motion.div>}
  </div>;
 }
 export default function Shop(){return <Suspense fallback={<div className="wrap" style={{padding:40}}>Loading shop…</div>}><ShopInner/></Suspense>}
