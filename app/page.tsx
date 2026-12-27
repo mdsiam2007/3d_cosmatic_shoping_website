@@ -45,14 +45,9 @@ export default function Home(){
     </div>
     <motion.button className="hero2-card hero2-card-a" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add("ct-lipstick",1,{x:r.left+r.width/2,y:r.top,img:byId("ct-lipstick").img})}} whileTap={{scale:.96}} aria-label="Add Charlotte Tilbury Matte Revolution Lipstick to bag">
      <img src="/assets/gg/ct-lipstick.webp" alt="Charlotte Tilbury Matte Revolution Lipstick"/>
-     <span><b>Charlotte Tilbury</b><small>Matte Revolution</small></span><i>+ Add</i>
-    </motion.button>
-    <motion.button className="hero2-card hero2-card-b" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add("elf-lip-oil",1,{x:r.left+r.width/2,y:r.top,img:byId("elf-lip-oil").img})}} whileTap={{scale:.96}} aria-label="Add e.l.f. Glow Reviver Lip Oil to bag">
-     <img src="/assets/gg/elf-lip-oil.webp" alt="e.l.f. Glow Reviver Lip Oil"/>
-     <span><b>e.l.f. Lip Oil</b><small>Glow Reviver</small></span><i>+ Add</i>
+     <span><b>Charlotte Tilbury</b><small>Matte Revolution Lipstick</small><em>{taka(byId("ct-lipstick").price)}</em></span><i>+ Add</i>
     </motion.button>
     <div className="hero2-badge"><ShieldCheck size={17}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></div>
-    <img className="hero2-trending" src="/assets/original/trending-now.webp" alt="Trending now at Go Go Gorgeous — original store banner"/>
    </motion.div>
   </section>
   {/* TRUST ROW — below hero image, before brand marquee (Md correction 2026-12-27) */}

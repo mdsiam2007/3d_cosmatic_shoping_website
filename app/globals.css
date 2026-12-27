@@ -916,3 +916,77 @@ footer.site{animation:footerReveal .9s ease both}
  .searchhead{padding:18px 18px 8px}
  .searchresults{padding:6px 18px calc(20px + env(safe-area-inset-bottom))}
 }
+
+/* --- Md corrections 2026-12-27: realistic bag, refined hero card, bilingual, store finder --- */
+/* photorealistic paper bag (photo asset, logo printed on front) */
+.packbag{width:168px;height:237px;filter:drop-shadow(0 34px 30px rgba(109,16,40,.35))}
+.packbag-img{width:100%;height:100%;object-fit:contain;display:block}
+.packbag-check{top:64px;right:-6px}
+.packbag-packed{top:34px}
+.packbag-spark{top:78px}
+.packfly{z-index:171}
+/* refined hero: one elegant glass product card + small badge, no clutter below */
+.hero2-visual{min-height:520px}
+.hero2-arch{inset:0 64px 26px 64px}
+.hero2-card{max-width:240px;background:rgba(255,252,248,.82);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:10px 12px;box-shadow:0 22px 48px rgba(109,16,40,.20)}
+.hero2-card img{width:52px;height:62px;border-radius:13px;background:linear-gradient(150deg,#fbe3ec,#f6cdbd)}
+.hero2-card b{font-size:13.5px;letter-spacing:.01em}
+.hero2-card small{font-size:11.5px}
+.hero2-card em{font-style:normal;font-weight:800;color:var(--gold);font-size:13px;margin-top:2px}
+.hero2-card i{background:linear-gradient(135deg,var(--maroon),#8e1c3c);padding:8px 12px;box-shadow:0 8px 18px rgba(109,16,40,.32)}
+.hero2-card-a{top:auto;bottom:104px;left:-6px}
+.hero2-badge{top:22px;right:14px;background:rgba(255,252,248,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:8px 14px 8px 11px}
+.hero2-nameplate{right:22px;bottom:18px}
+@media(max-width:1020px){.hero2-visual{min-height:500px}}
+@media(max-width:680px){
+ .hero2-visual{min-height:440px}
+ .hero2-arch{inset:0 30px 22px 30px}
+ .hero2-card{max-width:236px;padding:8px 10px;border-radius:17px}
+ .hero2-card img{width:42px;height:52px}
+ .hero2-card-a{bottom:118px;left:0}
+ .hero2-badge{top:12px;right:2px;padding:7px 11px 7px 9px}
+ .hero2-nameplate{right:16px;bottom:14px;max-width:52%}
+}
+@media(max-width:400px){.hero2-visual{min-height:416px}.hero2-arch{inset:0 22px 20px 22px}.hero2-card{max-width:222px}}
+@media(max-width:340px){.hero2-visual{min-height:392px}.hero2-arch{inset:0 14px 18px 14px}.hero2-card img{display:block;width:36px;height:46px}.hero2-card{max-width:208px}}
+/* language toggle */
+.langbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--maroon);font-weight:800;font-size:13.5px;box-shadow:0 8px 20px rgba(109,16,40,.10);cursor:pointer;transition:.25s;flex:none}
+.langbtn:hover{transform:translateY(-1px);border-color:var(--gold);box-shadow:0 12px 26px rgba(109,16,40,.16)}
+.langbtn:active{transform:scale(.96)}
+.langpill{font-size:11.5px;font-weight:800;color:var(--maroon);background:var(--blush);border-radius:999px;padding:5px 10px;white-space:nowrap}
+html[lang="bn"] body{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] .serif{font-family:"Playfair Display","Hind Siliguri","Noto Sans Bengali",Georgia,serif;line-height:1.28}
+html[lang="bn"] .hero2-title{line-height:1.24}
+html[lang="bn"] .btn,html[lang="bn"] .chip,html[lang="bn"] .bottomnav a,html[lang="bn"] .bottomnav button{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,sans-serif}
+@media(max-width:680px){.langbtn{min-height:40px;padding:7px 10px;font-size:12.5px;gap:4px}.langbtn svg{width:15px;height:15px}}
+@media(max-width:360px){.langbtn span{display:none}.langbtn{padding:8px}}
+/* footer store finder */
+.footstores{min-width:0}
+.stores-toggle{display:flex;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;cursor:pointer;transition:.25s;text-align:left}
+.stores-toggle:hover{background:rgba(255,255,255,.13)}
+.stores-toggle>span:first-child{display:inline-flex;align-items:center;gap:8px}
+.stores-count{margin-left:auto;font-size:11.5px;font-weight:700;color:#e7c98a;background:rgba(231,201,138,.14);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.stores-toggle svg{transition:transform .35s}
+.stores-toggle svg.rot{transform:rotate(90deg)}
+.stores-list{overflow:hidden;display:grid;gap:10px}
+.storecard{margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.storecard b{color:#fff;font-size:14.5px}
+.storecard p{margin:4px 0 9px;font-size:12.5px;line-height:1.5;color:#e8c4cd}
+.storeactions{display:flex;gap:8px;flex-wrap:wrap}
+.storeactions a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 11px;border-radius:999px;transition:.25s}
+.storeactions a:hover{background:var(--gold);color:var(--maroon)}
+/* stores sheet + floating WhatsApp */
+.wafloat{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;width:54px;height:54px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 16px 34px rgba(31,170,89,.45);border:3px solid #fff;transition:.25s}
+.wafloat:hover{transform:translateY(-3px) scale(1.05)}
+@media(min-width:861px){.wafloat{bottom:26px;right:26px}}
+.storesbox{width:min(680px,100%);max-height:92dvh;overflow-y:auto;padding:28px}
+.storeshead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.storeshead h2{font-size:30px;margin-top:5px}
+.storesgrid{display:grid;gap:12px;margin-top:20px}
+.storesheet-card{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(109,16,40,.07)}
+.storesheet-card b{color:var(--maroon);font-size:16px}
+.storesheet-card p{margin:4px 0 11px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.storepin{flex:none;width:42px;height:42px;border-radius:50%;background:var(--blush);color:var(--maroon);display:grid;place-items:center}
+.storeactions.light a{background:var(--blush);color:var(--maroon);border-color:var(--line)}
+.storeactions.light a:hover{background:var(--maroon);color:#fff}
+@media(max-width:680px){.storesbox{padding:22px 18px}.storeshead h2{font-size:25px}.wafloat{width:50px;height:50px;right:12px}}
