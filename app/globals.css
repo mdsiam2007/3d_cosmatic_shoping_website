@@ -1405,3 +1405,36 @@ html[lang="bn"] .btn,html[lang="bn"] .chip,html[lang="bn"] .bottomnav a,html[lan
 .bq-shadow{display:none}
 @media(max-width:560px){.bouquet-3d{width:min(108%,460px)}.bq-product{max-width:64px}}
 
+
+/* Bouquet style picker + download (Md 2026-12-27) */
+.bq-style-label{font-weight:650;color:var(--maroon);font-size:14px;margin:0 2px 9px}
+.bq-styles{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bq-styles::-webkit-scrollbar{display:none}
+.bq-style{flex:0 0 88px;display:grid;gap:6px;justify-items:center;padding:8px 6px 9px;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.82);cursor:pointer;font:inherit;transition:.22s}
+.bq-style img{width:72px;height:72px;object-fit:cover;border-radius:11px;pointer-events:none}
+.bq-style span{font-size:11px;font-weight:600;color:var(--muted);line-height:1.25;text-align:center;min-height:27px;display:flex;align-items:center}
+.bq-style:hover{border-color:rgba(166,43,76,.45);transform:translateY(-2px)}
+.bq-style.on{border-color:var(--maroon);background:#fdf0f3;box-shadow:0 12px 26px rgba(109,16,40,.14)}
+.bq-style.on span{color:var(--maroon)}
+.bq-product{height:calc(27% * var(--bqh,1));width:auto;max-width:26%}
+.bq-front{clip-path:inset(calc(var(--front,43%) - 4%) 0 0 0);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--front,43%) - 4%),rgba(0,0,0,.55) calc(var(--front,43%) + 1%),#000 calc(var(--front,43%) + 5%));mask-image:linear-gradient(180deg,transparent calc(var(--front,43%) - 4%),rgba(0,0,0,.55) calc(var(--front,43%) + 1%),#000 calc(var(--front,43%) + 5%))}
+.bq-download{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px auto 6px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font:inherit;font-weight:650;font-size:14.5px;cursor:pointer;transition:.22s;box-shadow:0 12px 26px rgba(109,16,40,.12)}
+.bq-download:hover:not(:disabled){background:var(--maroon);color:#fff;transform:translateY(-2px)}
+.bq-download:disabled{opacity:.45;cursor:not-allowed}
+.bq-download svg{flex:none}
+@media(max-width:560px){.bq-style{flex-basis:80px}.bq-style img{width:64px;height:64px}.bq-product{max-width:28%}}
+
+/* Footer pill buttons: icon+text fully inside pill (Md 2026-12-27).
+   footer.site a{display:block;line-height:1.9} was overriding pill layout. */
+.storeactions{align-items:center}
+.storeactions a,footer.site .storeactions a{display:inline-flex!important;align-items:center!important;justify-content:center;gap:7px;min-height:37px;padding:0 15px!important;line-height:1!important;font-size:12.5px;font-weight:650;white-space:nowrap;box-sizing:border-box;width:auto!important;border-radius:999px}
+.storeactions a svg{flex:none;display:block}
+footer.site .storeactions a:hover{transform:none}
+footer.site .waband-btn{display:inline-flex!important;align-items:center!important;justify-content:center;gap:10px;min-height:56px;padding:0 30px!important;line-height:1!important;white-space:nowrap;box-sizing:border-box}
+footer.site .waband-btn img{flex:none;display:block}
+footer.site .waband-btn:hover{transform:translateY(-2px)}
+.footchips span{display:inline-flex;align-items:center;gap:6px;line-height:1;min-height:30px;box-sizing:border-box}
+.links button{position:relative;padding:6px 0;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.links button:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.25s}
+.links button:hover:after{width:100%}
+@media(max-width:760px){footer.site .waband-btn{width:100%!important;min-height:54px;padding:0 18px!important}}
