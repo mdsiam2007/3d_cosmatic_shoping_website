@@ -307,7 +307,7 @@ function QuickView({p,close}:{p:Product;close:()=>void}){
     <button className="btn" onClick={()=>{s.add(p.id,q);close();s.openCart()}}>Add to bag · {taka(p.price*q)}</button>
     <button className="btn ghost" onClick={()=>s.toggleWish(p.id)}><Heart size={16} strokeWidth={1.9} fill={s.wish.includes(p.id)?"currentColor":"none"}/> {s.wish.includes(p.id)?"Saved":"Wishlist"}</button>
    </div>
-   <Link href={`/product/${p.id}`} onClick={close} style={{display:"inline-block",marginTop:16,color:"var(--maroon)",fontWeight:700}}>Full details &amp; shade help →</Link>
+   <Link href={`/product/${p.id}`} onClick={close} style={{display:"inline-block",marginTop:16,color:"var(--maroon)",fontWeight:600}}>Full details &amp; shade help →</Link>
   </div></div></div></motion.div>;
 }
 

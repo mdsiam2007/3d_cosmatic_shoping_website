@@ -103,7 +103,7 @@ export default function Home(){
      {SHADES.map((sh,i)=><button key={sh.name} className={"shade"+(s.shade===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}><i style={{background:sh.hex}}/>{sh.name}</button>)}
      <div style={{display:"flex",gap:10,alignItems:"center"}}>{["#b85c48","#c97b63","#a34a3e","#d99a82"].map(c=><span key={c} title="Lip swatch on your depth" style={{width:52,height:34,borderRadius:99,background:`linear-gradient(120deg,${SHADES[s.shade].hex} 55%,${c} 56%)`,border:"2px solid #fff",boxShadow:"0 6px 14px rgba(0,0,0,.15)"}}/>)}</div>
     </div>
-    <p className="sub">For foundation, concealer &amp; lip shades · Not sure? <a href={WA} target="_blank" rel="noreferrer" style={{color:"var(--maroon)",fontWeight:700}}>Try our live shade check on WhatsApp →</a></p>
+    <p className="sub">For foundation, concealer &amp; lip shades · Not sure? <a href={WA} target="_blank" rel="noreferrer" style={{color:"var(--maroon)",fontWeight:600}}>Try our live shade check on WhatsApp →</a></p>
    </div>
   </section></Reveal>
 
@@ -133,7 +133,7 @@ export default function Home(){
    <div className="sechead"><div><h2>Powered by ingredients</h2><p className="sub">Hero ingredients, proven results.</p></div></div>
    <div className="grid ingredients">
     {INGREDIENTS.map((g,i)=><Link key={g.name} href={`/shop?q=${g.q}`} className="ing" style={{background:["linear-gradient(135deg,#7a1430,#a62b4c)","linear-gradient(135deg,#d98a2b,#e8b04b)","linear-gradient(135deg,#4a1e3f,#7a2d5e)","linear-gradient(135deg,#2b5e6b,#4a90a4)"][i]}}>
-     <b>{g.name}</b><span>{g.note}</span><div style={{marginTop:26,fontWeight:700}}>Shop {g.name} →</div></Link>)}
+     <b>{g.name}</b><span>{g.note}</span><div style={{marginTop:26,fontWeight:600}}>Shop {g.name} →</div></Link>)}
    </div>
   </section></Reveal>
 
