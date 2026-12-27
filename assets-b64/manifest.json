@@ -21,7 +21,8 @@
     "chunk-018.txt",
     "chunk-019.txt",
     "chunk-020.txt",
-    "chunk-021.txt"
+    "chunk-021.txt",
+    "chunk-022.txt"
   ],
   "files": [
     "assets/extracted/img-54528dc5bb2f.webp",
@@ -63,6 +64,12 @@
     "assets/original/pink-bouquet.webp",
     "assets/original/sun-protection.webp",
     "assets/original/trending-now.webp",
-    "assets/original/wedding-basket.webp"
+    "assets/original/wedding-basket.webp",
+    "assets/pay/amex.png",
+    "assets/pay/gpay.png",
+    "assets/pay/lenden.png",
+    "assets/pay/pathaopay.png",
+    "assets/pay/rupalicash.png",
+    "assets/pay/sslcommerz.png"
   ]
 }

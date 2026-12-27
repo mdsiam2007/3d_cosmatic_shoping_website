@@ -54,7 +54,6 @@ export default function Store({children}:{children:React.ReactNode}){
  const reduceMotion=useReducedMotion();
  const [bagPulse,setBagPulse]=useState(0);
  const [intro,setIntro]=useState(false);
- const [storesOpen,setStoresOpen]=useState(false);
  const [lang,setLang]=useState<"en"|"bn">("en");
  const [langOpen,setLangOpen]=useState(false);
  useEffect(()=>{try{const l=localStorage.getItem("ggg-lang");if(l==="bn")setLang("bn")}catch{}},[]);
@@ -158,30 +157,34 @@ export default function Store({children}:{children:React.ReactNode}){
      <p className="footmail">info@gogogorgeous.com.bd</p></div>
     <div className="footcol"><h4>Shop</h4><Link href="/shop">Bestsellers</Link><Link href="/shop?cat=Skincare">Skincare</Link><Link href="/shop?cat=Makeup">Makeup</Link><Link href="/shop?cat=Lips">Lips</Link><Link href="/shop?cat=K-Beauty">K-Beauty</Link><Link href="/shop?cat=Brands">Brands A–Z</Link></div>
     <div className="footcol"><h4>Help</h4><a href="#concerns">Find my solution</a><button className="footlinkbtn" onClick={()=>setPanel("quiz")}>60-second skin quiz</button><a href="#proof">How we verify</a><a href="#outlets">Outlet pickup</a><p className="footnote">Delivery ৳80 Dhaka &amp; Chattogram · ৳130 elsewhere</p></div>
-    <div className="footcol footstores"><button className="stores-toggle" aria-expanded={storesOpen} onClick={()=>setStoresOpen(o=>!o)}><span><MapPin size={17}/> Our Stores</span><span className="stores-count">4 outlets</span><ChevronRight size={17} className={storesOpen?"rot":""}/></button>
-     <AnimatePresence initial={false}>{storesOpen&&<motion.div className="stores-list" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.45,ease:[.2,.8,.25,1]}}>
-      {OUTLETS.map(o=><div className="storecard" key={o.name}><b>{o.name}</b><p>{o.address}</p>
+    {[["Our Outlets",OUTLETS.slice(0,2)],["Visit Us",OUTLETS.slice(2,4)]].map(([h,list]:any)=><div className="footcol footstores" key={h}><h4>{h}</h4>
+     <div className="stores-list stores-static">
+      {list.map((o:any)=><div className="storecard" key={o.name}><b>{o.name}</b><p>{o.address}</p>
        <span className="storeactions">{o.phone&&<a href={`tel:${o.phone}`}><Phone size={13}/> Call {o.phone}</a>}
        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Go Go Gorgeous "+o.address)}`} target="_blank" rel="noreferrer"><MapPin size={13}/> Directions</a></span></div>)}
-     </motion.div>}</AnimatePresence></div>
-    <div className="footcol wacard">
-     <span className="waavatar"><MessageCircle size={22} strokeWidth={1.9}/><i/></span>
-     <h4>Confused where to start?</h4><p>Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p>
-     <a className="wabtn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17} strokeWidth={1.9}/> Chat on WhatsApp</a>
-     <div className="footperks">
+     </div></div>)}
+   </div>
+   <div className="waband">
+    <span className="waavatar waband-avatar"><img src="/assets/pay/whatsapp.svg" alt="WhatsApp" width={30} height={30}/><i/></span>
+    <div className="waband-copy">
+     <h4>Chat with our beauty consultant</h4>
+     <p>Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p>
+     <div className="footperks waband-perks">
       <span><Truck size={16} strokeWidth={1.9}/> Delivery across Bangladesh</span>
       <span><StoreIcon size={16} strokeWidth={1.9}/> Outlet pickup available</span>
       <span><ShieldCheck size={16} strokeWidth={1.9}/> Sealed &amp; batch-checked</span>
-     </div></div>
+     </div>
+    </div>
+    <a className="wabtn waband-btn" href={WA} target="_blank" rel="noreferrer"><img src="/assets/pay/whatsapp.svg" alt="" width={19} height={19}/> Chat on WhatsApp</a>
    </div>
    <div className="paystrip" aria-label="Secure payments via SSLCommerz">
     <div className="payhead">
      <span className="paylock"><ShieldCheck size={20} strokeWidth={1.9}/></span>
      <div><b>Secure payments via SSLCommerz</b><small>Pay with bKash, Nagad, Rocket, cards &amp; more — or cash on delivery.</small></div>
-     <span className="payverified"><BadgeCheck size={15} strokeWidth={2.1}/> Verified by <b data-no-i18n>SSLCOMMERZ</b></span>
+     <span className="payverified"><span>Verified by</span><img src="/assets/pay/sslcommerz.png" alt="SSLCOMMERZ" className="ssllogo"/></span>
     </div>
     <div className="paylogos" data-no-i18n>
-     {[["bkash","bKash"],["nagad","Nagad"],["rocket","Rocket"],["upay","Upay"],["visa","Visa"],["mastercard","Mastercard"],["unionpay","UnionPay"],["nexus","DBBL Nexus"],["dinersclub","Diners Club"],["tapnpay","Tap'n Pay"],["okwallet","OK Wallet"],["qcash","QCash"]].map(([f,n])=><span className="paytile" key={f} title={n}><img src={`/assets/pay/${f}.svg`} alt={n} loading="lazy"/></span>)}
+     {[["bkash.svg","bKash"],["nagad.svg","Nagad"],["rocket.svg","Rocket"],["upay.svg","Upay"],["visa.svg","Visa"],["mastercard.svg","Mastercard"],["amex.png","American Express"],["unionpay.svg","UnionPay"],["nexus.svg","DBBL Nexus"],["dinersclub.svg","Diners Club"],["qcash.svg","QCash"],["mtb.svg","MTB"],["stpay.svg","ST Pay"],["rupalicash.png","Rupali Cash"],["mycash.svg","MyCash"],["mcash.svg","MCash"],["tapnpay.svg","Tap'n Pay"],["pathaopay.png","Pathao Pay"],["okwallet.svg","OK Wallet"],["ipay.svg","iPay"],["gpay.png","Google Pay"],["islamicwallet.svg","Islamic Wallet"],["dmoney.svg","Dmoney"],["lenden.png","Lenden"]].map(([f,n])=><span className="paytile" key={f} title={n}><img src={`/assets/pay/${f}`} alt={n} loading="lazy"/></span>)}
      <span className="paytile paycod"><Banknote size={18} strokeWidth={1.9}/> COD</span>
     </div>
    </div>
