@@ -2,7 +2,17 @@
 import React,{useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import {motion,AnimatePresence} from "framer-motion";
-import {X,Send,Sparkles,Bot,ShoppingBag,ScanFace,Gift,HelpCircle,MapPin,Heart} from "lucide-react";
+import {X,Send,ShoppingBag,ScanFace,Gift,HelpCircle,MapPin,Heart} from "lucide-react";
+
+/* Elegant AI mark: rounded chat bubble with a gold sparkle inside + tiny star */
+function AiMark({size=24}:{size?:number}){
+ return <svg className="aimark" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M12 3.2c4.9 0 8.8 3.4 8.8 7.6 0 4.2-3.9 7.6-8.8 7.6-1 0-2-.15-2.9-.43L4.6 20.4l1.05-3.1C4.05 15.9 3.2 13.55 3.2 10.8 3.2 6.6 7.1 3.2 12 3.2Z"
+   stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/>
+  <path className="aimark-star" d="M12 6.2l1.3 3.1 3.1 1.3-3.1 1.3L12 15.1l-1.3-3.2-3.1-1.3 3.1-1.3L12 6.2Z"/>
+  <path className="aimark-star small" d="M17.6 4.1l.42 1.08 1.08.42-1.08.42L17.6 7.1l-.42-1.08-1.08-.42 1.08-.42L17.6 4.1Z"/>
+ </svg>;
+}
 import {useStore} from "./Store";
 import {taka} from "@/lib/products";
 import {respondToChat,GREETING,QUICK_CHIPS,chipText,productOf,type ChatReply,type Lang} from "@/lib/chatbot";
@@ -52,14 +62,14 @@ export default function Chatbot({lang,onStores,onQuiz}:{lang:Lang;onStores:()=>v
     initial={{opacity:0,y:34,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:22,scale:.97}}
     transition={{type:"spring",stiffness:320,damping:28}}>
    <header className="chathead">
-    <span className="chatavatar"><Sparkles size={20} strokeWidth={1.9}/><i/></span>
+    <span className="chatavatar"><AiMark size={23}/><i/></span>
     <div className="chattitle"><b>{L("Gorgeous Assistant","Gorgeous Assistant")}</b>
      <small><i className="chatdot"/>{L("Online · replies instantly","অনলাইন · সঙ্গে সঙ্গে উত্তর দেয়")}</small></div>
     <button className="iconbtn chatclose" onClick={()=>setOpen(false)} aria-label={L("Close chat","চ্যাট বন্ধ করুন")}><X size={18} strokeWidth={1.9}/></button>
    </header>
    <div className="chatbody" ref={bodyRef}>
     {msgs.map(m=><div key={m.id} className={"chatrow "+m.role}>
-     {m.role==="bot"&&<span className="chatmini"><Sparkles size={13} strokeWidth={2}/></span>}
+     {m.role==="bot"&&<span className="chatmini"><AiMark size={15}/></span>}
      <div className="chatbubblewrap">
       <motion.p className="chatbubble" initial={{opacity:0,y:10,scale:.97}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.32,ease:[.2,.8,.25,1]}}>{m.text}</motion.p>
       {m.reply?.productIds&&<div className="chatprods">
@@ -96,7 +106,7 @@ export default function Chatbot({lang,onStores,onQuiz}:{lang:Lang;onStores:()=>v
       </div>}
      </div>
     </div>)}
-    {typing&&<div className="chatrow bot"><span className="chatmini"><Sparkles size={13} strokeWidth={2}/></span>
+    {typing&&<div className="chatrow bot"><span className="chatmini"><AiMark size={15}/></span>
      <p className="chatbubble typing" aria-label={L("Assistant is typing","Assistant লিখছে")}><i/><i/><i/></p></div>}
    </div>
    <div className="chatquick" aria-label={L("Quick questions","Quick question")}>
@@ -114,7 +124,7 @@ export default function Chatbot({lang,onStores,onQuiz}:{lang:Lang;onStores:()=>v
   <motion.button className="chatfab" onClick={()=>setOpen(o=>!o)} aria-expanded={open}
    aria-label={open?L("Close chat","চ্যাট বন্ধ করুন"):L("Chat with Gorgeous Assistant","Gorgeous Assistant-এর সঙ্গে চ্যাট করুন")}
    whileHover={{y:-3,scale:1.04}} whileTap={{scale:.94}}>
-   {open?<X size={23} strokeWidth={2}/>:<><Bot size={23} strokeWidth={1.9}/><i className="chatfab-ai">AI</i></>}
+   {open?<X size={23} strokeWidth={2}/>:<><AiMark size={28}/><i className="chatfab-ai">AI</i></>}
    {!open&&<span className="chatfab-label">{L("Ask Gorgeous","জিজ্ঞেস করুন")}</span>}
    {!open&&unread>0&&<motion.i className="chatfab-badge" initial={{scale:0}} animate={{scale:[0,1.3,1]}} transition={{delay:.6,duration:.45}}>{unread}</motion.i>}
   </motion.button>

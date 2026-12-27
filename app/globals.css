@@ -1128,7 +1128,7 @@ footer.site .wacard h4{font-family:Fraunces,Georgia,serif;font-size:21px;letter-
 .storeactions a:hover{color:#fff!important;transform:none}
 .waband{display:flex;align-items:center;gap:24px;margin:4px 0 22px;padding:28px 32px;border:1px solid rgba(231,201,138,.38);border-radius:28px;background:linear-gradient(120deg,rgba(37,211,102,.16),rgba(255,255,255,.06) 42%,rgba(255,143,171,.12));box-shadow:0 24px 50px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.18)}
 .waband-avatar{flex:none;width:66px;height:66px;border-radius:22px;margin:0}
-.waband-avatar img,.waband-btn img{filter:invert(1)}
+.waband-avatar img,.waband-btn img{display:block}
 .waband-copy{flex:1;min-width:0}
 .waband-copy h4{font-family:Fraunces,Georgia,serif;font-size:25px;letter-spacing:0;text-transform:none;color:#fff;margin:0 0 6px;padding:0}
 .waband-copy h4:after{display:none}
@@ -1585,3 +1585,59 @@ body[data-page="product"] .chatfab{bottom:calc(146px + env(safe-area-inset-botto
 body[data-page="product"] .chatpanel{bottom:calc(210px + env(safe-area-inset-bottom))}
 @media(min-width:861px){body[data-page="product"] .chatfab{bottom:90px}body[data-page="product"] .chatpanel{bottom:156px}}
 @media(max-width:860px){.chatfab-label{display:none}.chatfab{padding:0;width:52px;justify-content:center}}
+
+/* ===== Icon + color consistency fix (Md 2026-12-27) ===== */
+/* WhatsApp glyph is white (svg fill) on green everywhere */
+.wafloat{background:#1faa59;color:#fff}
+.wafloat:hover{background:#178a4c;color:#fff}
+.wafloat img,.waband-avatar img,.waband-btn img,.chataction.wa img{display:block;filter:invert(1)} /* black glyph -> white on green */
+/* AI mark: gold sparkle inside bubble */
+.aimark{display:block;flex:none}
+.aimark-star{fill:var(--gold2)}
+.chatavatar .aimark-star,.chatmini .aimark-star{fill:var(--gold)}
+.chatfab{color:#fff}
+.chatfab:hover{color:#fff;background:linear-gradient(135deg,var(--maroon2),#a01e42)}
+/* Chips: hover must never be white-on-white (later bg overrides beat .chip:hover) */
+.chip{color:var(--ink)}
+.chip:hover,.chip.on,
+.chatquick .chip:hover,.chatfollow .chip:hover,.hero2-chips .chip:hover,
+.chatquick .chip:active,.chatfollow .chip:active,.hero2-chips .chip:active{
+ background:var(--maroon);color:#fff;border-color:var(--maroon)}
+/* Chat panel controls: consistent contrast in every state */
+.chatclose{color:#fff}
+.chatclose:hover{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.55);color:#fff}
+.chatwish:hover{background:var(--blush);color:var(--maroon);border-color:var(--maroon)}
+.chatwish.on:hover{background:var(--maroon);color:#fff}
+.chatadd:hover{background:var(--maroon2);color:#fff}
+.chataddall:hover,.chataction:hover{background:var(--maroon2);color:#fff;border-color:var(--maroon2)}
+.chataction.wa{color:#fff}
+.chataction.wa:hover{background:#178a4c;border-color:#178a4c;color:#fff}
+.chatsend:hover:not(:disabled){background:var(--maroon2);color:#fff}
+.chatprod-bd a:hover b{color:var(--maroon)}
+.chatinput input::placeholder{color:var(--muted);opacity:1}
+/* Site-wide same-issue guards */
+.btn.ghost:hover{color:var(--maroon)}
+.vm-banner .btn:hover{background:var(--blush);color:var(--maroon);border-color:var(--blush)}
+.langmenu button{color:var(--ink)}
+.langmenu button:hover{color:var(--maroon)}
+.filter-opt{color:var(--ink)}
+.filter-opt:hover{color:var(--maroon)}
+.menuwa:hover{color:#fff;background:#178a4c}
+.wabtn:hover{color:#fff;background:#178a4c}
+
+/* Concern section mobile: taller container, products fully visible, no inner vertical scroll */
+@media(max-width:860px){
+ #concerns{min-height:312px}
+ .concerns{min-height:242px;align-items:flex-start;overflow-y:hidden;padding-top:8px;padding-bottom:16px;scroll-padding-inline:12px}
+ .concerns .tile{display:flex;flex-direction:column;height:auto}
+ .concerns .tile .im{height:138px;flex:none}
+ .concerns .tile .tx{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+ .ingredients{min-height:190px;align-items:flex-start;overflow-y:hidden;padding-top:8px;padding-bottom:16px}
+ .recent{min-height:300px;align-items:flex-start;overflow-y:hidden;padding-top:8px;padding-bottom:16px}
+ .rail{overflow-y:hidden;padding-top:8px;padding-bottom:16px}
+}
+@media(max-width:400px){
+ #concerns{min-height:304px}
+ .concerns{min-height:234px}
+ .concerns .tile .im{height:130px}
+}
