@@ -10,7 +10,8 @@ const WA="https://wa.me/8801716400425";
 const BRAND_STYLE:Record<string,string>={"Charlotte Tilbury":"bm-serif","Huda Beauty":"bm-caps","Rare Beauty":"bm-italic","Dior":"bm-luxe","e.l.f.":"bm-sans","NYX":"bm-black","Sheglam":"bm-italic","Maybelline":"bm-caps","CeraVe":"bm-sans","COSRX":"bm-black","The Ordinary":"bm-mono","Anua":"bm-italic","Medicube":"bm-sans","Beauty of Joseon":"bm-serif","Fenty Beauty":"bm-caps","Bobbi Brown":"bm-serif","NARS":"bm-luxe","YSL":"bm-luxe","Kiko Milano":"bm-italic","Haus Labs":"bm-black"};
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
 export default function Home(){
- const s=useStore();const reduce=useReducedMotion();const [par,setPar]=useState({x:0,y:0});const [reel,setReel]=useState<any>(null);
+ const s=useStore();const reduce=useReducedMotion();
+ useEffect(()=>{const el=document.querySelector(".marquee");if(!el)return;const io=new IntersectionObserver(es=>es.forEach(e=>el.classList.toggle("mq-live",e.isIntersecting)),{rootMargin:"80px"});io.observe(el);const vis=()=>document.documentElement.classList.toggle("mq-hidden",document.hidden);document.addEventListener("visibilitychange",vis);return()=>{io.disconnect();document.removeEventListener("visibilitychange",vis)}},[]);const [par,setPar]=useState({x:0,y:0});const [reel,setReel]=useState<any>(null);
  const words=["The","trust","you","know,"];
  const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
  const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
