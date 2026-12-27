@@ -1893,11 +1893,12 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
 .cr-wrap{height:330svh;position:relative}
 .cr-sticky{position:sticky;top:86px;height:calc(100svh - 86px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .cr-sticky .hero2{width:100%;padding:10px 0}
-.cr-lip{position:absolute;left:55%;top:11%;width:134px;z-index:8;pointer-events:none;filter:drop-shadow(0 34px 34px rgba(109,16,40,.34));will-change:transform}
-.cr-lip-open{width:100%;height:auto;display:block}
-.cr-lip-cap{position:absolute;left:6.5%;top:-11.5%;width:87%;height:auto;z-index:2;filter:drop-shadow(0 18px 20px rgba(109,16,40,.28));will-change:transform}
-.cr-shine{position:absolute;left:18%;top:0;width:34%;height:52%;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-14deg);mix-blend-mode:screen;pointer-events:none}
-.cr-ring{position:absolute;left:39%;top:6%;width:430px;height:430px;border:2px solid rgba(217,164,65,.75);border-radius:50%;box-shadow:0 0 0 14px rgba(217,164,65,.08),0 0 70px rgba(217,164,65,.35),inset 0 0 70px rgba(217,164,65,.18);z-index:6;pointer-events:none}
+.cr-lip{position:absolute;left:80%;top:33%;width:96px;z-index:8;pointer-events:none;filter:drop-shadow(0 34px 34px rgba(109,16,40,.34));will-change:transform}
+.cr-lip-open{width:100%;height:auto;display:block;position:relative;z-index:1}
+.cr-lip:after{content:"";position:absolute;left:4%;right:4%;bottom:-14px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(109,16,40,.42),transparent 68%);filter:blur(5px);z-index:0}
+.cr-lip-cap{position:absolute;left:6%;top:-5%;width:88%;height:auto;z-index:2;filter:drop-shadow(0 18px 20px rgba(109,16,40,.28));will-change:transform}
+.cr-shine{position:absolute;left:34%;top:2%;width:16%;height:34%;z-index:1;border-radius:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);filter:blur(7px);mix-blend-mode:screen;pointer-events:none}
+.cr-ring{position:absolute;left:35%;top:4%;width:430px;height:430px;border:2px solid rgba(217,164,65,.75);border-radius:50%;box-shadow:0 0 0 14px rgba(217,164,65,.08),0 0 70px rgba(217,164,65,.35),inset 0 0 70px rgba(217,164,65,.18);z-index:6;pointer-events:none}
 .cr-pearl{position:absolute;border-radius:50%;z-index:7;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff 0,#fff8f1 26%,#f3d9c8 58%,#d9a98f 100%);box-shadow:inset -4px -6px 10px rgba(160,100,70,.35),0 12px 22px rgba(109,16,40,.22);will-change:transform}
 .cr-trust{position:absolute;left:0;right:0;bottom:8px;z-index:5}
 .cr-trust .trust-services{margin:0 0 10px}
@@ -1906,7 +1907,7 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
 .cr-static .cr-sticky{position:static;height:auto;overflow:visible}
 .cr-static .cr-trust{position:static;opacity:1!important;transform:none!important;margin-top:18px}
 @media(max-width:1020px){
- .cr-lip{left:58%}
+ .cr-lip{left:78%}
  .cr-ring{left:48%}
 }
 @media(max-width:680px){
@@ -1928,14 +1929,14 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
  .cr-sticky .hero2-nameplate{display:none}
  .cr-sticky .hero2-nameplate span{font-size:11px}
  .cr-sticky .hero2-badge-outlets,.cr-sticky .hero2-badge-shade{display:none}
- .cr-lip{left:38.5%;top:57%;width:90px}
- .cr-ring{left:14%;top:44%;width:300px;height:300px}
+ .cr-lip{left:7%;top:63%;width:64px}
+ .cr-ring{left:9%;top:40%;width:300px;height:300px}
  .cr-trust{bottom:88px}
  .cr-trust .trust-services{padding:12px;gap:10px}
  .cr-trust .trust-statsbar{padding:11px 4px}
 }
 @media(max-width:400px){
- .cr-lip{width:84px;left:39%}
+ .cr-lip{width:60px;left:6%}
  .cr-sticky .hero2-visual{min-height:300px}
 }
 
@@ -1944,8 +1945,10 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
 
 .cr-sticky .hero2-badge-outlets,.cr-sticky .hero2-badge-shade{display:none}
 @media(max-width:680px){
- .cr-lip{left:23%;top:63%;width:84px}
+ .cr-lip{left:7%;top:63%;width:64px}
  .cr-sticky .hero2-arch img{object-position:28% 12%}
  .cr-sticky .hero2-copy .lead{-webkit-line-clamp:3}
  .cr-sticky .hero2-visual{min-height:308px}
 }
+
+.cr-sticky .hero2-nameplate{display:none!important}
