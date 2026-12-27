@@ -1329,3 +1329,13 @@ html{scrollbar-gutter:stable}
 .bq-wrap,.bq-wrap-fold{width:47%;height:52%;bottom:2%}
 .bq-product{width:24%}
 .bq-ribbon{bottom:15%}
+/* stores popup contrast: footer pale link colour must not leak into light popup */
+.storesbox{background:var(--ivory);color:var(--ink)}
+.storeshead h2{color:var(--maroon)}
+.storesheet-card b{color:var(--maroon)}
+.storesheet-card p{color:#5f4a52}
+.storesheet-card .storeactions a{color:var(--maroon)!important;background:#fbe3ec;border:1px solid #e3b7c6;font-weight:850}
+.storesheet-card .storeactions a:hover{background:var(--maroon);color:#fff!important}
+.storesbox .iconbtn{color:var(--maroon);background:#fff;border-color:var(--line)}
+.modalbox{color:var(--ink)}
+.modalbox .sub{color:#6b5560}
