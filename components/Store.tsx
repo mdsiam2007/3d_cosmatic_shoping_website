@@ -134,7 +134,7 @@ export default function Store({children}:{children:React.ReactNode}){
    <nav className="nav">
     <button className="iconbtn burger" aria-label="Open menu" aria-expanded={panel==="menu"} onClick={()=>setPanel("menu")}><Menu {...IC}/></button>
     <Link href="/" className="logo"><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
-    <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><Link href="/bouquet">Bouquet</Link><a href="/#outlets">Outlets</a></div>
+    <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><Link href="/bouquet">Bouquet</Link><button type="button" onClick={()=>setPanel("stores")} aria-haspopup="dialog">Outlets</button></div>
     <button className="iconbtn searchicon" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
     <button className="iconbtn desktoponly" aria-label="Our Stores" onClick={()=>setPanel("stores")}><MapPin {...IC}/></button>
     <Link className="iconbtn desktoponly" href="/wishlist" aria-label="Wishlist"><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<span className="badge">{wish.length}</span>}</Link>
@@ -224,7 +224,7 @@ export default function Store({children}:{children:React.ReactNode}){
   <AnimatePresence>
   {panel&&<motion.div key="overlay" className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} onClick={()=>setPanel(null)}/>}
   {panel==="stores"&&<StoresSheet key="stores" close={()=>setPanel(null)}/>}
-  {panel==="menu"&&<MenuDrawer key="menu" close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>{setPanel(null);router.push("/bouquet")}} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")} lang={lang} chooseLang={chooseLang}/>}
+  {panel==="menu"&&<MenuDrawer key="menu" close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>{setPanel(null);router.push("/bouquet")}} openQuiz={()=>setPanel("quiz")} openStores={()=>setPanel("stores")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")} lang={lang} chooseLang={chooseLang}/>}
   {panel==="cart"&&<CartDrawer key="cart" close={()=>setPanel(null)} subtotal={subtotal}/>}
   {panel==="search"&&<SearchModal key="search" close={()=>setPanel(null)}/>}
   {panel==="quiz"&&<QuizModal key="quiz" close={()=>setPanel(null)}/>}
@@ -379,7 +379,7 @@ function BouquetModal({close}:{close:()=>void}){
 }
 
 
-function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,openCart,lang,chooseLang}:{close:()=>void;openSearch:()=>void;openBouquet:()=>void;openQuiz:()=>void;wishCount:number;cartCount:number;openCart:()=>void;lang:"en"|"bn";chooseLang:(l:"en"|"bn")=>void}){
+function MenuDrawer({close,openSearch,openBouquet,openQuiz,openStores,wishCount,cartCount,openCart,lang,chooseLang}:{close:()=>void;openSearch:()=>void;openBouquet:()=>void;openQuiz:()=>void;openStores:()=>void;wishCount:number;cartCount:number;openCart:()=>void;lang:"en"|"bn";chooseLang:(l:"en"|"bn")=>void}){
  const [langOpen,setLangOpen]=useState(false);
  const item=(icon:React.ReactNode,label:string,sub:string,fn:()=>void)=>
   <button key={label} className="menuitem" onClick={fn}><span className="menuicon">{icon}</span><span className="menutx"><b>{label}</b><small>{sub}</small></span><ChevronRight size={17} strokeWidth={1.9}/></button>;
@@ -397,7 +397,7 @@ function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,o
    {link(<Tag size={19} strokeWidth={1.9}/>,"Brands","Brands A–Z","/shop?cat=Brands")}
    {link(<Sparkles size={19} strokeWidth={1.9}/>,"Concerns","Problem → solution, one tap","/#concerns")}
    {item(<Gift size={19} strokeWidth={1.9}/>,"Makeup Bouquet","Build & wrap your gift",openBouquet)}
-   {link(<MapPin size={19} strokeWidth={1.9}/>,"Outlets","Banani · Dhanmondi · Uttara · Chattogram","/#outlets")}
+   {item(<MapPin size={19} strokeWidth={1.9}/>,"Outlets","Banani · Dhanmondi · Uttara · Chattogram",openStores)}
    <p className="menulabel">Help &amp; account</p>
    {item(<Sparkles size={19} strokeWidth={1.9}/>,"60-second skin quiz","Personal routine, no sign-up",openQuiz)}
    {link(<Heart size={19} strokeWidth={1.9}/>,"Wishlist",wishCount?`${wishCount} saved item(s)`:"Your saved products","/wishlist")}

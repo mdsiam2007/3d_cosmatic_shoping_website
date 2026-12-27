@@ -177,3 +177,7 @@ export const CONCERNS=[
 export const SHADES=[{name:"Fair",hex:"#f3d7c3"},{name:"Light",hex:"#eac3a6"},{name:"Medium",hex:"#dda77e"},{name:"Tan",hex:"#c98d5f"},{name:"Deep",hex:"#a96f45"},{name:"Rich",hex:"#7d4f30"}];
 
 export const INGREDIENTS=[{name:"Niacinamide",note:"Brightens & balances",q:"niacinamide"},{name:"Vitamin C",note:"Glow & even tone",q:"vitamin"},{name:"Collagen",note:"Firm, bouncy skin",q:"collagen"},{name:"PDRN",note:"Repair & renew",q:"pdrn"}];
+
+// Transparent reference cutout used inside the bouquet builder (single upright
+// product, no square photo box / swatch smears). Prepared 2026-12-27.
+export const bouquetImg = (id: string) => `/assets/bouquet/cutouts/${id}.webp`;

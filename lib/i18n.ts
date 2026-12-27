@@ -285,6 +285,11 @@ Object.assign(BN,{
 "Message card note":"মেসেজ কার্ডের নোট","Write a sweet note for her card…":"তার কার্ডের জন্য মিষ্টি একটা নোট লিখুন…",
 "Products":"প্রোডাক্ট","Wrapping":"র‍্যাপিং","Total":"মোট","Remove":"সরিয়ে ফেলুন","Decrease":"কমান","Increase":"বাড়ান",
 "Video will be added later":"ভিডিওটা শীঘ্রই যোগ হবে","Shop this pick":"এই পিকটা কিনুন","Close video":"ভিডিও বন্ধ করুন",
+"Choose your bouquet style":"আপনার বুকের স্টাইল বেছে নিন","Bouquet style":"বুকের স্টাইল",
+"Classic Red Wrap":"ক্লাসিক লাল র‍্যাপ","Pink Bag Basket":"গোলাপি ব্যাগ বাস্কেট","Blush Pink Wrap":"ব্লাশ গোলাপি র‍্যাপ",
+"Wooden Crate":"কাঠের ক্রেট","White & Blush Wrap":"সাদা-ব্লাশ র‍্যাপ","Woven Flower Basket":"বোনা ফুলের বাস্কেট",
+"Download bouquet image":"বুকের ছবি ডাউনলোড করুন","Preparing image…":"ছবি তৈরি হচ্ছে…",
+"Bouquet image downloaded":"বুকের ছবি ডাউনলোড হয়েছে","Download failed — please try again":"ডাউনলোড হয়নি — আবার চেষ্টা করুন",
 "Fast delivery, nationwide":"সারাদেশে দ্রুত ডেলিভারি","৳80 Dhaka & Chattogram · ৳130 elsewhere":"ঢাকা ও চট্টগ্রামে ৳৮০ · অন্যত্র ৳১৩০",
 });
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
