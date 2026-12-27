@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS,BRANDS} from "@/lib/products";
-import {motion,useReducedMotion} from "framer-motion";
+import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
-import {ShieldCheck,Truck,Headset,Play,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin} from "lucide-react";
+import {ShieldCheck,Truck,Headset,Play,X,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin} from "lucide-react";
 
 const WA="https://wa.me/8801716400425";
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
 export default function Home(){
- const s=useStore();const reduce=useReducedMotion();const [par,setPar]=useState({x:0,y:0});
+ const s=useStore();const reduce=useReducedMotion();const [par,setPar]=useState({x:0,y:0});const [reel,setReel]=useState<any>(null);
  const words=["The","trust","you","know,"];
  const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
  const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
@@ -48,13 +48,19 @@ export default function Home(){
     <motion.div className="hero2-badge hero2-badge-shade" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.92,duration:.6,ease:[.2,.8,.25,1]}}><MessageCircle size={17}/><span><b>Shade checked by consultant</b><small>Free on WhatsApp</small></span></motion.div>
    </motion.div>
   </section>
-  {/* TRUST ROW — below hero image, before brand marquee (Md correction 2026-12-27) */}
-  <motion.div className="trust-strip" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">
+  {/* TRUST — two separate sections below hero image, before marquee (Md correction 2026-12-27) */}
+  <motion.section className="trust-services" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">
    <span className="trust-item"><ShieldCheck size={21}/><span><b>100% Authentic</b><small>Imported &amp; verified · sealed</small></span></span>
    <span className="trust-item"><Truck size={21}/><span><b>Fast Delivery</b><small>Inside &amp; outside Dhaka · ৳80 / ৳130</small></span></span>
    <span className="trust-item"><Headset size={21}/><span><b>Expert Advice</b><small>Free skin consultation &amp; shade check</small></span></span>
-   <span className="trust-item trust-stats"><span><b><CountUp to={4}/></b><small>outlets</small></span><i/><span><b><CountUp to={100} suffix="%"/></b><small>authentic</small></span><i/><span><b><CountUp to={2014}/></b><small>trusted since</small></span></span>
-  </motion.div>
+   <span className="trust-item"><StoreIcon size={21}/><span><b>Easy Outlet Pickup</b><small>Order online, pick up in store</small></span></span>
+  </motion.section>
+  <motion.section className="trust-statsbar" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,delay:.08,ease:[.2,.8,.25,1]}} aria-label="Go Go Gorgeous in numbers">
+   <span className="trust-stat"><b><CountUp to={4}/></b><small>outlets</small></span>
+   <span className="trust-stat"><b><CountUp to={100} suffix="%"/></b><small>authentic</small></span>
+   <span className="trust-stat"><b><CountUp to={2014}/></b><small>trusted since</small></span>
+   <span className="trust-stat"><b>COD</b><small>cash on delivery</small></span>
+  </motion.section>
   <div className="marquee" aria-label="Brands we carry"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i}>{b}<i/></span>)}</div></div>
 
   {/* RECENTLY VIEWED */}
@@ -104,7 +110,7 @@ export default function Home(){
   {/* FOUNDER PICKS REELS */}
   <Reveal><section className="block">
    <div className="sechead"><div><h2>Founder&rsquo;s Picks</h2><p className="sub">Handpicked for you — watch, tap, shop the look.</p></div><Link href="/shop">View all →</Link></div>
-   <div className="rail">{reels.map((r,ri)=><motion.button key={r.t} className="reel" initial={{opacity:0,y:36,rotate:ri%2?1.2:-1.2}} whileInView={{opacity:1,y:0,rotate:0}} viewport={{once:true}} transition={{delay:ri*.09,duration:.6}} whileHover={{y:-6}} onClick={()=>s.quick(r.p)}>
+   <div className="rail">{reels.map((r,ri)=><motion.button key={r.t} className="reel" initial={{opacity:0,y:36,rotate:ri%2?1.2:-1.2}} whileInView={{opacity:1,y:0,rotate:0}} viewport={{once:true}} transition={{delay:ri*.09,duration:.6}} whileHover={{y:-6}} onClick={()=>setReel(r)}>
      <img src={r.img} alt={r.t} loading="lazy"/><span className="play"><Play size={22} fill="currentColor"/></span>
      <span className="meta"><b>{r.t}</b><span>{r.p.brand} · {taka(r.p.price)} · + Add</span></span></motion.button>)}
    </div>
@@ -184,6 +190,20 @@ export default function Home(){
     <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a>
    </div>
   </section></Reveal>
+  <AnimatePresence>{reel&&<motion.div className="reelmodal" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25,ease:"easeOut"}} onClick={e=>{if(e.target===e.currentTarget)setReel(null)}}>
+   <motion.div className="reelbox" role="dialog" aria-label={reel.t} initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.96}} transition={{duration:.28,ease:[.2,.8,.25,1]}}>
+    {reel.video?<video src={reel.video} poster={reel.img} controls autoPlay playsInline className="reelvideo"/>
+    :<><img src={reel.img} alt={reel.t} className="reelcover"/>
+     <span className="reelplay"><Play size={30} fill="currentColor"/></span>
+     <span className="reelsoon">Video will be added later</span></>}
+    <button className="reelclose" onClick={()=>setReel(null)} aria-label="Close video"><X size={19}/></button>
+    <div className="reelmeta"><b>{reel.t}</b>
+     <div className="reelproduct"><img src={reel.p.img} alt=""/><span><small>{reel.p.brand}</small><b>{reel.p.name}</b><small>{taka(reel.p.price)}</small></span>
+      <button className="btn small" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add(reel.p.id,1,{x:r.left+r.width/2,y:r.top,img:reel.p.img})}}>+ Add</button></div>
+     <Link href={`/product/${reel.p.id}`} className="reelshop" onClick={()=>setReel(null)}>Shop this pick →</Link>
+    </div>
+   </motion.div>
+  </motion.div>}</AnimatePresence>
  </div>;
 }
 

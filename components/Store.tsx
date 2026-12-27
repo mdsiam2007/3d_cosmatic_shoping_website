@@ -106,14 +106,15 @@ export default function Store({children}:{children:React.ReactNode}){
   moveWishToCart:id=>{setWish(w=>w.filter(x=>x!==id));setCart(c=>({...c,[id]:(c[id]||0)+1}));toast(`${byId(id).brand} moved to your bag`)},
   toggleWish:id=>{setWish(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);toast(wish.includes(id)?"Removed from wishlist":"Saved to wishlist")},
   openCart:()=>setPanel("cart"),openSearch:()=>setPanel("search"),quick:p=>{setQv(p);ctx.view(p.id)},
-  openQuiz:()=>setPanel("quiz"),openBouquet:()=>setPanel("bouquet"),
+  openQuiz:()=>setPanel("quiz"),openBouquet:()=>router.push("/bouquet"),
   openRoutine:id=>{setRoutineId(id);setPanel("routine")},toast,
   setShade:n=>{setShadeState(n);toast("Shade preference saved — swatches will match your depth")},
   view:id=>setRecent(r=>[id,...r.filter(x=>x!==id)].slice(0,8))};
- useEffect(()=>{if(!panel&&!qv)return;const y=scrollY;const b=document.body;const sbw=innerWidth-document.documentElement.clientWidth;
-  const prev={position:b.style.position,top:b.style.top,width:b.style.width,overflow:b.style.overflow,paddingRight:b.style.paddingRight};
-  b.style.position="fixed";b.style.top=`-${y}px`;b.style.width="100%";b.style.overflow="hidden";if(sbw>0)b.style.paddingRight=sbw+"px";
-  return()=>{b.style.position=prev.position;b.style.top=prev.top;b.style.width=prev.width;b.style.overflow=prev.overflow;b.style.paddingRight=prev.paddingRight;scrollTo(0,y)}},[panel,qv]);
+ useEffect(()=>{if(!panel&&!qv)return;const b=document.body,h=document.documentElement;
+  const sbw=innerWidth-h.clientWidth;
+  const prev={bo:b.style.overflow,ho:h.style.overflow,pr:b.style.paddingRight};
+  h.style.overflow="hidden";b.style.overflow="hidden";if(sbw>0)b.style.paddingRight=sbw+"px";
+  return()=>{h.style.overflow=prev.ho;b.style.overflow=prev.bo;b.style.paddingRight=prev.pr}},[panel,qv]);
  useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==="Escape"){setPanel(null);setQv(null);setLangOpen(false)}};addEventListener("keydown",h);return()=>removeEventListener("keydown",h)},[]);
  const count=Object.values(cart).reduce((a,b)=>a+b,0);
  const subtotal=Object.entries(cart).reduce((a,[id,q])=>a+byId(id).price*q,0);
@@ -133,7 +134,7 @@ export default function Store({children}:{children:React.ReactNode}){
    <nav className="nav">
     <button className="iconbtn burger" aria-label="Open menu" aria-expanded={panel==="menu"} onClick={()=>setPanel("menu")}><Menu {...IC}/></button>
     <Link href="/" className="logo"><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
-    <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><button onClick={()=>setPanel("bouquet")} style={{border:0,background:"none",fontWeight:550,padding:0}}>Bouquet</button><a href="/#outlets">Outlets</a></div>
+    <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><Link href="/bouquet">Bouquet</Link><a href="/#outlets">Outlets</a></div>
     <button className="iconbtn searchicon" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
     <button className="iconbtn desktoponly" aria-label="Our Stores" onClick={()=>setPanel("stores")}><MapPin {...IC}/></button>
     <Link className="iconbtn desktoponly" href="/wishlist" aria-label="Wishlist"><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<span className="badge">{wish.length}</span>}</Link>
@@ -156,7 +157,7 @@ export default function Store({children}:{children:React.ReactNode}){
      <div className="footchips"><span>100% Authentic</span><span>Sealed &amp; verified</span><span>Since 2014</span></div>
      <p className="footmail">info@gogogorgeous.com.bd</p></div>
     <div className="footcol"><h4>Shop</h4><Link href="/shop">Bestsellers</Link><Link href="/shop?cat=Skincare">Skincare</Link><Link href="/shop?cat=Makeup">Makeup</Link><Link href="/shop?cat=Lips">Lips</Link><Link href="/shop?cat=K-Beauty">K-Beauty</Link><Link href="/shop?cat=Brands">Brands A–Z</Link></div>
-    <div className="footcol"><h4>Help</h4><a href="#concerns">Find my solution</a><button className="footlinkbtn" onClick={()=>setPanel("quiz")}>60-second skin quiz</button><a href="#proof">How we verify</a><a href="#outlets">Outlet pickup</a><p className="footnote">Delivery ৳80 Dhaka &amp; Chattogram · ৳130 elsewhere</p></div>
+    <div className="footcol"><h4>Help</h4><a href="#concerns">Find my solution</a><button className="footlinkbtn" onClick={()=>setPanel("quiz")}>60-second skin quiz</button><a href="#proof">How we verify</a><a href="#outlets">Outlet pickup</a><div className="footdelivery"><span className="footdelivery-icon"><Truck size={18} strokeWidth={1.9}/></span><span><b>Fast delivery, nationwide</b><small>৳80 Dhaka &amp; Chattogram · ৳130 elsewhere</small></span></div></div>
     {[["Our Outlets",OUTLETS.slice(0,2)],["Visit Us",OUTLETS.slice(2,4)]].map(([h,list]:any)=><div className="footcol footstores" key={h}><h4>{h}</h4>
      <div className="stores-list stores-static">
       {list.map((o:any)=><div className="storecard" key={o.name}><b>{o.name}</b><p>{o.address}</p>
@@ -220,20 +221,22 @@ export default function Store({children}:{children:React.ReactNode}){
   </React.Fragment>}</AnimatePresence>
   <a className="wafloat" href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={24} strokeWidth={1.9}/></a>
   <AnimatePresence>{msg&&<motion.div className="toast" role="status" initial={{opacity:0,x:"-50%",y:26,scale:.94}} animate={{opacity:1,x:"-50%",y:0,scale:1}} exit={{opacity:0,x:"-50%",y:16,scale:.96}} transition={{type:"spring",stiffness:380,damping:28}}>{msg}</motion.div>}</AnimatePresence>
-  {panel&&<div className="overlay" onClick={()=>setPanel(null)}/>}
-  {panel==="stores"&&<StoresSheet close={()=>setPanel(null)}/>}
-  {panel==="menu"&&<MenuDrawer close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>setPanel("bouquet")} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")} lang={lang} chooseLang={chooseLang}/>}
-  {panel==="cart"&&<CartDrawer close={()=>setPanel(null)} subtotal={subtotal}/>}
-  {panel==="search"&&<SearchModal close={()=>setPanel(null)}/>}
-  {panel==="quiz"&&<QuizModal close={()=>setPanel(null)}/>}
-  {panel==="bouquet"&&<BouquetModal close={()=>setPanel(null)}/>}
-  {panel==="routine"&&<RoutineModal id={routineId} close={()=>setPanel(null)}/>}
-  {qv&&<><div className="overlay" onClick={()=>setQv(null)}/><QuickView p={qv} close={()=>setQv(null)}/></>}
+  <AnimatePresence>
+  {panel&&<motion.div key="overlay" className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} onClick={()=>setPanel(null)}/>}
+  {panel==="stores"&&<StoresSheet key="stores" close={()=>setPanel(null)}/>}
+  {panel==="menu"&&<MenuDrawer key="menu" close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>{setPanel(null);router.push("/bouquet")}} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")} lang={lang} chooseLang={chooseLang}/>}
+  {panel==="cart"&&<CartDrawer key="cart" close={()=>setPanel(null)} subtotal={subtotal}/>}
+  {panel==="search"&&<SearchModal key="search" close={()=>setPanel(null)}/>}
+  {panel==="quiz"&&<QuizModal key="quiz" close={()=>setPanel(null)}/>}
+  {panel==="routine"&&<RoutineModal key="routine" id={routineId} close={()=>setPanel(null)}/>}
+  {qv&&<motion.div key="qvoverlay" className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} onClick={()=>setQv(null)}/>}
+  {qv&&<QuickView key="qv" p={qv} close={()=>setQv(null)}/>}
+  </AnimatePresence>
  </C.Provider>;
 }
 
 function StoresSheet({close}:{close:()=>void}){
- return <div className="modal storessheet" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox storesbox" role="dialog" aria-label="Our Stores">
+ return <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} className="modal storessheet" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox storesbox" role="dialog" aria-label="Our Stores">
   <div className="storeshead"><div><span className="eyebrow">Our Stores</span><h2>Find a store near you</h2>
   <p className="sub">4 outlets · order online, pick up in store — or just walk in, apu.</p></div>
   <button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
@@ -243,13 +246,13 @@ function StoresSheet({close}:{close:()=>void}){
    <span className="storeactions light">{o.phone&&<a href={`tel:${o.phone}`}><Phone size={13}/> Call {o.phone}</a>}
    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Go Go Gorgeous "+o.address)}`} target="_blank" rel="noreferrer"><MapPin size={13}/> Directions</a></span></div>
   </motion.div>)}</div>
- </div></div>;
+ </div></motion.div>;
 }
 
 function CartDrawer({close,subtotal}:{close:()=>void;subtotal:number}){
  const s=useStore();const items=Object.entries(s.cart);
  const delivery=subtotal===0?0:80;
- return <aside className="drawer" aria-label="Shopping bag">
+ return <motion.aside className="drawer" aria-label="Shopping bag" initial={{x:70,opacity:0}} animate={{x:0,opacity:1}} exit={{x:70,opacity:0}} transition={{duration:.3,ease:[.2,.8,.25,1]}}>
   <div className="drawerhead"><h2 style={{fontSize:26}}>Your bag</h2><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
   <div className="drawerbody">
    {items.length===0?<div style={{textAlign:"center",padding:"50px 10px"}}><div className="emptybag"><PackageOpen size={44} strokeWidth={1.4}/></div><p className="sub">Your bag is empty — your glow-up is waiting.</p><Link className="btn" href="/shop" onClick={close}>Shop bestsellers</Link></div>
@@ -268,14 +271,14 @@ function CartDrawer({close,subtotal}:{close:()=>void;subtotal:number}){
    <Link className="btn" style={{width:"100%",justifyContent:"center"}} href="/checkout" onClick={close}>Checkout securely →</Link>
    <p className="sub" style={{fontSize:12.5,textAlign:"center"}}>Sealed &amp; batch-checked before dispatch · COD, bKash, Nagad, cards</p>
   </div>}
- </aside>;
+ </motion.aside>;
 }
 
 function SearchModal({close}:{close:()=>void}){
  const s=useStore();const [q,setQ]=useState("");
  const res=useMemo(()=>{const t=q.trim().toLowerCase();if(!t)return PRODUCTS.slice(0,5);
   return PRODUCTS.filter(p=>(p.brand+" "+p.name+" "+p.cat+" "+p.tags.join(" ")).toLowerCase().includes(t)).slice(0,24)},[q]);
- return <div className="modal searchmodal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox searchbox">
+ return <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} className="modal searchmodal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox searchbox">
   <div className="searchhead">
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h2 style={{fontSize:28}}>Search</h2><button className="iconbtn" onClick={close} aria-label="Close search"><X size={18} strokeWidth={1.9}/></button></div>
    <input className="searchinput" autoFocus placeholder="Try “niacinamide”, “lipstick”, “Charlotte Tilbury”…" value={q} onChange={e=>setQ(e.target.value)} style={{marginTop:14}}/>
@@ -286,12 +289,12 @@ function SearchModal({close}:{close:()=>void}){
   {res.length===0?<div className="searchempty"><p className="sub">No match for “{q}” — try a brand or concern, or ask us on WhatsApp.</p></div>
   :res.map(p=><button key={p.id} className="sresult" onClick={()=>{close();s.quick(p)}}><img src={p.img} alt=""/><span style={{flex:1}}><span className="brand">{p.brand}</span><br/><b>{p.name}</b></span><b style={{color:"var(--maroon)"}}>{taka(p.price)}</b></button>)}
   </div>
- </div></div>;
+ </div></motion.div>;
 }
 
 function QuickView({p,close}:{p:Product;close:()=>void}){
  const s=useStore();const [q,setQ]=useState(1);
- return <div className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox"><div className="qv">
+ return <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox"><div className="qv">
   <div className="im" style={{background:p.bg}}><img src={p.img} alt={`${p.brand} ${p.name}`} className={p.photo?"photo":""} style={p.photo?{width:"100%",height:"100%",objectFit:"cover",maxHeight:"none"}:{}}/></div>
   <div className="bd">
    <div style={{display:"flex",justifyContent:"space-between"}}><span className="brand">{p.brand} · {p.cat}</span><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
@@ -305,7 +308,7 @@ function QuickView({p,close}:{p:Product;close:()=>void}){
     <button className="btn ghost" onClick={()=>s.toggleWish(p.id)}><Heart size={16} strokeWidth={1.9} fill={s.wish.includes(p.id)?"currentColor":"none"}/> {s.wish.includes(p.id)?"Saved":"Wishlist"}</button>
    </div>
    <Link href={`/product/${p.id}`} onClick={close} style={{display:"inline-block",marginTop:16,color:"var(--maroon)",fontWeight:700}}>Full details &amp; shade help →</Link>
-  </div></div></div></div>;
+  </div></div></div></motion.div>;
 }
 
 const QUIZ=[{q:"How does your skin usually feel by midday?",o:[["Tight & dry","dull"],["Shiny, especially T-zone","oily"],["Breakouts or marks","acne"],["Mostly fine, want glow","pigmentation"]]},
@@ -318,7 +321,7 @@ function QuizModal({close}:{close:()=>void}){
  const result=useMemo(()=>{const count:Record<string,number>={};ans.forEach(a=>count[a]=(count[a]||0)+1);
   return Object.entries(count).sort((a,b)=>b[1]-a[1])[0]?.[0]||"acne"},[ans]);
  const concern=CONCERNS.find(c=>c.id===result)||CONCERNS[0];
- return <div className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{width:"min(620px,100%)",padding:32}}>
+ return <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{width:"min(620px,100%)",padding:32}}>
   <div style={{display:"flex",justifyContent:"space-between"}}><span className="eyebrow">60-second skin quiz</span><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
   {!done?<><div className="dots">{QUIZ.map((_,i)=><i key={i} className={i<=step?"on":""} style={{background:i<=step?"var(--maroon)":"var(--blush2)"}}/>)}</div>
    <h2 style={{fontSize:30}}>{QUIZ[step].q}</h2>
@@ -329,7 +332,7 @@ function QuizModal({close}:{close:()=>void}){
    <div style={{display:"flex",gap:12,marginTop:20,flexWrap:"wrap"}}>
     <button className="btn" onClick={()=>{concern.routine.forEach(id=>s.add(id));close();s.openCart()}}>Add full routine · {taka(concern.routine.reduce((a,id)=>a+byId(id).price,0))}</button>
     <button className="btn ghost" onClick={()=>{setStep(0);setAns([])}}>Retake</button></div></>}
- </div></div>;
+ </div></motion.div>;
 }
 
 function RoutineModal({id,close}:{id:string;close:()=>void}){
@@ -337,7 +340,7 @@ function RoutineModal({id,close}:{id:string;close:()=>void}){
  const [items,setItems]=useState<string[]>(concern.routine);
  const swap=(i:number)=>{const pool=PRODUCTS.filter(p=>!items.includes(p.id));const next=pool[(i*7+items.join().length)%pool.length];setItems(it=>it.map((x,j)=>j===i?next.id:x))};
  const total=items.reduce((a,x)=>a+byId(x).price,0);
- return <div className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{padding:32}}>
+ return <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{padding:32}}>
   <div style={{display:"flex",justifyContent:"space-between"}}><div><span className="eyebrow">Concern → solution</span><h2 style={{fontSize:32,marginTop:6}}>{concern.title}</h2><p className="sub">{concern.sub} · 3-step routine, swap any step.</p></div><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
   <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",marginTop:20}}>
    {items.map((pid,i)=>{const p=byId(pid);return <div className="step" key={i}><div className="no">{`STEP 0${i+1}`}</div><img src={p.img} alt=""/>
@@ -349,7 +352,7 @@ function RoutineModal({id,close}:{id:string;close:()=>void}){
    <button className="btn" onClick={()=>{items.forEach(x=>s.add(x));close();s.openCart()}}>Add all 3 to bag · {taka(total)}</button>
    <a className="btn ghost" href={WA} target="_blank" rel="noreferrer">Check with consultant</a>
   </div>
- </div></div>;
+ </div></motion.div>;
 }
 
 function BouquetModal({close}:{close:()=>void}){
@@ -358,7 +361,7 @@ function BouquetModal({close}:{close:()=>void}){
  const toggle=(id:string)=>setSel(x=>x.includes(id)?x.filter(y=>y!==id):[...x,id]);
  const wrapPrice=wrap==="classic"?1500:2500;
  const total=sel.reduce((a,id)=>a+byId(id).price,0)+wrapPrice;
- return <div className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{padding:32}}>
+ return <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{padding:32}}>
   <div style={{display:"flex",justifyContent:"space-between"}}><div><span className="eyebrow">Makeup Bouquet</span><h2 style={{fontSize:32,marginTop:6}}>Build your bouquet</h2><p className="sub">Pick favourites, we wrap them like flowers. Classic wrapping ৳1,500 (5–9 items) · Luxury ৳2,500 (10+ items).</p></div><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
   <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",marginTop:18,maxHeight:340,overflow:"auto",paddingRight:4}}>
    {PRODUCTS.slice(0,16).map(p=><button key={p.id} onClick={()=>toggle(p.id)} style={{background:sel.includes(p.id)?"var(--blush)":"#fff",border:`2px solid ${sel.includes(p.id)?"var(--maroon)":"var(--line)"}`,borderRadius:16,padding:12,textAlign:"center"}}>
@@ -372,7 +375,7 @@ function BouquetModal({close}:{close:()=>void}){
    <button className="btn" disabled={sel.length===0} onClick={()=>{sel.forEach(id=>s.add(id));close();s.openCart();s.toast(`Bouquet added · wrapping ${taka(wrapPrice)} confirmed on WhatsApp`)}}>Add bouquet · {taka(total)}</button>
    <span className="sub">{sel.length} item(s) selected</span>
   </div>
- </div></div>;
+ </div></motion.div>;
 }
 
 
@@ -382,7 +385,7 @@ function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,o
   <button key={label} className="menuitem" onClick={fn}><span className="menuicon">{icon}</span><span className="menutx"><b>{label}</b><small>{sub}</small></span><ChevronRight size={17} strokeWidth={1.9}/></button>;
  const link=(icon:React.ReactNode,label:string,sub:string,href:string)=>
   <Link key={label} className="menuitem" href={href} onClick={close}><span className="menuicon">{icon}</span><span className="menutx"><b>{label}</b><small>{sub}</small></span><ChevronRight size={17} strokeWidth={1.9}/></Link>;
- return <aside className="drawer menudrawer" aria-label="Menu">
+ return <motion.aside className="drawer menudrawer" aria-label="Menu" initial={{x:-70,opacity:0}} animate={{x:0,opacity:1}} exit={{x:-70,opacity:0}} transition={{duration:.3,ease:[.2,.8,.25,1]}}>
   <div className="drawerhead">
    <Link href="/" className="logo" onClick={close}><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
    <button className="iconbtn" onClick={close} aria-label="Close menu"><X size={18} strokeWidth={1.9}/></button>
@@ -409,5 +412,5 @@ function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,o
    <a className="menuwa" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={19} strokeWidth={1.9}/><span><b>Chat on WhatsApp</b><small>Free advice · shade check included</small></span></a>
    <p className="menunote">Since 2014 · 4 outlets · 100% authentic imported<br/>Prices shown upfront — no inbox needed.</p>
   </div>
- </aside>;
+ </motion.aside>;
 }

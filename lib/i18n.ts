@@ -35,6 +35,8 @@ export const BN: Record<string,string> = {
 "Fast Delivery":"দ্রুত ডেলিভারি","Inside & outside Dhaka · ৳80 / ৳130":"ঢাকার ভেতরে ও বাইরে · ৳৮০ / ৳১৩০",
 "Expert Advice":"এক্সপার্ট পরামর্শ","Free skin consultation & shade check":"ফ্রি স্কিন পরামর্শ ও শেড চেক",
 "outlets":"আউটলেট","authentic":"অরিজিনাল","trusted since":"থেকে বিশ্বস্ত",
+"Easy Outlet Pickup":"সহজে আউটলেট পিকআপ","Order online, pick up in store":"অনলাইনে অর্ডার, স্টোর থেকে নিয়ে নিন",
+"COD":"COD","cash on delivery":"ক্যাশ অন ডেলিভারি",
 // home sections
 "Welcome back,":"আবার স্বাগতম,","your routine":"আপনার রুটিন","is waiting.":"অপেক্ষা করছে।",
 "Picked for your skin goals, based on your last visit.":"গতবারের দেখা থেকে, আপনার স্কিনের জন্য বেছে রাখা।",
@@ -269,6 +271,22 @@ Object.assign(BN,{
 "Free on WhatsApp":"WhatsApp-এ ফ্রি",
 "Visit Us":"আমাদের ঠিকানা","Chat with our beauty consultant":"আমাদের বিউটি কনসালট্যান্টের সঙ্গে কথা বলুন",
 });
+Object.assign(BN,{
+"Filters":"ফিল্টার","Clear search":"সার্চ মুছুন","Close filters":"ফিল্টার বন্ধ করুন","Product filters":"প্রোডাক্ট ফিল্টার",
+"Search within results…":"রেজাল্টের মধ্যে খুঁজুন…","Category":"ক্যাটাগরি","Brand":"ব্র্যান্ড","Search brands…":"ব্র্যান্ড খুঁজুন…",
+"No brand matches.":"কোনো ব্র্যান্ড মিলল না।","Concern":"সমস্যা অনুযায়ী","Price":"দাম","Up to":"সর্বোচ্চ","Sort by":"সাজান",
+"Clear all":"সব মুছুন","Glow & radiance":"গ্লো ও উজ্জ্বলতা","Matte finish":"ম্যাট ফিনিশ","Full coverage":"ফুল কভারেজ",
+"Hydration & repair":"হাইড্রেশন ও রিপেয়ার","Sensitive skin":"সেনসিটিভ স্কিন","All":"সব","Makeup":"মেকআপ","Lips":"লিপস",
+"Skincare":"স্কিনকেয়ার","K-Beauty":"কে-বিউটি","Maximum price":"সর্বোচ্চ দাম","Search products":"প্রোডাক্ট খুঁজুন",
+"Makeup Bouquet · wrapped like flowers":"মেকআপ বুকে · ফুলের মতো সাজানো","Build your bouquet":"আপনার বুকে সাজান",
+"Pick her favourites and watch the bouquet come together — just like arranging it in our shop. Drag the bouquet to turn it.":"তার পছন্দের প্রোডাক্ট বেছে নিন, বুকেটা চোখের সামনেই সাজতে দেখুন — ঠিক আমাদের শপে সাজানোর মতো। ঘোরাতে বুকেটা টানুন।",
+"Your bouquet preview":"আপনার বুকের প্রিভিউ","Add products and they will stand in your bouquet":"প্রোডাক্ট যোগ করুন, বুকেতে দাঁড়িয়ে যাবে",
+"Drag to rotate":"ঘোরাতে টানুন","in your bouquet":"আপনার বুকেতে","Add to bouquet":"বুকেতে যোগ করুন","Your bouquet":"আপনার বুকে",
+"Message card note":"মেসেজ কার্ডের নোট","Write a sweet note for her card…":"তার কার্ডের জন্য মিষ্টি একটা নোট লিখুন…",
+"Products":"প্রোডাক্ট","Wrapping":"র‍্যাপিং","Total":"মোট","Remove":"সরিয়ে ফেলুন","Decrease":"কমান","Increase":"বাড়ান",
+"Video will be added later":"ভিডিওটা শীঘ্রই যোগ হবে","Shop this pick":"এই পিকটা কিনুন","Close video":"ভিডিও বন্ধ করুন",
+"Fast delivery, nationwide":"সারাদেশে দ্রুত ডেলিভারি","৳80 Dhaka & Chattogram · ৳130 elsewhere":"ঢাকা ও চট্টগ্রামে ৳৮০ · অন্যত্র ৳১৩০",
+});
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
 export function translateText(input:string, lang:"en"|"bn"):string{
   if(lang==="en"||!input.trim()) return input;
@@ -288,6 +306,12 @@ export function translateText(input:string, lang:"en"|"bn"):string{
          .replace(/(\d+) saved item\(s\)/,"$1 সেভ করা আইটেম")
          .replace(/\bitem\(s\)/g,"আইটেম").replace(/\bproduct\(s\)/g,"প্রোডাক্ট")
          .replace(/\bresults\b/g,"রেজাল্ট").replace(/\bresult\b/g,"রেজাল্ট")
+         .replace(/^Add (\d+) more item\(s\) — bouquets start at 5 pieces, wrapping ৳1,500$/,"আরো $1টি যোগ করুন — বুকে শুরু ৫টি থেকে, র‍্যাপিং ৳১,৫০০")
+         .replace(/^Classic wrapping ৳1,500 · add (\d+) more for Luxury wrapping ৳2,500$/,"ক্লাসিক র‍্যাপিং ৳১,৫০০ · আরো $1টি যোগ করলেই লাক্সারি র‍্যাপিং ৳২,৫০০")
+         .replace(/^Luxury wrapping ৳2,500 · a full, gorgeous bouquet$/,"লাক্সারি র‍্যাপিং ৳২,৫০০ · ভরপুর, gorgeous একটা বুকে")
+         .replace(/^Add (\d+) more to complete your bouquet$/,"বুকেটা শেষ করতে আরো $1টি যোগ করুন")
+         .replace(/^Add bouquet to bag ·/,"বুকে ব্যাগে যোগ করুন ·")
+         .replace(/^Show (\d+) result\(s\)$/,"$1টি রেজাল্ট দেখুন").replace(/^Up to (?=৳)/,"সর্বোচ্চ ")
          .replace(/^Step 0(\d) ·/,"ধাপ ০$1 ·").replace(/\bSTEP 0(\d)\b/g,"ধাপ ০$1");
   return lead+out+trail;
 }
