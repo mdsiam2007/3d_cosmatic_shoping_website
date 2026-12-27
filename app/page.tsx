@@ -3,7 +3,7 @@ import Link from "next/link";
 import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS,BRANDS} from "@/lib/products";
 import {motion,useReducedMotion} from "framer-motion";
 import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
-import {ShieldCheck,Truck,Headset,Play,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check} from "lucide-react";
+import {ShieldCheck,Truck,Headset,Play,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin} from "lucide-react";
 
 const WA="https://wa.me/8801716400425";
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
@@ -43,11 +43,9 @@ export default function Home(){
      <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous"/>
      <div className="hero2-nameplate"><b>Mim Mahmud</b><span>Founder · trusted since 2014</span></div>
     </div>
-    <motion.button className="hero2-card hero2-card-a" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add("ct-lipstick",1,{x:r.left+r.width/2,y:r.top,img:byId("ct-lipstick").img})}} whileTap={{scale:.96}} aria-label="Add Charlotte Tilbury Matte Revolution Lipstick to bag">
-     <img src="/assets/gg/ct-lipstick.webp" alt="Charlotte Tilbury Matte Revolution Lipstick"/>
-     <span><b>Charlotte Tilbury</b><small>Matte Revolution Lipstick</small><em>{taka(byId("ct-lipstick").price)}</em></span><i>+ Add</i>
-    </motion.button>
     <div className="hero2-badge"><ShieldCheck size={17}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></div>
+    <motion.div className="hero2-badge hero2-badge-outlets" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.75,duration:.6,ease:[.2,.8,.25,1]}}><MapPin size={17}/><span><b>4 outlets</b><small>Dhaka &amp; Chattogram</small></span></motion.div>
+    <motion.div className="hero2-badge hero2-badge-shade" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.92,duration:.6,ease:[.2,.8,.25,1]}}><MessageCircle size={17}/><span><b>Shade checked by consultant</b><small>Free on WhatsApp</small></span></motion.div>
    </motion.div>
   </section>
   {/* TRUST ROW — below hero image, before brand marquee (Md correction 2026-12-27) */}

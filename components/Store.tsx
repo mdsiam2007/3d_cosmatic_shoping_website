@@ -5,7 +5,7 @@ import {usePathname,useRouter} from "next/navigation";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
 import {translateText} from "@/lib/i18n";
-import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone,ChevronDown} from "lucide-react";
+import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone,ChevronDown,ShieldCheck,Truck,BadgeCheck,Banknote} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
 type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number,origin?:{x:number;y:number;img?:string})=>void;setQty:(id:string,q:number)=>void;clearCart:()=>void;toggleWish:(id:string)=>void;moveWishToCart:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
@@ -151,24 +151,41 @@ export default function Store({children}:{children:React.ReactNode}){
   <main>{children}</main>
   <footer className="site" id="outlets"><div className="wrap">
    <div className="foot">
-    <div><Link href="/" className="logo"><b style={{color:"#fff"}}>GO GO</b> <i>Gorgeous</i><small style={{color:"#d9aeb9"}}>BANGLADESH · LUXURY BEAUTY</small></Link>
+    <div className="footcol footbrand"><Link href="/" className="logo"><b style={{color:"#fff"}}>GO GO</b> <i>Gorgeous</i><small style={{color:"#d9aeb9"}}>BANGLADESH · LUXURY BEAUTY</small></Link>
      <p style={{marginTop:14}}>Authentic imported cosmetics, loved across Bangladesh since 2014.</p>
      <p className="footstory">Mim Mahmud built Go Go Gorgeous on trust — sealed, batch-checked beauty with honest advice, online and in store.</p>
      <div className="footchips"><span>100% Authentic</span><span>Sealed &amp; verified</span><span>Since 2014</span></div>
      <p className="footmail">info@gogogorgeous.com.bd</p></div>
-    <div><h4>Shop</h4><Link href="/shop">Bestsellers</Link><Link href="/shop?cat=Skincare">Skincare</Link><Link href="/shop?cat=Makeup">Makeup</Link><Link href="/shop?cat=Lips">Lips</Link><Link href="/shop?cat=K-Beauty">K-Beauty</Link><Link href="/shop?cat=Brands">Brands A–Z</Link></div>
-    <div><h4>Help</h4><a href="#concerns">Find my solution</a><button onClick={()=>setPanel("quiz")} style={{border:0,background:"none",color:"#e8c4cd",padding:0,display:"block",lineHeight:1.9}}>60-second skin quiz</button><a href="#proof">How we verify</a><a href="#outlets">Outlet pickup</a><p>Delivery ৳80 Dhaka &amp; Chattogram · ৳130 elsewhere</p></div>
-    <div className="footstores"><button className="stores-toggle" aria-expanded={storesOpen} onClick={()=>setStoresOpen(o=>!o)}><span><MapPin size={17}/> Our Stores</span><span className="stores-count">4 outlets</span><ChevronRight size={17} className={storesOpen?"rot":""}/></button>
+    <div className="footcol"><h4>Shop</h4><Link href="/shop">Bestsellers</Link><Link href="/shop?cat=Skincare">Skincare</Link><Link href="/shop?cat=Makeup">Makeup</Link><Link href="/shop?cat=Lips">Lips</Link><Link href="/shop?cat=K-Beauty">K-Beauty</Link><Link href="/shop?cat=Brands">Brands A–Z</Link></div>
+    <div className="footcol"><h4>Help</h4><a href="#concerns">Find my solution</a><button className="footlinkbtn" onClick={()=>setPanel("quiz")}>60-second skin quiz</button><a href="#proof">How we verify</a><a href="#outlets">Outlet pickup</a><p className="footnote">Delivery ৳80 Dhaka &amp; Chattogram · ৳130 elsewhere</p></div>
+    <div className="footcol footstores"><button className="stores-toggle" aria-expanded={storesOpen} onClick={()=>setStoresOpen(o=>!o)}><span><MapPin size={17}/> Our Stores</span><span className="stores-count">4 outlets</span><ChevronRight size={17} className={storesOpen?"rot":""}/></button>
      <AnimatePresence initial={false}>{storesOpen&&<motion.div className="stores-list" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.45,ease:[.2,.8,.25,1]}}>
       {OUTLETS.map(o=><div className="storecard" key={o.name}><b>{o.name}</b><p>{o.address}</p>
        <span className="storeactions">{o.phone&&<a href={`tel:${o.phone}`}><Phone size={13}/> Call {o.phone}</a>}
        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Go Go Gorgeous "+o.address)}`} target="_blank" rel="noreferrer"><MapPin size={13}/> Directions</a></span></div>)}
      </motion.div>}</AnimatePresence></div>
-    <div className="wacard"><h4>Confused where to start?</h4><p>Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p>
+    <div className="footcol wacard">
+     <span className="waavatar"><MessageCircle size={22} strokeWidth={1.9}/><i/></span>
+     <h4>Confused where to start?</h4><p>Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p>
      <a className="wabtn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17} strokeWidth={1.9}/> Chat on WhatsApp</a>
-     <div className="footpay"><span>Delivery across Bangladesh</span><span>Outlet pickup available</span><span>COD · bKash · Nagad · Cards</span></div></div>
+     <div className="footperks">
+      <span><Truck size={16} strokeWidth={1.9}/> Delivery across Bangladesh</span>
+      <span><StoreIcon size={16} strokeWidth={1.9}/> Outlet pickup available</span>
+      <span><ShieldCheck size={16} strokeWidth={1.9}/> Sealed &amp; batch-checked</span>
+     </div></div>
    </div>
-   <div className="copy"><span>© {new Date().getFullYear()} Go Go Gorgeous. All rights reserved.</span><span>100% Authentic · Sealed &amp; Verified · Made with care in Bangladesh</span><span>bKash · Nagad · Visa · Mastercard · COD</span></div>
+   <div className="paystrip" aria-label="Secure payments via SSLCommerz">
+    <div className="payhead">
+     <span className="paylock"><ShieldCheck size={20} strokeWidth={1.9}/></span>
+     <div><b>Secure payments via SSLCommerz</b><small>Pay with bKash, Nagad, Rocket, cards &amp; more — or cash on delivery.</small></div>
+     <span className="payverified"><BadgeCheck size={15} strokeWidth={2.1}/> Verified by <b data-no-i18n>SSLCOMMERZ</b></span>
+    </div>
+    <div className="paylogos" data-no-i18n>
+     {[["bkash","bKash"],["nagad","Nagad"],["rocket","Rocket"],["upay","Upay"],["visa","Visa"],["mastercard","Mastercard"],["unionpay","UnionPay"],["nexus","DBBL Nexus"],["dinersclub","Diners Club"],["tapnpay","Tap'n Pay"],["okwallet","OK Wallet"],["qcash","QCash"]].map(([f,n])=><span className="paytile" key={f} title={n}><img src={`/assets/pay/${f}.svg`} alt={n} loading="lazy"/></span>)}
+     <span className="paytile paycod"><Banknote size={18} strokeWidth={1.9}/> COD</span>
+    </div>
+   </div>
+   <div className="copy"><span>© {new Date().getFullYear()} Go Go Gorgeous. All rights reserved.</span><span>100% Authentic · Sealed &amp; Verified · Made with care in Bangladesh</span></div>
   </div></footer>
   <motion.nav className="bottomnav" aria-label="Mobile navigation" initial={{y:80,opacity:0}} animate={{y:0,opacity:1}} transition={{type:"spring",stiffness:260,damping:26,delay:.15}}>
    <Link href="/" className={pathname==="/"?"active":""} aria-current={pathname==="/"?"page":undefined}><Home size={20} strokeWidth={1.9}/>Home</Link>

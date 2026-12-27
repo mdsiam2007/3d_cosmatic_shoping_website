@@ -1045,3 +1045,74 @@ html{overscroll-behavior-y:contain}
 .footstory{margin-top:10px!important;line-height:1.65!important}
 .footpay{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
 .footpay span{font-size:12.5px;font-weight:700;color:#f0cbd4}
+
+/* --- Md 2026-12-27: premium footer columns + SSLCommerz payment strip --- */
+footer.site{background:radial-gradient(1000px 460px at 85% -12%,rgba(231,201,138,.22),transparent 62%),radial-gradient(760px 420px at 0% 110%,rgba(255,143,171,.14),transparent 60%),linear-gradient(165deg,#67112c,#38060f 74%)}
+.foot{gap:34px}
+.footcol{min-width:0}
+.footcol h4{position:relative;padding-bottom:10px}
+.footcol h4:after{content:"";position:absolute;left:0;bottom:0;width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold2),transparent)}
+.footbrand .logo{margin-bottom:4px}
+.footcol>a,.footlinkbtn{display:block;color:#e8c4cd;font-size:14px;line-height:1.55;padding:5px 0;transition:.22s;background:none;border:0;text-align:left;cursor:pointer;font-family:inherit}
+.footcol>a:hover,.footlinkbtn:hover{color:#fff;transform:translateX(5px)}
+.footnote{margin-top:12px!important;padding:11px 13px;border:1px dashed rgba(231,201,138,.35);border-radius:13px;background:rgba(231,201,138,.07);font-size:12.5px!important;line-height:1.55!important;color:#f0d9c8!important}
+.footstores .stores-toggle{border-radius:16px;padding:14px 15px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.footstores .storecard{border-radius:16px;background:rgba(255,255,255,.055)}
+.wacard{position:relative;overflow:hidden;border:1px solid rgba(231,201,138,.38);border-radius:26px;padding:26px 24px;background:linear-gradient(155deg,rgba(231,201,138,.18),rgba(255,255,255,.06) 46%,rgba(255,143,171,.10));box-shadow:0 24px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+.wacard:before{content:"";position:absolute;top:-70px;right:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(231,201,138,.4),transparent 68%);pointer-events:none}
+.waavatar{position:relative;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:18px;color:#fff;background:linear-gradient(145deg,#25d366,#128c4b);box-shadow:0 14px 28px rgba(18,140,75,.42);margin-bottom:16px}
+.waavatar i{position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#4ade80;border:2.5px solid #57102a}
+.wacard h4{font-family:"Playfair Display",Georgia,serif;font-size:21px;letter-spacing:0;text-transform:none;color:#fff;margin-bottom:8px}
+.wacard h4:after{display:none}
+.wacard p{line-height:1.65!important}
+.wacard .wabtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;padding:14px 18px;border-radius:999px;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff!important;font-weight:850;font-size:14.5px;box-shadow:0 16px 32px rgba(18,140,75,.38);transition:.25s}
+.wacard .wabtn:hover{transform:translateY(-2px);color:#fff}
+.footperks{display:grid;gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.footperks span{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750;color:#f6dcc4}
+.footperks svg{flex:none;color:var(--gold2)}
+.paystrip{margin:6px 0 4px;padding:22px 24px;border-radius:26px;background:linear-gradient(160deg,#fffaf6,#fdeef1);color:#57102a;box-shadow:0 26px 54px rgba(0,0,0,.30),inset 0 1px 0 #fff}
+.payhead{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.paylock{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;color:#fff;background:linear-gradient(145deg,#8c1d40,#57102a);box-shadow:0 14px 28px rgba(87,16,42,.32)}
+.payhead>div{min-width:0}
+.payhead b{display:block;font-size:17px;line-height:1.3}
+.payhead small{display:block;margin-top:3px;font-size:13px;color:#7a5561;line-height:1.5}
+.payverified{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(140,29,64,.22);background:rgba(140,29,64,.06);font-size:12.5px;font-weight:700;color:#8c1d40;white-space:nowrap}
+.payverified b{display:inline;font-size:12.5px;letter-spacing:.04em}
+.paylogos{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px;padding-top:19px;border-top:1px solid rgba(87,16,42,.12)}
+.paytile{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;min-width:76px;padding:7px 13px;border-radius:13px;background:#fff;border:1px solid rgba(87,16,42,.10);box-shadow:0 5px 14px rgba(87,16,42,.07);transition:.22s}
+.paytile:hover{transform:translateY(-3px);box-shadow:0 12px 22px rgba(87,16,42,.13)}
+.paytile img{max-height:32px;max-width:88px;width:auto;height:auto;object-fit:contain}
+.paycod{font-weight:900;color:#57102a;font-size:14px;letter-spacing:.03em}
+.copy{border-top:1px solid rgba(255,255,255,.14)}
+@media(max-width:760px){
+ .foot{gap:26px}
+ .paystrip{padding:19px 17px;border-radius:22px}
+ .payverified{margin-left:0}
+ .paylogos{gap:8px}
+ .paytile{height:42px;min-width:calc(33.333% - 6px);flex:1 1 calc(33.333% - 6px);padding:6px 8px}
+ .paytile img{max-height:28px;max-width:76px}
+ .wacard{padding:23px 20px}
+}
+@media(min-width:1021px){
+ .foot{grid-template-columns:1.5fr .82fr .95fr 1.3fr 1.28fr;gap:40px;padding:68px 0 44px}
+}
+footer.site .wacard h4{font-family:"Playfair Display",Georgia,serif;font-size:21px;letter-spacing:0;text-transform:none;color:#fff}
+.paytile img{transform:scale(1.18)}
+
+/* Md 2026-12-27: hero product card removed, trust badges instead */
+.hero2-badge-outlets{top:96px;right:auto;left:2px;animation:floaty 6.4s ease-in-out infinite}
+.hero2-badge-shade{top:auto;right:auto;left:-4px;bottom:118px;animation:floaty 7.2s ease-in-out infinite;animation-delay:1.2s;max-width:238px}
+.hero2-badge svg{flex:none}
+@media(max-width:680px){
+ .hero2-badge-outlets{top:76px;left:0}
+ .hero2-badge-shade{bottom:104px;left:0;max-width:212px}
+}
+@media(max-width:400px){
+ .hero2-badge-outlets{top:70px}
+ .hero2-badge-shade{bottom:96px;max-width:198px}
+ .hero2-badge-shade b{font-size:11.5px}
+}
+@media(max-width:340px){
+ .hero2-badge-outlets small,.hero2-badge-shade small{display:block}
+ .hero2-badge-shade{max-width:182px}
+}
