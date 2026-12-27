@@ -176,10 +176,10 @@ export default function Home(){
   {/* LOYALTY */}
   <Reveal><section className="block">
    <div className="grid loyal">
-    <div><b><Gift size={20}/> Free Samples</b><span>Coming soon with orders</span></div>
-    <div><b><Crown size={20}/> Go Gorgeous Rewards</b><span>Earn points on every purchase — launching soon</span><div className="progress"><i style={{width:"62%"}}/></div></div>
-    <div><b><Mail size={20}/> Members get early access</b><span>New launches &amp; restocks first</span></div>
-    <div><b><TruckIcon size={20}/> Free delivery</b><span>On orders over ৳3,000</span></div>
+    <article className="perk"><span className="perk-ic"><Gift size={20}/></span><h3>Free Samples</h3><p>Coming soon with orders</p><span className="perk-badge">Coming soon</span></article>
+    <article className="perk"><span className="perk-ic"><Crown size={20}/></span><h3>Go Gorgeous Rewards</h3><p>Earn points on every purchase — launching soon</p><span className="perk-badge">Launching soon</span></article>
+    <article className="perk"><span className="perk-ic"><Mail size={20}/></span><h3>Members get early access</h3><p>New launches &amp; restocks first</p><span className="perk-badge">Members first</span></article>
+    <article className="perk"><span className="perk-ic"><TruckIcon size={20}/></span><h3>Free delivery</h3><p>On orders over ৳3,000</p><span className="perk-badge">৳3,000+</span></article>
    </div>
    <div className="panel" style={{marginTop:18,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
     <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous" style={{width:84,height:84,objectFit:"cover",objectPosition:"center 18%",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>

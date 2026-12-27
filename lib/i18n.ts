@@ -85,6 +85,7 @@ export const BN: Record<string,string> = {
 "Go Gorgeous Rewards":"Go Gorgeous রিওয়ার্ডস","Earn points on every purchase — launching soon":"প্রতিটা কেনাকাটায় পয়েন্ট — শিগগিরই আসছে",
 "Members get early access":"মেম্বাররা আগে পাবেন","New launches & restocks first":"নতুন লঞ্চ ও রিস্টক সবার আগে",
 "Free delivery":"ফ্রি ডেলিভারি","On orders over ৳3,000":"৳৩,০০০-এর বেশি অর্ডারে",
+"Coming soon":"শিগগিরই আসছে","Launching soon":"শিগগিরই চালু হচ্ছে","Members first":"মেম্বাররা সবার আগে","৳3,000+":"৳৩,০০০+",
 "Confused where to start?":"কোথা থেকে শুরু করবেন বুঝতে পারছেন না?",
 "Chat with our beauty consultant on WhatsApp for free advice — shade check included.":"WhatsApp-এ আমাদের বিউটি কনসালট্যান্টের সঙ্গে ফ্রি কথা বলুন — শেড চেকসহ।",
 "STEP 01 · CLEANSE":"ধাপ ০১ · ক্লিনজ","STEP 02 · TREAT":"ধাপ ০২ · ট্রিট","STEP 03 · PROTECT":"ধাপ ০৩ · প্রোটেক্ট",

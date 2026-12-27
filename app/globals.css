@@ -1850,3 +1850,24 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
  .menubody{padding-bottom:calc(20px + var(--sab-max))}
  .searchresults{padding-bottom:calc(20px + var(--sab-max))}
 }
+
+/* --- Md 2026-12-27: loyalty/perk boxes compact redesign --- */
+.loyal{align-items:stretch;text-align:left}
+.loyal .perk{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:7px;background:linear-gradient(160deg,#fff 55%,#fdf1e7);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;box-shadow:0 8px 24px rgba(109,16,40,.05);transition:transform .3s,box-shadow .3s}
+.loyal .perk:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.perk-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fbe3b8,#f3cf8f);color:var(--maroon);box-shadow:inset 0 0 0 1px rgba(185,138,47,.35)}
+.loyal .perk h3{margin:2px 0 0;color:var(--maroon);font-size:16.5px;line-height:1.3;font-weight:650}
+.loyal .perk p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.perk-badge{margin-top:auto;display:inline-flex;align-items:center;white-space:nowrap;background:var(--blush);color:var(--maroon);border:1px solid rgba(109,16,40,.12);border-radius:99px;padding:4px 11px;font-size:11.5px;font-weight:650;letter-spacing:.02em}
+@media(max-width:860px){
+ .loyal{gap:10px}
+ .loyal .perk{padding:14px 13px 13px;border-radius:17px;gap:6px}
+ .perk-ic{width:36px;height:36px}
+ .loyal .perk h3{font-size:14.5px}
+ .loyal .perk p{font-size:12px;line-height:1.45}
+ .perk-badge{font-size:11px;padding:3px 9px}
+}
+@media(max-width:360px){
+ .loyal .perk{padding:12px 11px}
+ .loyal .perk h3{font-size:13.5px}
+}
