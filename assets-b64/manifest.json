@@ -52,7 +52,8 @@
     "chunk-049.txt",
     "chunk-050.txt",
     "chunk-051.txt",
-    "chunk-052.txt"
+    "chunk-052.txt",
+    "chunk-053.txt"
   ],
   "files": [
     "assets/ai/chat-consultant.webp",
@@ -125,6 +126,7 @@
     "assets/gg/sheglam-like-magic.webp",
     "assets/gg/sheglam-lipstick.webp",
     "assets/hero-anim/lip-cap.webp",
+    "assets/hero-anim/lip-closed.webp",
     "assets/hero-anim/lip-open.webp",
     "assets/original/bouquet-banner.webp",
     "assets/original/bouquet-wrap.webp",

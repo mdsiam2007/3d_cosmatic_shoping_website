@@ -13,7 +13,7 @@ const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0
 function Pearl({p,left,top,size,dx,dy}:{p:any,left:string,top:string,size:number,dx:number,dy:number}){
  const x=useTransform(p,[0,.15,.45,.75,.9,1],[0,dx*.3,dx*.7,dx,dx*.6,dx*.4]);
  const y=useTransform(p,[0,.15,.45,.75,.9,1],[0,dy*.3,dy*.7,dy,dy*.5,dy*.3]);
- const opacity=useTransform(p,[0,.12,.3,.75,.92,1],[.28,.9,1,1,.55,.18]);
+ const opacity=useTransform(p,[0,.12,.3,.75,.92,1],[.28,.9,1,1,.8,.55]);
  return <motion.span className="cr-pearl" style={{left,top,width:size,height:size,x,y,opacity}} aria-hidden="true"/>;
 }
 export default function Home(){
@@ -30,25 +30,29 @@ export default function Home(){
  const [copyLive,setCopyLive]=useState(true);
  useMotionValueEvent(p,"change",v=>setCopyLive(v<0.08));
  const F=[0,.15,.3,.45,.6,.75,.9,1];
- const lipX=useTransform(p,F,isMobile?["0vw","10vw","16vw","20vw","24vw","28vw","46vw","52vw"]:["0vw","-8vw","-14vw","-18vw","-25vw","-36vw","-60vw","-64vw"]);
- const lipY=useTransform(p,F,isMobile?["0vh","-6vh","-10vh","-13vh","-16vh","-19vh","-2vh","2vh"]:["0vh","-4vh","-7vh","-9vh","-11vh","-13vh","10vh","15vh"]);
- const lipScale=useTransform(p,F,isMobile?[1,1.15,1.28,1.4,1.58,1.78,.58,.46]:[1,1.12,1.22,1.32,1.45,1.72,.62,.56]);
- const lipRotate=useTransform(p,F,[0,-3,-3,-4,-4,-3,4,0]);
- const lipOpacity=useTransform(p,[0,.88,.97,1],[1,1,.35,0]);
- const capY=useTransform(p,F,isMobile?["0%","-8%","-56%","-86%","-116%","-145%","-42%","0%"]:["0%","-8%","-56%","-86%","-116%","-145%","-42%","0%"]);
- const capX=useTransform(p,F,isMobile?["0%","0%","2%","12%","88%","135%","18%","0%"]:["0%","0%","2%","12%","88%","135%","18%","0%"]);
- const capRotate=useTransform(p,F,isMobile?[0,0,2,8,24,32,10,0]:[0,0,2,8,24,32,10,0]);
- const capScale=useTransform(p,F,isMobile?[1,1,1,.96,.82,.68,.85,1]:[1,1,1,.96,.82,.68,.85,1]);
- const capOpacity=useTransform(p,F,isMobile?[1,1,1,1,1,.75,1,1]:[1,1,1,1,1,.75,1,1]);
- const copyOpacity=useTransform(p,[0,.15,.28],[1,.35,0]);
+ const lipX=useTransform(p,F,isMobile?["0vw","7vw","6vw","5vw","4vw","3vw","2vw","0vw"]:["0vw","-3vw","-6vw","-10vw","-12vw","-15vw","-8vw","0vw"]);
+ const lipY=useTransform(p,F,isMobile?["0vh","-12vh","-18vh","-22vh","-25vh","-28vh","-14vh","0vh"]:["0vh","14vh","11vh","9vh","7vh","5vh","2vh","0vh"]);
+ const lipScale=useTransform(p,F,isMobile?[.34,.7,1.05,1.28,1.52,1.75,.8,.34]:[.38,.72,1.02,1.22,1.45,1.68,.85,.38]);
+ const lipRotate=useTransform(p,F,[-8,-4,-2,-2,-3,-3,-5,-8]);
+ const lipOpacity=useTransform(p,[0,.94,1],[1,1,0]);
+ const closedOpacity=useTransform(p,[0,.16,.25,.88,.97],[1,1,0,0,1]);
+ const layersOpacity=useTransform(p,[0,.16,.25,.88,.97],[0,0,1,1,0]);
+ const capY=useTransform(p,F,["0%","-4%","-28%","-58%","-92%","-118%","-40%","0%"]);
+ const capX=useTransform(p,F,["0%","0%","0%","6%","70%","120%","20%","0%"]);
+ const capRotate=useTransform(p,F,[0,0,1,6,22,30,8,0]);
+ const capScale=useTransform(p,F,[1,1,1,.96,.82,.68,.85,1]);
+ const capOpacity=useTransform(p,F,[1,1,1,1,1,.8,1,1]);
+ const copyOpacity=useTransform(p,[0,.18,.32],[1,.4,0]);
  const copyY=useTransform(p,[0,.4],[0,-34]);
- const archOpacity=useTransform(p,[0,.25,.4,.55],[1,.6,.15,0]);
+ const archOpacity=useTransform(p,[0,.3,.48,.62,.85,1],[1,.85,.35,0,.3,.92]);
  const archScale=useTransform(p,[0,.6],[1,.94]);
  const badgeOpacity=useTransform(p,[0,.12,.22],[1,.4,0]);
- const trustOpacity=useTransform(p,[0,.8,.92,1],[0,0,1,1]);
- const trustY=useTransform(p,[0,.8,.92,1],[110,110,0,0]);
- const ringOpacity=useTransform(p,[0,.35,.5,.62,.75,.9,1],[0,0,.6,1,1,.3,0]);
+ const trustOpacity=useTransform(p,[0,.56,.72,1],[0,0,1,1]);
+ const trustY=useTransform(p,[0,.56,.72,1],[90,90,0,0]);
+ const ringOpacity=useTransform(p,[0,.35,.5,.62,.75,.9,1],[0,0,.6,1,1,.45,.2]);
  const ringScale=useTransform(p,[0,.5,.75,.9],[.72,.92,1.08,.82]);
+ const nextOpacity=useTransform(p,[0,.72,.88,1],[0,0,1,1]);
+ const nextY=useTransform(p,[0,.72,.88,1],[36,36,0,0]);
  const shineOpacity=useTransform(p,[0,.3,.45,.6,.75],[0,0,.32,.22,0]);
  const shineX=useTransform(p,[.3,.6],["-90%","90%"]);
 
@@ -100,11 +104,15 @@ export default function Home(){
    <Pearl p={p} left="57%" top="78%" size={30} dx={-40} dy={72}/>
    <Pearl p={p} left="76%" top="52%" size={18} dx={92} dy={-20}/>
    <motion.div className="cr-lip" style={{x:lipX,y:lipY,scale:lipScale,rotate:lipRotate,opacity:lipOpacity}} aria-hidden="true">
-    <img className="cr-lip-open" src="/assets/hero-anim/lip-open.webp" alt=""/>
-    <motion.span className="cr-shine" style={{opacity:shineOpacity,x:shineX}}/>
-    <motion.img className="cr-lip-cap" src="/assets/hero-anim/lip-cap.webp" alt="" style={{x:capX,y:capY,rotate:capRotate,scale:capScale,opacity:capOpacity}}/>
+    <motion.div className="cr-lip-layers" style={{opacity:layersOpacity}}>
+     <img className="cr-lip-open" src="/assets/hero-anim/lip-open.webp" alt=""/>
+     <motion.span className="cr-shine" style={{opacity:shineOpacity,x:shineX}}/>
+     <motion.img className="cr-lip-cap" src="/assets/hero-anim/lip-cap.webp" alt="" style={{x:capX,y:capY,rotate:capRotate,scale:capScale,opacity:capOpacity}}/>
+    </motion.div>
+    <motion.img className="cr-lip-closed" src="/assets/hero-anim/lip-closed.webp" alt="" style={{opacity:closedOpacity}}/>
    </motion.div>
   </section>
+  <motion.div className="cr-next" style={{opacity:nextOpacity,y:nextY}} aria-hidden="true"><span>Brands we carry</span><b>Dior · Charlotte Tilbury · Rare Beauty · COSRX · CeraVe</b></motion.div>
   <motion.div className="cr-trust" style={{opacity:trustOpacity,y:trustY}}>
   {/* TRUST — two separate sections below hero image, before marquee (Md correction 2026-12-27) */}
   <motion.section className="trust-services" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">

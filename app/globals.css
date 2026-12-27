@@ -1952,3 +1952,31 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
 }
 
 .cr-sticky .hero2-nameplate{display:none!important}
+
+/* Cap Reveal fix 2026-12-27: hand start, seamless closed, warm glow, no empty tail */
+.cr-wrap{height:260svh}
+.cr-lip{left:63.5%;top:40%;width:96px;filter:none}
+.cr-lip:after{background:radial-gradient(ellipse,rgba(232,160,140,.38),transparent 68%)}
+.cr-lip-layers{position:relative}
+.cr-lip-closed{position:absolute;left:0;top:-24.4%;width:100%;height:auto;z-index:3;pointer-events:none}
+.cr-lip-cap{left:0;top:-24.4%;width:100%;filter:none}
+.cr-ring{left:50%;top:6%;margin-left:-215px;box-shadow:0 0 0 14px rgba(217,164,65,.07),0 0 60px rgba(240,196,140,.35),inset 0 0 60px rgba(240,196,140,.16)}
+.cr-pearl{box-shadow:inset -4px -6px 10px rgba(214,164,130,.28),0 10px 20px rgba(232,170,150,.28)}
+.cr-sticky .hero2-arch{box-shadow:0 24px 54px rgba(214,150,130,.28)}
+@media(max-width:680px){
+ .cr-wrap{height:250svh}
+ .cr-lip{left:38%;top:58%;width:72px}
+ .cr-ring{left:50%;top:30%;margin-left:-150px}
+}
+@media(max-width:400px){.cr-lip{width:68px;left:38%}}
+.cr-lip{left:69%;top:29%}
+.cr-next{position:absolute;left:0;right:0;top:15%;z-index:4;text-align:center;pointer-events:none;display:grid;gap:8px;padding:0 20px}
+.cr-next span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cr-next b{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3vw,34px);color:var(--maroon);font-weight:600}
+.cr-static .cr-next{display:none}
+@media(max-width:680px){.cr-lip{left:28%;top:60%}.cr-next{top:12%}.cr-next b{font-size:19px}}
+@media(max-width:400px){.cr-lip{left:28%}}
+.cr-lip{left:68%;top:18%}
+.cr-next{max-width:62%;margin:0 auto}
+@media(max-width:680px){.cr-lip{left:31%;top:62%}.cr-next{max-width:100%}}
+@media(max-width:400px){.cr-lip{left:31%}}
