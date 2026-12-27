@@ -3,7 +3,7 @@ import Link from "next/link";
 import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS,BRANDS} from "@/lib/products";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
-import {ShieldCheck,Truck,Headset,Play,X,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin} from "lucide-react";
+import {ShieldCheck,Truck,Headset,Play,X,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin,ScanFace,Sparkles,Sun,Heart} from "lucide-react";
 
 const WA="https://wa.me/8801716400425";
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
@@ -96,16 +96,7 @@ export default function Home(){
   <Reveal><section className="block" id="shade">
    <div className="sechead"><div><p className="eyebrow">Personalised for you</p><h2>Your 3-step routine</h2><p className="sub">Simple. Effective. Made for Bangladesh weather.</p></div></div>
    <RoutineBuilder/>
-   <div className="panel" style={{marginTop:18}}>
-    <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:10}}><div><h2 style={{fontSize:30}}>Shade Finder</h2><p className="sub">Tap your skin depth — swatches across the store will match skin like yours.</p></div>
-    <span className="chip on">Your depth: {SHADES[s.shade].name}</span></div>
-    <div className="shades" style={{marginTop:18}}>
-     {SHADES.map((sh,i)=><button key={sh.name} className={"shade"+(s.shade===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}><i style={{background:sh.hex}}/>{sh.name}</button>)}
-     <div style={{display:"flex",gap:10,alignItems:"center"}}>{["#b85c48","#c97b63","#a34a3e","#d99a82"].map(c=><span key={c} title="Lip swatch on your depth" style={{width:52,height:34,borderRadius:99,background:`linear-gradient(120deg,${SHADES[s.shade].hex} 55%,${c} 56%)`,border:"2px solid #fff",boxShadow:"0 6px 14px rgba(0,0,0,.15)"}}/>)}</div>
-    </div>
-    <div className="vm-banner"><span><b>Try the Virtual Mirror</b><small>Scan your face, know your tone, shop your shade</small></span><Link className="btn small" href="/virtual-mirror">Open Virtual Mirror →</Link></div>
-    <p className="sub">For foundation, concealer &amp; lip shades · Not sure? <a href={WA} target="_blank" rel="noreferrer" style={{color:"var(--maroon)",fontWeight:600}}>Try our live shade check on WhatsApp →</a></p>
-   </div>
+   <ShadeFinder/>
   </section></Reveal>
 
   {/* FOUNDER PICKS REELS */}
@@ -208,6 +199,89 @@ export default function Home(){
  </div>;
 }
 
+
+const DEPTH_DESC=[
+ "Porcelain-fair skin that burns easily — soft rose and peach shades glow.",
+ "Light skin with a gentle glow — rosy neutrals and soft coral suit you.",
+ "Golden-medium skin — warm nude and terracotta shades melt in beautifully.",
+ "Sun-kissed tan skin — caramel, bronze and warm berry shades shine.",
+ "Deep, rich skin — bold berry, copper and warm red shades pop gorgeously.",
+ "Rich, deep skin — jewel tones, copper glow and deep plum look stunning.",
+];
+const UNDERTONE_DESC:Record<string,string>={
+ Warm:"Golden or yellow hints — gold jewellery loves your skin.",
+ Cool:"Pink or rosy hints — silver jewellery loves your skin.",
+ Neutral:"A balanced mix — both gold and silver look lovely on you.",
+};
+const LIP_BY_UNDERTONE:Record<string,string[]>={Warm:["#b85c48","#c96f4a","#a34a3e","#d98a5f"],Cool:["#a94e63","#8e3b52","#c97b8a","#9c4a5e"],Neutral:["#b4655a","#a34a3e","#c98a72","#a85d50"]};
+
+function ShadeFinder(){
+ const s=useStore();
+ const [undertone,setUndertone]=useState<"Warm"|"Cool"|"Neutral">("Neutral");
+ const [scan,setScan]=useState<{depth:number;undertone:string}|null>(null);
+ useEffect(()=>{
+  try{
+   const vm=JSON.parse(localStorage.getItem("ggg-vm-result")||"null");
+   if(vm&&typeof vm.depth==="number"&&vm.undertone){setScan(vm);setUndertone(vm.undertone);return}
+   const u=localStorage.getItem("ggg-shade-undertone");
+   if(u==="Warm"||u==="Cool"||u==="Neutral")setUndertone(u);
+  }catch{}
+ },[]);
+ const pickUndertone=(u:"Warm"|"Cool"|"Neutral")=>{setUndertone(u);try{localStorage.setItem("ggg-shade-undertone",u)}catch{}};
+ const depth=s.shade, warm=undertone==="Warm", cool=undertone==="Cool";
+ const matches=[
+  {id:depth>=3?"haus-foundation":"ct-foundation",role:"Foundation",why:"Base matched to your depth — no grey cast, no orange mask."},
+  {id:depth<=1?"maybelline-age-rewind":depth<=3?"sheglam-concealer":"nyx-concealer",role:"Concealer",why:"Concealer depth that brightens without looking ashy on your tone."},
+  {id:warm?"kiko-lip-stylo":cool?"huda-lip-stain":"ct-lipstick",role:"Lip shade",why:warm?"Warm lip shades lift golden undertones beautifully.":cool?"Cool rose shades harmonise with pink undertones.":"Balanced rose-nude shades suit neutral undertones."},
+  {id:depth>=3||warm?"ct-blush-wand":"elf-blush-wand",role:"Blush",why:"Blush flush tuned to sit naturally on your skin depth."},
+ ];
+ return <div className="sf-panel">
+  <div className="sf-head">
+   <div><p className="eyebrow">Shade Finder</p><h2>Find your exact shade match</h2>
+   <p className="sub">Pick your skin depth and undertone — get your 100% shade match for foundation, concealer, lip and blush, matched to skin like yours.</p></div>
+   <span className="chip on sf-yourdepth">Your depth: {SHADES[depth].name}</span>
+  </div>
+  <div className="sf-spectrum" role="radiogroup" aria-label="Skin depth">
+   <div className="sf-band" style={{background:`linear-gradient(90deg,${SHADES.map(sh=>sh.hex).join(",")})`}}/>
+   <motion.span className="sf-thumb" animate={{left:`${(depth+.5)/6*100}%`,backgroundColor:SHADES[depth].hex}} transition={{type:"spring",stiffness:260,damping:24}} aria-hidden="true"/>
+   <div className="sf-orbs">
+    {SHADES.map((sh,i)=><button key={sh.name} role="radio" aria-checked={depth===i} className={"sf-orb"+(depth===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}>
+     <motion.i style={{background:`radial-gradient(circle at 32% 28%,#ffffff88,transparent 46%),${sh.hex}`}} animate={{scale:depth===i?1.22:1}} transition={{type:"spring",stiffness:320,damping:20}}/>
+     <span>{sh.name}</span>{depth===i&&<Check size={13} className="sf-orbcheck"/>}
+    </button>)}
+   </div>
+  </div>
+  <AnimatePresence mode="wait"><motion.div key={depth+undertone} className="sf-detail" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.3}}>
+   <span className="sf-detail-swatch" style={{background:`radial-gradient(circle at 32% 28%,#ffffff88,transparent 46%),${SHADES[depth].hex}`}}/>
+   <div><b>{SHADES[depth].name} · {undertone}</b><p>{DEPTH_DESC[depth]}</p></div>
+   <div className="sf-lips" aria-label="Lip swatches on your depth">{LIP_BY_UNDERTONE[undertone].map(c=><span key={c} title="Lip swatch on your depth" style={{background:`linear-gradient(120deg,${SHADES[depth].hex} 55%,${c} 56%)`}}/>)}</div>
+  </motion.div></AnimatePresence>
+  <div className="sf-under">
+   <span className="sf-under-label">Your undertone</span>
+   <div className="sf-pills" role="radiogroup" aria-label="Undertone">
+    {(["Warm","Cool","Neutral"] as const).map(u=><button key={u} role="radio" aria-checked={undertone===u} className={"sf-pill"+(undertone===u?" on":"")} onClick={()=>pickUndertone(u)}>
+     <i style={{background:u==="Warm"?"linear-gradient(135deg,#e8b04b,#c97b3f)":u==="Cool"?"linear-gradient(135deg,#e8a7b8,#b85c7a)":"linear-gradient(135deg,#d9b48f,#b4655a)"}}/>{u}</button>)}
+   </div>
+   <p className="sf-under-desc">{UNDERTONE_DESC[undertone]}</p>
+  </div>
+  <div className="sf-matches-head"><Sparkles size={17}/><b>Matched for you</b><span>{SHADES[depth].name} · {undertone}</span></div>
+  <div className="grid products sf-matches" key={depth+undertone}>
+   {matches.map((m,i)=><motion.div key={m.id} className="sf-match" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:i*.08,duration:.45,ease:[.2,.8,.25,1]}}>
+    <span className="sf-role">{m.role}</span><ProductCard p={byId(m.id)}/><p className="sf-why">{m.why}</p></motion.div>)}
+  </div>
+  <div className="vm-banner sf-vm">
+   <span><b>Not sure? Scan your face</b><small>{scan?`Your scan: ${SHADES[scan.depth].name} · ${scan.undertone}`:"Scan your face, know your tone, shop your shade"}</small></span>
+   <Link className="btn sf-vmbtn" href="/virtual-mirror"><ScanFace size={19}/> Try Virtual Mirror directly</Link>
+  </div>
+  <div className="sf-guide">
+   <span><Sun size={16}/><b>Test on your jawline</b><small>Swatch where face meets neck, in daylight — the shade that disappears is yours.</small></span>
+   <span><Heart size={16}/><b>Wait five minutes</b><small>Foundation settles and can deepen slightly — check again before you decide.</small></span>
+   <span><MessageCircle size={16}/><b>Free shade check</b><small>Still unsure? A consultant confirms your shade free on WhatsApp.</small></span>
+  </div>
+  <p className="sub sf-foot">For foundation, concealer &amp; lip shades · Not sure? <a href={WA} target="_blank" rel="noreferrer">Try our live shade check on WhatsApp →</a></p>
+ </div>;
+}
+
 function RoutineBuilder(){
  const s=useStore();
  const [items,setItems]=useStateSafe();
@@ -225,5 +299,5 @@ function RoutineBuilder(){
    <a href={WA} target="_blank" rel="noreferrer" style={{color:"#f3d3dc",fontSize:13.5}}>Check this routine with a consultant →</a></div>
  </div>;
 }
-import {useState} from "react";
+import {useState,useEffect} from "react";
 function useStateSafe(){return useState<string[]>(["dr-althea-345","ordinary-niacinamide","elf-halo-filter"])}

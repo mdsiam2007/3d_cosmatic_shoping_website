@@ -348,6 +348,36 @@ Object.assign(BN,{
 "Open Virtual Mirror →":"ভার্চুয়াল মিরর খুলুন →",
 "Not sure of your shade? Scan in the Virtual Mirror":"শেড নিয়ে নিশ্চিত না? ভার্চুয়াল মিররে স্ক্যান করুন",
 });
+Object.assign(BN,{
+"Find your exact shade match":"আপনার একদম সঠিক শেড ম্যাচ খুঁজুন",
+"Pick your skin depth and undertone — get your 100% shade match for foundation, concealer, lip and blush, matched to skin like yours.":"আপনার স্কিন টোন আর আন্ডারটোন বেছে নিন — ফাউন্ডেশন, কনসিলার, লিপ আর ব্লাশের ১০০% শেড ম্যাচ পান, আপনার মতো স্কিনের সঙ্গে মিলিয়ে।",
+"Try Virtual Mirror directly":"সরাসরি Virtual Mirror try করুন",
+"Find your perfect shade":"আপনার পারফেক্ট শেড খুঁজুন",
+"Porcelain-fair skin that burns easily — soft rose and peach shades glow.":"ফর্সা স্কিন, রোদে সহজে লাল হয় — নরম রোজ আর পিচ শেড দারুণ মানায়।",
+"Light skin with a gentle glow — rosy neutrals and soft coral suit you.":"হালকা গ্লো-ওয়ালা লাইট স্কিন — রোজি নিউট্রাল আর নরম কোরাল মানানসই।",
+"Golden-medium skin — warm nude and terracotta shades melt in beautifully.":"সোনালি মিডিয়াম স্কিন — ওয়ার্ম নিউড আর টেরাকোটা শেড সুন্দরভাবে মিশে যায়।",
+"Sun-kissed tan skin — caramel, bronze and warm berry shades shine.":"রোদে পোড়া ট্যান স্কিন — ক্যারামেল, ব্রোঞ্জ আর ওয়ার্ম বেরি শেড ঝলমল করে।",
+"Deep, rich skin — bold berry, copper and warm red shades pop gorgeously.":"গভীর ডিপ স্কিন — বোল্ড বেরি, কপার আর ওয়ার্ম রেড শেড অসাধারণ ফোটে।",
+"Rich, deep skin — jewel tones, copper glow and deep plum look stunning.":"রিচ ডিপ স্কিন — জুয়েল টোন, কপার গ্লো আর গভীর প্লাম অসাধারণ লাগে।",
+"Your undertone":"আপনার আন্ডারটোন",
+"Golden or yellow hints — gold jewellery loves your skin.":"সোনালি বা হলুদ আভা — সোনার গয়না আপনার স্কিনে দারুণ মানায়।",
+"Pink or rosy hints — silver jewellery loves your skin.":"গোলাপি বা রোজি আভা — রুপোর গয়না আপনার স্কিনে দারুণ মানায়।",
+"A balanced mix — both gold and silver look lovely on you.":"ব্যালান্সড মিশ্রণ — সোনা আর রুপো দুটোই আপনাকে মানায়।",
+"Matched for you":"আপনার জন্য মিলিয়ে রাখা",
+"Foundation":"ফাউন্ডেশন","Concealer":"কনসিলার","Lip shade":"লিপ শেড","Blush":"ব্লাশ",
+"Base matched to your depth — no grey cast, no orange mask.":"আপনার টোন অনুযায়ী বেস — ধূসর ভাব নেই, কমলা মাস্কও নেই।",
+"Concealer depth that brightens without looking ashy on your tone.":"কনসিলারের টোন উজ্জ্বল করবে, আপনার স্কিনে ছাই-ছাই লাগবে না।",
+"Blush flush tuned to sit naturally on your skin depth.":"ব্লাশের আভা আপনার স্কিন টোনে স্বাভাবিকভাবে বসবে।",
+"Not sure? Scan your face":"নিশ্চিত না? মুখ স্ক্যান করুন",
+"Your scan:":"আপনার স্ক্যান:",
+"Open Virtual Mirror":"ভার্চুয়াল মিরর খুলুন",
+"Test on your jawline":"চোয়ালের লাইনে টেস্ট করুন",
+"Swatch where face meets neck, in daylight — the shade that disappears is yours.":"দিনের আলোয় মুখ আর গলার মিলনস্থলে লাগিয়ে দেখুন — যে শেডটা মিশে যাবে, সেটাই আপনার।",
+"Wait five minutes":"পাঁচ মিনিট অপেক্ষা করুন",
+"Foundation settles and can deepen slightly — check again before you decide.":"ফাউন্ডেশন বসে গিয়ে একটু গাঢ় হতে পারে — সিদ্ধান্তের আগে আবার দেখে নিন।",
+"Free shade check":"ফ্রি শেড চেক",
+"Still unsure? A consultant confirms your shade free on WhatsApp.":"এখনো দ্বিধা? WhatsApp-এ কনসালট্যান্ট ফ্রি আপনার শেড নিশ্চিত করে দেবেন।",
+});
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
 export function translateText(input:string, lang:"en"|"bn"):string{
   if(lang==="en"||!input.trim()) return input;
@@ -376,6 +406,7 @@ export function translateText(input:string, lang:"en"|"bn"):string{
          .replace(/^Picked for (Fair|Light|Medium|Tan|Deep|Rich) skin, (warm|cool|neutral) undertone$/,_m=>{const d:Record<string,string>={"Fair":"ফেয়ার","Light":"লাইট","Medium":"মিডিয়াম","Tan":"ট্যান","Deep":"ডিপ","Rich":"রিচ"};const u:Record<string,string>={"warm":"ওয়ার্ম","cool":"কুল","neutral":"নিউট্রাল"};return `${d[_m.split(" ")[2]]} স্কিন, ${u[_m.split(" ")[4]]} আন্ডারটোনের জন্য বেছে রাখা`})
          .replace(/^Reading confidence (\d+)% · daylight gives the truest result$/,"রিডিং নিশ্চয়তা $1% · দিনের আলোতেই সবচেয়ে সঠিক ফল")
          .replace(/^Full match ·/,"পুরো ম্যাচ ·").replace(/^Add my full match to bag ·/,"আমার পুরো ম্যাচ ব্যাগে যোগ করুন ·")
+         .replace(/^Your scan: (Fair|Light|Medium|Tan|Deep|Rich) · (Warm|Cool|Neutral)$/,_m=>{const d:Record<string,string>={"Fair":"ফেয়ার","Light":"লাইট","Medium":"মিডিয়াম","Tan":"ট্যান","Deep":"ডিপ","Rich":"রিচ"};const u:Record<string,string>={"Warm":"ওয়ার্ম","Cool":"কুল","Neutral":"নিউট্রাল"};const p=_m.replace("Your scan: ","").split(" · ");return `আপনার স্ক্যান: ${d[p[0]]} · ${u[p[1]]}`})
          .replace(/^(Fair|Light|Medium|Tan|Deep|Rich) · (Warm|Cool|Neutral)$/,_m=>{const d:Record<string,string>={"Fair":"ফেয়ার","Light":"লাইট","Medium":"মিডিয়াম","Tan":"ট্যান","Deep":"ডিপ","Rich":"রিচ"};const u:Record<string,string>={"Warm":"ওয়ার্ম","Cool":"কুল","Neutral":"নিউট্রাল"};const p=_m.split(" · ");return `${d[p[0]]} · ${u[p[1]]}`})
          .replace(/^Step 0(\d) ·/,"ধাপ ০$1 ·").replace(/\bSTEP 0(\d)\b/g,"ধাপ ০$1");
   return lead+out+trail;
