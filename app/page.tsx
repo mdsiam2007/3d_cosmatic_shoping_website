@@ -30,11 +30,11 @@ export default function Home(){
  const [copyLive,setCopyLive]=useState(true);
  useMotionValueEvent(p,"change",v=>setCopyLive(v<0.08));
  const F=[0,.15,.3,.45,.6,.75,.9,1];
- /* One lipstick: start/end exactly over the lipstick in the model's hand (same axis, no tilt);
-    arch crossfades hand-with-lipstick -> empty hand as it departs, reverse on return. */
+ /* One long lipstick, model empty hand always: start/end held in her empty hand,
+    scroll brings it out, cap reveals, then it returns to the same empty hand. */
  const lipX=useTransform(p,F,isMobile?["0vw","4vw","6vw","8vw","9vw","9.5vw","5vw","0vw"]:["0vw","-4vw","-8vw","-12vw","-16vw","-20vw","-10vw","0vw"]);
  const lipY=useTransform(p,F,isMobile?["0vh","-5vh","-8vh","-11vh","-13vh","-15vh","-7vh","0vh"]:["0vh","2vh","0vh","-1vh","-2vh","-2vh","-1vh","0vh"]);
- const lipScale=useTransform(p,F,isMobile?[.34,.68,1,1.22,1.42,1.55,.8,.34]:[.36,.7,1,1.2,1.4,1.55,.85,.36]);
+ const lipScale=useTransform(p,F,isMobile?[.26,.52,.78,.98,1.16,1.3,.62,.26]:[.3,.56,.82,1.02,1.2,1.34,.66,.3]);
  const lipRotate=useTransform(p,F,[0,-2,-2,-3,-3,-3,-2,0]);
  const closedOpacity=useTransform(p,[0,.2,.28,.86,.94,1],[1,1,0,0,1,1]);
  const layersOpacity=useTransform(p,[0,.2,.28,.86,.94,1],[0,0,1,1,0,0]);
@@ -43,7 +43,6 @@ export default function Home(){
  const capRotate=useTransform(p,[0,.3,.45,.6,.75,.86,1],[0,0,5,20,28,0,0]);
  const capScale=useTransform(p,F,[1,1,1,.97,.85,.72,.9,1]);
  const capOpacity=useTransform(p,F,[1,1,1,1,1,.85,1,1]);
- const handOpacity=useTransform(p,[0,.1,.2,.88,.97,1],[1,.8,0,0,.85,1]);
  const copyOpacity=useTransform(p,[0,.18,.32,.86,1],isMobile?[1,.4,0,0,1]:[1,.4,0,0,0]);
  const copyY=useTransform(p,[0,.4,.86,1],[0,-34,-34,0]);
  const archOpacity=useTransform(p,[0,.3,.48,.62,.85,1],[1,.9,.45,.28,.55,1]);
@@ -106,7 +105,6 @@ export default function Home(){
    <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} >
     <motion.div className="hero2-arch" style={{opacity:archOpacity,scale:archScale}}>
      <img src="/assets/ai/hero-consultant-empty.webp" alt="Beauty consultant at Go Go Gorgeous"/>
-     <motion.img className="cr-arch-hand" src="/assets/ai/hero-consultant.webp" alt="" aria-hidden="true" style={{opacity:handOpacity}}/>
      <div className="hero2-nameplate"><b>Your beauty, guided with care</b><span>Authentic imported beauty · trusted since 2014</span></div>
     </motion.div>
     <motion.div className="hero2-badge" style={{opacity:badgeOpacity}}><ShieldCheck size={22}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></motion.div>

@@ -1997,3 +1997,12 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
  .cr-trust-mobile .trust-services{margin:0 0 10px}
  .cr-trust-mobile .trust-statsbar{margin:0}
 }
+
+/* Cap Reveal long lipstick 2026-12-27: long proportions, bullet narrower than cap, empty hand always */
+.cr-lip{width:84px;left:69.6%;top:13.7%;filter:none}
+.cr-lip-closed{top:-7.2%}
+.cr-lip-cap{top:-7.2%}
+@media(max-width:680px){
+ .cr-lip{width:72px;left:31.3%;top:56.8%}
+}
+@media(max-width:400px){.cr-lip{width:68px;left:31.3%}}
