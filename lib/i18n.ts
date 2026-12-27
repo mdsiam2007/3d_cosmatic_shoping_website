@@ -203,6 +203,16 @@ export const BN: Record<string,string> = {
 "saved item(s) — move them to your bag whenever you are ready.":"সেভ করা আইটেম — যখন ইচ্ছা ব্যাগে নিয়ে নিন।",
 "more for free delivery":"আরো যোগ করলেই ফ্রি ডেলিভারি","Add":"আরো",
 "No match for":"কিছু মিলল না:","— try a brand or concern, or ask us on WhatsApp.":"— ব্র্যান্ড বা সমস্যা লিখে দেখুন, অথবা WhatsApp-এ জিজ্ঞেস করুন।",
+"Your beauty, guided with care":"যত্নে সাজানো আপনার বিউটি","Authentic imported beauty · trusted since 2014":"অরিজিনাল ইমপোর্টেড বিউটি · ২০১৪ থেকে বিশ্বস্ত",
+"Beauty consultant with a luxury lipstick at Go Go Gorgeous":"Go Go Gorgeous-এ লাক্সারি লিপস্টিক হাতে বিউটি কনসালট্যান্ট","Go Go Gorgeous beauty consultant":"Go Go Gorgeous বিউটি কনসালট্যান্ট",
+"Founder Information":"ফাউন্ডার ইনফরমেশন","Meet the founder behind the trust":"বিশ্বাসের পেছনের ফাউন্ডারের সঙ্গে পরিচিত হোন",
+"Founder, Go Go Gorgeous":"ফাউন্ডার, Go Go Gorgeous",
+"Mim Mahmud — a mother, a wife, a businesswoman and the founder of Go Go Gorgeous — began her online cosmetics business on Facebook in 2014, when her son was still an infant. Balancing home and work, she built the brand on a simple conviction: authenticity first, and honest advice always.":"মিম মাহমুদ — একজন মা, স্ত্রী, ব্যবসায়ী এবং Go Go Gorgeous-এর ফাউন্ডার — ২০১৪ সালে ছেলে শিশু থাকতেই Facebook-এ অনলাইন কসমেটিকস ব্যবসা শুরু করেন। ঘর আর কাজ সামলে তিনি ব্র্যান্ডটা গড়েছেন এক সহজ বিশ্বাসে: আগে অরিজিনালিটি, সবসময় সৎ পরামর্শ।",
+"In 2016 she opened the first Go Go Gorgeous outlet at Finlay Square, Chattogram — among the first shops in the city to offer imported, authentic branded beauty for spot purchase. Today the brand serves customers from four outlets across Dhaka and Chattogram, bringing drugstore to high-end brands together in one place as a complete beauty solution.":"২০১৬ সালে তিনি চট্টগ্রামের Finlay Square-এ প্রথম Go Go Gorgeous আউটলেট খোলেন — শহরের প্রথম দিকের দোকানগুলোর একটি যেখানে ইমপোর্টেড অরিজিনাল ব্র্যান্ডের বিউটি সরাসরি কেনা যেত। আজ ঢাকা ও চট্টগ্রামে চারটি আউটলেট থেকে সেবা দিচ্ছে ব্র্যান্ডটি, ড্রাগস্টোর থেকে হাই-এন্ড সব ব্র্যান্ড এক জায়গায় এনে সম্পূর্ণ বিউটি সলিউশন হিসেবে।",
+"“I would never sell anything to customers that I will not put on my own skin. Authenticity is our priority and quality service is a promise at Go Go Gorgeous.”":"“নিজের ত্বকে যা ব্যবহার করব না, তা কখনো কাস্টমারকে বিক্রি করব না। অরিজিনালিটিই আমাদের অগ্রাধিকার, আর মানসম্মত সেবা Go Go Gorgeous-এর প্রতিশ্রুতি।”",
+"Started online on Facebook":"Facebook-এ অনলাইনে শুরু","First outlet, Finlay Square, Chattogram":"প্রথম আউটলেট, Finlay Square, চট্টগ্রাম",
+"Today":"আজ","4 outlets · Dhaka & Chattogram":"৪টি আউটলেট · ঢাকা ও চট্টগ্রাম","Source:":"সূত্র:",
+
 };
 // product descriptions (names/brands stay English)
 Object.assign(BN,{
