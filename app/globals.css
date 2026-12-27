@@ -1793,3 +1793,60 @@ main{padding-bottom:8px}
 }
 @keyframes connectorFlowY{0%{transform:translateY(-110%)}100%{transform:translateY(240%)}}
 @media(prefers-reduced-motion:reduce){.connector i{animation:none!important}}
+
+/* --- Md 2026-12-27: Chrome toolbar auto-hide white gap ---
+   Research (Chrome edge-to-edge guide + viewport units):
+   - Chrome Android top URL bar + bottom "chin" retract on scroll, viewport
+     grows. Plain vh = large viewport; svh = small (stable); dvh = dynamic.
+   - viewport-fit=cover (layout.tsx) opts into edge-to-edge from load, so the
+     chin never appears/disappears mid-scroll.
+   - Dynamic env(safe-area-inset-bottom) in PADDING causes layout thrashing
+     while the chin moves; use it only in `bottom` offsets, and the stable
+     safe-area-max-inset-bottom for content clearance padding. */
+:root{
+ --sab:env(safe-area-inset-bottom,0px);
+ --sab-max:env(safe-area-max-inset-bottom,var(--sab));
+ --sat:env(safe-area-inset-top,0px);
+}
+html{min-height:100vh;min-height:100dvh;background:#fdf8f2}
+body{min-height:100vh;min-height:100dvh;background-color:#fdf8f2}
+/* footer maroon bleed sized to the LARGE viewport: never a white strip */
+footer.site{box-shadow:0 60vh 0 60vh #38060f;box-shadow:0 60lvh 0 60lvh #38060f}
+/* sticky header clears notch/status area in edge-to-edge mode */
+header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
+/* top-anchored full-height drawers must track the grown viewport (dvh),
+   otherwise a strip of overlay/canvas shows below them when bars hide */
+.drawer{height:100vh;height:100dvh}
+@media(max-width:899px){.filter-panel{height:100vh;height:100dvh}}
+/* centered overlays track visible height too */
+.modalbox{max-height:92vh;max-height:92dvh}
+.searchbox{height:min(760px,92vh);height:min(760px,92dvh);max-height:92vh;max-height:92dvh}
+.storesbox{max-height:92vh;max-height:92dvh}
+.reelbox{max-height:92vh;max-height:92dvh}
+@media(max-width:680px){
+ header.site{top:calc(6px + var(--sat))}
+ .modalbox{max-height:94vh;max-height:94dvh}
+ .searchbox{height:calc(100vh - 20px);height:calc(100dvh - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+}
+@media(max-width:480px){.reelbox{max-height:90vh;max-height:90dvh}}
+/* bottom-fixed UI: dynamic inset ONLY in bottom offset (slides, no relayout);
+   no dynamic padding on the nav pill itself */
+@media(max-width:860px){
+ .bottomnav{bottom:calc(10px + var(--sab));padding:7px 6px}
+ .wafloat{bottom:calc(96px + var(--sab))}
+ .chatfab{bottom:calc(154px + var(--sab))}
+ .chatpanel{bottom:calc(218px + var(--sab));height:min(620px,calc(100vh - 234px));height:min(620px,calc(100dvh - 234px))}
+ .stickybuy{bottom:calc(10px + var(--sab))}
+ .toast{bottom:calc(104px + var(--sab))}
+ body[data-page="product"] .stickybuy{bottom:calc(10px + var(--sab))}
+ body[data-page="product"] .wafloat{bottom:calc(88px + var(--sab))}
+ body[data-page="product"] .chatfab{bottom:calc(146px + var(--sab))}
+ body[data-page="product"] .chatpanel{bottom:calc(210px + var(--sab))}
+ /* content clearance uses the STABLE max inset: no jump while bars move */
+ main{padding-bottom:calc(8px + var(--sab-max))}
+ body[data-page="product"] main{padding-bottom:calc(84px + var(--sab-max))}
+ .copy{padding-bottom:calc(104px + var(--sab-max))}
+ .drawerfoot{padding-bottom:calc(16px + var(--sab-max))}
+ .menubody{padding-bottom:calc(20px + var(--sab-max))}
+ .searchresults{padding-bottom:calc(20px + var(--sab-max))}
+}
