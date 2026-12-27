@@ -5,7 +5,7 @@ import {usePathname,useRouter} from "next/navigation";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
 import {translateText} from "@/lib/i18n";
-import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone} from "lucide-react";
+import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone,ChevronDown} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
 type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number,origin?:{x:number;y:number;img?:string})=>void;setQty:(id:string,q:number)=>void;clearCart:()=>void;toggleWish:(id:string)=>void;moveWishToCart:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
@@ -56,25 +56,28 @@ export default function Store({children}:{children:React.ReactNode}){
  const [intro,setIntro]=useState(false);
  const [storesOpen,setStoresOpen]=useState(false);
  const [lang,setLang]=useState<"en"|"bn">("en");
+ const [langOpen,setLangOpen]=useState(false);
  useEffect(()=>{try{const l=localStorage.getItem("ggg-lang");if(l==="bn")setLang("bn")}catch{}},[]);
- useEffect(()=>{try{localStorage.setItem("ggg-lang",lang)}catch{}document.documentElement.lang=lang==="bn"?"bn":"en";
+ useEffect(()=>{try{localStorage.setItem("ggg-lang",lang)}catch{}document.documentElement.lang=lang==="bn"?"bn":"en";document.title=lang==="bn"?"GO GO Gorgeous — যে বিশ্বাসটা চেনেন, এখন অনলাইনে":"GO GO Gorgeous — The trust you know, now online";
   const orig=I18N_ORIG;
   const applyNode=(n:Text)=>{if((n.parentElement as HTMLElement)?.closest("[data-no-i18n]"))return;
    const cur=n.nodeValue||"";let rec=orig.get(n);
    if(!rec||(cur!==rec.a&&cur!==rec.o)){rec={o:cur,a:cur};orig.set(n,rec)}
    const next=translateText(rec.o,lang);rec.a=next;if(cur!==next)n.nodeValue=next};
   const applyAttr=(el:Element)=>{if((el as HTMLElement).closest("[data-no-i18n]"))return;
-   for(const at of ["placeholder","aria-label","title"]){const v=el.getAttribute(at);if(!v)continue;
+   for(const at of ["placeholder","aria-label","title","alt"]){const v=el.getAttribute(at);if(!v)continue;
     const key="data-i18n-"+at;const o=el.getAttribute(key)||v;if(!el.getAttribute(key))el.setAttribute(key,o);
     const next=translateText(o,lang);if(v!==next)el.setAttribute(at,next)}};
   const walk=(root:Node)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n:Node|null;while((n=w.nextNode()))applyNode(n as Text);
-   if(root instanceof Element){applyAttr(root);root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(applyAttr)}};
+   if(root instanceof Element){applyAttr(root);root.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(applyAttr)}};
   walk(document.body);
   const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")applyNode(m.target as Text);
    m.addedNodes.forEach(n=>walk(n))}});
   mo.observe(document.body,{childList:true,subtree:true,characterData:true});
   return()=>mo.disconnect()},[lang,pathname]);
- const toggleLang=()=>setLang(l=>l==="en"?"bn":"en");
+ const chooseLang=(l:"en"|"bn")=>{setLang(l);setLangOpen(false)};
+ useEffect(()=>{if(!langOpen)return;const h=(e:MouseEvent)=>{if(!(e.target as HTMLElement).closest(".langwrap"))setLangOpen(false)};
+  document.addEventListener("mousedown",h);return()=>document.removeEventListener("mousedown",h)},[langOpen]);
  const [routeLoad,setRouteLoad]=useState(false);
  const firstPath=useRef(true);
  const [qv,setQv]=useState<Product|null>(null);
@@ -108,7 +111,11 @@ export default function Store({children}:{children:React.ReactNode}){
   openRoutine:id=>{setRoutineId(id);setPanel("routine")},toast,
   setShade:n=>{setShadeState(n);toast("Shade preference saved — swatches will match your depth")},
   view:id=>setRecent(r=>[id,...r.filter(x=>x!==id)].slice(0,8))};
- useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==="Escape"){setPanel(null);setQv(null)}};addEventListener("keydown",h);return()=>removeEventListener("keydown",h)},[]);
+ useEffect(()=>{if(!panel&&!qv)return;const y=scrollY;const b=document.body;const sbw=innerWidth-document.documentElement.clientWidth;
+  const prev={position:b.style.position,top:b.style.top,width:b.style.width,overflow:b.style.overflow,paddingRight:b.style.paddingRight};
+  b.style.position="fixed";b.style.top=`-${y}px`;b.style.width="100%";b.style.overflow="hidden";if(sbw>0)b.style.paddingRight=sbw+"px";
+  return()=>{b.style.position=prev.position;b.style.top=prev.top;b.style.width=prev.width;b.style.overflow=prev.overflow;b.style.paddingRight=prev.paddingRight;scrollTo(0,y)}},[panel,qv]);
+ useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==="Escape"){setPanel(null);setQv(null);setLangOpen(false)}};addEventListener("keydown",h);return()=>removeEventListener("keydown",h)},[]);
  const count=Object.values(cart).reduce((a,b)=>a+b,0);
  const subtotal=Object.entries(cart).reduce((a,[id,q])=>a+byId(id).price*q,0);
  return <C.Provider value={ctx}>
@@ -128,9 +135,16 @@ export default function Store({children}:{children:React.ReactNode}){
     <button className="iconbtn burger" aria-label="Open menu" aria-expanded={panel==="menu"} onClick={()=>setPanel("menu")}><Menu {...IC}/></button>
     <Link href="/" className="logo"><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
     <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><button onClick={()=>setPanel("bouquet")} style={{border:0,background:"none",fontWeight:550,padding:0}}>Bouquet</button><a href="/#outlets">Outlets</a></div>
-    <button className="searchbar" onClick={()=>setPanel("search")}><Search size={16} strokeWidth={1.9}/> Search for glow, brands, concerns…</button>
-    <button className="iconbtn" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
-    <button className="langbtn" data-no-i18n aria-label={lang==="en"?"বাংলায় দেখুন":"View in English"} onClick={toggleLang}><Languages size={16} strokeWidth={1.9}/><span>{lang==="en"?"বাংলা":"EN"}</span></button>
+    <button className="iconbtn searchicon" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
+    <button className="iconbtn desktoponly" aria-label="Our Stores" onClick={()=>setPanel("stores")}><MapPin {...IC}/></button>
+    <Link className="iconbtn desktoponly" href="/wishlist" aria-label="Wishlist"><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<span className="badge">{wish.length}</span>}</Link>
+    <span className="langwrap" data-no-i18n>
+     <button className="iconbtn langbtn" aria-label={lang==="en"?"Change language":"ভাষা বদলান"} aria-haspopup="menu" aria-expanded={langOpen} onClick={()=>setLangOpen(o=>!o)}><Languages size={19} strokeWidth={1.9}/></button>
+     <AnimatePresence>{langOpen&&<motion.span className="langmenu" role="menu" initial={{opacity:0,y:-6,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-4,scale:.97}} transition={{duration:.22,ease:[.2,.8,.25,1]}}>
+      <button role="menuitemradio" aria-checked={lang==="bn"} className={lang==="bn"?"on":""} onClick={()=>chooseLang("bn")}><span>বাংলা</span>{lang==="bn"&&<Check size={16} strokeWidth={2.6}/>}</button>
+      <button role="menuitemradio" aria-checked={lang==="en"} className={lang==="en"?"on":""} onClick={()=>chooseLang("en")}><span>English</span>{lang==="en"&&<Check size={16} strokeWidth={2.6}/>}</button>
+     </motion.span>}</AnimatePresence>
+    </span>
     <button className="iconbtn bagbtn" data-bag-target aria-label="Cart" onClick={()=>setPanel("cart")}><motion.span key={"h"+bagPulse} className="bagicon" animate={bagPulse?{rotate:[0,-14,12,-7,0],scale:[1,1.28,1.12,1]}:{}} transition={{duration:.55}}><ShoppingBag {...IC}/></motion.span>{bagPulse>0&&<motion.span key={"hc"+bagPulse} className="bagcheck" initial={{scale:0,opacity:0}} animate={{scale:[0,1.25,1],opacity:[0,1,0]}} transition={{duration:.9}}><Check size={12} strokeWidth={3}/></motion.span>}{count>0&&<motion.span key={count} className="badge" initial={{scale:.4}} animate={{scale:[.4,1.4,1]}} transition={{duration:.45}}>{count}</motion.span>}</button>
    </nav>
   </div></header>
@@ -139,7 +153,9 @@ export default function Store({children}:{children:React.ReactNode}){
    <div className="foot">
     <div><Link href="/" className="logo"><b style={{color:"#fff"}}>GO GO</b> <i>Gorgeous</i><small style={{color:"#d9aeb9"}}>BANGLADESH · LUXURY BEAUTY</small></Link>
      <p style={{marginTop:14}}>Authentic imported cosmetics, loved across Bangladesh since 2014.</p>
-     <p>info@gogogorgeous.com.bd</p></div>
+     <p className="footstory">Mim Mahmud built Go Go Gorgeous on trust — sealed, batch-checked beauty with honest advice, online and in store.</p>
+     <div className="footchips"><span>100% Authentic</span><span>Sealed &amp; verified</span><span>Since 2014</span></div>
+     <p className="footmail">info@gogogorgeous.com.bd</p></div>
     <div><h4>Shop</h4><Link href="/shop">Bestsellers</Link><Link href="/shop?cat=Skincare">Skincare</Link><Link href="/shop?cat=Makeup">Makeup</Link><Link href="/shop?cat=Lips">Lips</Link><Link href="/shop?cat=K-Beauty">K-Beauty</Link><Link href="/shop?cat=Brands">Brands A–Z</Link></div>
     <div><h4>Help</h4><a href="#concerns">Find my solution</a><button onClick={()=>setPanel("quiz")} style={{border:0,background:"none",color:"#e8c4cd",padding:0,display:"block",lineHeight:1.9}}>60-second skin quiz</button><a href="#proof">How we verify</a><a href="#outlets">Outlet pickup</a><p>Delivery ৳80 Dhaka &amp; Chattogram · ৳130 elsewhere</p></div>
     <div className="footstores"><button className="stores-toggle" aria-expanded={storesOpen} onClick={()=>setStoresOpen(o=>!o)}><span><MapPin size={17}/> Our Stores</span><span className="stores-count">4 outlets</span><ChevronRight size={17} className={storesOpen?"rot":""}/></button>
@@ -149,7 +165,8 @@ export default function Store({children}:{children:React.ReactNode}){
        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Go Go Gorgeous "+o.address)}`} target="_blank" rel="noreferrer"><MapPin size={13}/> Directions</a></span></div>)}
      </motion.div>}</AnimatePresence></div>
     <div className="wacard"><h4>Confused where to start?</h4><p>Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p>
-     <a className="wabtn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17} strokeWidth={1.9}/> Chat on WhatsApp</a></div>
+     <a className="wabtn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17} strokeWidth={1.9}/> Chat on WhatsApp</a>
+     <div className="footpay"><span>Delivery across Bangladesh</span><span>Outlet pickup available</span><span>COD · bKash · Nagad · Cards</span></div></div>
    </div>
    <div className="copy"><span>© {new Date().getFullYear()} Go Go Gorgeous. All rights reserved.</span><span>100% Authentic · Sealed &amp; Verified · Made with care in Bangladesh</span><span>bKash · Nagad · Visa · Mastercard · COD</span></div>
   </div></footer>
@@ -185,7 +202,7 @@ export default function Store({children}:{children:React.ReactNode}){
   <AnimatePresence>{msg&&<motion.div className="toast" role="status" initial={{opacity:0,x:"-50%",y:26,scale:.94}} animate={{opacity:1,x:"-50%",y:0,scale:1}} exit={{opacity:0,x:"-50%",y:16,scale:.96}} transition={{type:"spring",stiffness:380,damping:28}}>{msg}</motion.div>}</AnimatePresence>
   {panel&&<div className="overlay" onClick={()=>setPanel(null)}/>}
   {panel==="stores"&&<StoresSheet close={()=>setPanel(null)}/>}
-  {panel==="menu"&&<MenuDrawer close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>setPanel("bouquet")} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")} lang={lang} toggleLang={toggleLang}/>}
+  {panel==="menu"&&<MenuDrawer close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>setPanel("bouquet")} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")} lang={lang} chooseLang={chooseLang}/>}
   {panel==="cart"&&<CartDrawer close={()=>setPanel(null)} subtotal={subtotal}/>}
   {panel==="search"&&<SearchModal close={()=>setPanel(null)}/>}
   {panel==="quiz"&&<QuizModal close={()=>setPanel(null)}/>}
@@ -303,7 +320,7 @@ function RoutineModal({id,close}:{id:string;close:()=>void}){
  return <div className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox" style={{padding:32}}>
   <div style={{display:"flex",justifyContent:"space-between"}}><div><span className="eyebrow">Concern → solution</span><h2 style={{fontSize:32,marginTop:6}}>{concern.title}</h2><p className="sub">{concern.sub} · 3-step routine, swap any step.</p></div><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
   <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",marginTop:20}}>
-   {items.map((pid,i)=>{const p=byId(pid);return <div className="step" key={i}><div className="no">STEP 0{i+1}</div><img src={p.img} alt=""/>
+   {items.map((pid,i)=>{const p=byId(pid);return <div className="step" key={i}><div className="no">{`STEP 0${i+1}`}</div><img src={p.img} alt=""/>
     <div className="brand" style={{marginTop:8}}>{p.brand}</div><b style={{display:"block",minHeight:44}}>{p.name}</b>
     <div className="price">{taka(p.price)}</div>
     <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}><ArrowLeftRight size={14} strokeWidth={1.9}/> Swap</button></div>})}
@@ -339,7 +356,8 @@ function BouquetModal({close}:{close:()=>void}){
 }
 
 
-function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,openCart,lang,toggleLang}:{close:()=>void;openSearch:()=>void;openBouquet:()=>void;openQuiz:()=>void;wishCount:number;cartCount:number;openCart:()=>void;lang:"en"|"bn";toggleLang:()=>void}){
+function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,openCart,lang,chooseLang}:{close:()=>void;openSearch:()=>void;openBouquet:()=>void;openQuiz:()=>void;wishCount:number;cartCount:number;openCart:()=>void;lang:"en"|"bn";chooseLang:(l:"en"|"bn")=>void}){
+ const [langOpen,setLangOpen]=useState(false);
  const item=(icon:React.ReactNode,label:string,sub:string,fn:()=>void)=>
   <button key={label} className="menuitem" onClick={fn}><span className="menuicon">{icon}</span><span className="menutx"><b>{label}</b><small>{sub}</small></span><ChevronRight size={17} strokeWidth={1.9}/></button>;
  const link=(icon:React.ReactNode,label:string,sub:string,href:string)=>
@@ -361,7 +379,13 @@ function MenuDrawer({close,openSearch,openBouquet,openQuiz,wishCount,cartCount,o
    {item(<Sparkles size={19} strokeWidth={1.9}/>,"60-second skin quiz","Personal routine, no sign-up",openQuiz)}
    {link(<Heart size={19} strokeWidth={1.9}/>,"Wishlist",wishCount?`${wishCount} saved item(s)`:"Your saved products","/wishlist")}
    {item(<ShoppingBag size={19} strokeWidth={1.9}/>,"Your bag",cartCount?`${cartCount} item(s)`:"Your bag is empty",openCart)}
-   <button className="menuitem" data-no-i18n onClick={toggleLang}><span className="menuicon"><Languages size={19} strokeWidth={1.9}/></span><span className="menutx"><b>{lang==="en"?"বাংলায় দেখুন":"View in English"}</b><small>{lang==="en"?"পুরো ওয়েবসাইট বাংলায়":"Whole website in English"}</small></span><span className="langpill">{lang==="en"?"EN ⇄ বাংলা":"বাংলা ⇄ EN"}</span></button>
+   <div data-no-i18n>
+    <button className="menuitem" aria-haspopup="menu" aria-expanded={langOpen} onClick={()=>setLangOpen(o=>!o)}><span className="menuicon"><Languages size={19} strokeWidth={1.9}/></span><span className="menutx"><b>{lang==="en"?"Language":"ভাষা"}</b><small>{lang==="en"?"Choose your language":"আপনার ভাষা বেছে নিন"}</small></span><ChevronDown size={17} strokeWidth={1.9} style={{transform:langOpen?"rotate(180deg)":"none",transition:".25s"}}/></button>
+    <AnimatePresence initial={false}>{langOpen&&<motion.div className="menulang" role="menu" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.32,ease:[.2,.8,.25,1]}}>
+     <button role="menuitemradio" aria-checked={lang==="bn"} className={lang==="bn"?"on":""} onClick={()=>chooseLang("bn")}><span>বাংলা</span>{lang==="bn"&&<Check size={16} strokeWidth={2.6}/>}</button>
+     <button role="menuitemradio" aria-checked={lang==="en"} className={lang==="en"?"on":""} onClick={()=>chooseLang("en")}><span>English</span>{lang==="en"&&<Check size={16} strokeWidth={2.6}/>}</button>
+    </motion.div>}</AnimatePresence>
+   </div>
    <a className="menuwa" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={19} strokeWidth={1.9}/><span><b>Chat on WhatsApp</b><small>Free advice · shade check included</small></span></a>
    <p className="menunote">Since 2014 · 4 outlets · 100% authentic imported<br/>Prices shown upfront — no inbox needed.</p>
   </div>
