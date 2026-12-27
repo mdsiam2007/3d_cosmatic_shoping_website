@@ -94,7 +94,7 @@ export default function CheckoutPage(){
     <div className="progress"><motion.i animate={{width:Math.min(100,subtotal/30)+"%"}} transition={{duration:.6}}/></div>
     <p className="sub" style={{fontSize:13}}>{subtotal>=3000?"Free delivery unlocked":`Add ${taka(3000-subtotal)} more for free delivery`}</p>
     <div className="sumrow"><span>Subtotal</span><b>{taka(subtotal)}</b></div>
-    <div className="sumrow"><span>Delivery ({area==="inside"?"Dhaka/Chattogram":"outside"})</span><b>{delivery===0?"Free":taka(delivery)}</b></div>
+    <div className="sumrow"><span>{`Delivery (${area==="inside"?"Dhaka/Chattogram":"outside"})`}</span><b>{delivery===0?"Free":taka(delivery)}</b></div>
     <div className="sumrow total"><span>Total</span><motion.b key={total} initial={{scale:1.18}} animate={{scale:1}}>{taka(total)}</motion.b></div>
     <motion.button className="btn placeorder" type="submit" disabled={placing} aria-busy={placing} whileHover={{y:-2}} whileTap={{scale:.98}}>{placing?<><Loader2 size={18} className="spin"/> Packing your order…</>:`Place order · ${taka(total)}`}</motion.button>
     <p className="sub" style={{fontSize:12.5,textAlign:"center"}}><MapPin size={13}/> Outlet pickup also available · <Phone size={13}/> consultant confirms before dispatch</p>

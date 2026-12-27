@@ -30,7 +30,7 @@ function ShopInner(){
   <div className="filters">
    {cats.map(c=><button key={c} className={"chip"+(cat===c?" on":"")} onClick={()=>setCat(c)}>{c}</button>)}
    <input className="searchinput" style={{width:230,padding:"9px 16px",borderRadius:999}} placeholder="Search product or brand…" value={q} onChange={e=>setQ(e.target.value)}/>
-   <label style={{fontSize:14,color:"var(--muted)"}}>Max ৳{max.toLocaleString()} <input type="range" min={500} max={11000} step={250} value={max} onChange={e=>setMax(+e.target.value)}/></label>
+   <label style={{fontSize:14,color:"var(--muted)"}}><span>Max</span> ৳{max.toLocaleString()} <input type="range" min={500} max={11000} step={250} value={max} onChange={e=>setMax(+e.target.value)}/></label>
    <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort">
     <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option>
    </select>

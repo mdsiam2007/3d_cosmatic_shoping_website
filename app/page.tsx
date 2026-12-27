@@ -24,7 +24,7 @@ export default function Home(){
     <h1 className="herowords hero2-title">{words.map((w,i)=><motion.span key={w} custom={i} variants={wordV} initial="hidden" animate="show">{w}&nbsp;</motion.span>)}<motion.em custom={4} variants={wordV} initial="hidden" animate="show">now in your hands.</motion.em></h1>
     <motion.p className="lead" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.62,duration:.65}}>Mim Mahmud built Go Go Gorgeous on one promise — 100% authentic imported beauty, with honest advice. Tell us your concern, we match your solution. Prices upfront, no inbox needed.</motion.p>
     <motion.div className="hero2-concerns" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.72,duration:.55}} aria-label="Start from your concern">
-     <span>আপনার সমস্যা কোনটা?</span>
+     <span>What&rsquo;s your concern?</span>
      <div className="badge-row hero2-chips">
       <button className="chip" onClick={()=>s.openRoutine("acne")}>Acne &amp; marks</button>
       <button className="chip" onClick={()=>s.openRoutine("pigmentation")}>Pigmentation</button>
@@ -196,7 +196,7 @@ function RoutineBuilder(){
  const swap=(i:number)=>{const pool=PRODUCTS.filter(p=>!items.includes(p.id));const next=pool[(i*5+items.join().length)%pool.length];setItems(items.map((x,j)=>j===i?next.id:x))};
  return <div className="routinegrid">
   {items.map((id,i)=>{const p=byId(id);return <motion.div className="step routinestep" key={id+i} layout initial={{opacity:0,y:26,rotateY:14}} animate={{opacity:1,y:0,rotateY:0}} transition={{delay:i*.12,duration:.55}}>{i<2&&<span className="connector"><i/></span>}
-   <div className="no">STEP 0{i+1} · {["CLEANSE","TREAT","PROTECT"][i]}</div>
+   <div className="no">{`STEP 0${i+1} · ${["CLEANSE","TREAT","PROTECT"][i]}`}</div>
    <img src={p.img} alt={p.name}/><div className="brand">{p.brand}</div>
    <b style={{display:"block",minHeight:42}}>{p.name}</b><div className="price">{taka(p.price)}</div>
    <button className="chip" style={{marginTop:10}} onClick={()=>swap(i)}><ArrowLeftRight size={14}/> Swap</button></motion.div>})}

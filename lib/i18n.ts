@@ -174,7 +174,7 @@ export const BN: Record<string,string> = {
 "Product not found":"প্রোডাক্টটা পাওয়া গেল না","Back to shop":"শপে ফিরুন",
 "Product":"প্রোডাক্ট","Founder":"ফাউন্ডার","Trending now":"এখন ট্রেন্ডিং","Gift wrap":"গিফট র‍্যাপ",
 "Hover to zoom":"জুম করতে হোভার করুন","Choose your shade":"আপনার শেড বেছে নিন",
-"Pillow Rose":"Pillow Rose","Original":"অরিজিনাল","Sensitive":"সেনসিটিভ","Glow":"গ্লো",
+"Pillow Rose":"পিলো রোজ","Original":"অরিজিনাল","Sensitive":"সেনসিটিভ","Glow":"গ্লো",
 "Shade check on WhatsApp":"WhatsApp-এ শেড চেক করুন",
 "100% authentic imported · sealed & batch-checked before dispatch":"১০০% অরিজিনাল ইমপোর্টেড · পাঠানোর আগে সিল ও ব্যাচ চেক করা",
 "Batch & expiry verified — ask on WhatsApp for your unit’s seal photo":"ব্যাচ ও মেয়াদ যাচাই করা — WhatsApp-এ আপনার প্রোডাক্টের সিলের ছবি চেয়ে নিন",
@@ -232,6 +232,35 @@ Object.assign(BN,{
 "Contour and stain in one — long-wear lip definition with a natural, just-bitten finish.":"কনট্যুর ও স্টেইন একসঙ্গে — দীর্ঘস্থায়ী লিপ ডেফিনিশন, ন্যাচারাল ফিনিশ।",
 "A multipurpose serum that brightens, strengthens and smoothes skin prone to blemishes.":"বহুমুখী সিরাম — দাগপ্রবণ স্কিন উজ্জ্বল, শক্ত ও মসৃণ করে।",
 });
+
+Object.assign(BN,{
+"What’s your concern?":"আপনার সমস্যা কোনটা?",
+"Language":"ভাষা","Change language":"ভাষা বদলান","Choose your language":"আপনার ভাষা বেছে নিন",
+"Mim Mahmud":"মিম মাহমুদ",
+"Niacinamide":"নিয়াসিনামাইড","Vitamin C":"ভিটামিন সি","Collagen":"কোলাজেন",
+"Brick Rose":"ব্রিক রোজ","Nude Silk":"নিউড সিল্ক","Berry Wine":"বেরি ওয়াইন",
+"Fair 01":"ফেয়ার ০১","Light 02":"লাইট ০২","Medium 03":"মিডিয়াম ০৩","Tan 04":"ট্যান ০৪","Deep 05":"ডিপ ০৫",
+"Banani, Dhanmondi, Uttara, Chittagong":"বনানী, ধানমন্ডি, উত্তরা, চট্টগ্রাম",
+"bKash":"বিকাশ","Nagad":"নগদ","bKash · Nagad · Visa · Mastercard · COD":"বিকাশ · নগদ · Visa · Mastercard · COD",
+"Dhaka":"ঢাকা","৳2,000–৳5,000":"৳২,০০০–৳৫,০০০","item(s) selected":"আইটেম বাছা হয়েছে",
+"Start from your concern":"আপনার সমস্যা থেকে শুরু করুন","Why shop with Go Go Gorgeous":"কেন Go Go Gorgeous থেকে কিনবেন",
+"Brands we carry":"আমাদের ব্র্যান্ডগুলো","Lip swatch on your depth":"আপনার টোনে লিপ সোয়াচ","Swatch on your depth":"আপনার টোনে সোয়াচ",
+"Mobile navigation":"মোবাইল নেভিগেশন","Loading Go Go Gorgeous":"Go Go Gorgeous লোড হচ্ছে","Shopping bag":"শপিং ব্যাগ",
+"Go Go Gorgeous logo":"Go Go Gorgeous লোগো","Mim Mahmud, founder of Go Go Gorgeous":"মিম মাহমুদ, Go Go Gorgeous-এর ফাউন্ডার",
+"New arrivals at Go Go Gorgeous — original store photo":"Go Go Gorgeous-এ নতুন কালেকশন — অরিজিনাল স্টোর ছবি",
+"Sun protection edit — original Go Go Gorgeous banner":"সান প্রোটেকশন এডিট — Go Go Gorgeous-এর অরিজিনাল ব্যানার",
+"Hair care edit — original Go Go Gorgeous banner":"হেয়ার কেয়ার এডিট — Go Go Gorgeous-এর অরিজিনাল ব্যানার",
+"Pink makeup bouquet — original Go Go Gorgeous photo":"গোলাপি মেকআপ বুকে — Go Go Gorgeous-এর অরিজিনাল ছবি",
+"Gift crate by Go Go Gorgeous — original photo":"Go Go Gorgeous-এর গিফট ক্রেট — অরিজিনাল ছবি",
+"Wedding dala basket by Go Go Gorgeous — original photo":"Go Go Gorgeous-এর বিয়ের ডালা বাস্কেট — অরিজিনাল ছবি",
+"Build your own makeup bouquet — original Go Go Gorgeous banner":"নিজের মেকআপ বুকে বানান — Go Go Gorgeous-এর অরিজিনাল ব্যানার",
+});
+Object.assign(BN,{
+"Mim Mahmud built Go Go Gorgeous on trust — sealed, batch-checked beauty with honest advice, online and in store.":"মিম মাহমুদ Go Go Gorgeous গড়েছেন বিশ্বাসের ওপর — সিল করা, ব্যাচ চেক করা বিউটি আর সৎ পরামর্শ, অনলাইনেও দোকানেও।",
+"Sealed & verified":"সিল ও যাচাই করা","Since 2014":"২০১৪ থেকে",
+"Delivery across Bangladesh":"সারাদেশে ডেলিভারি","Outlet pickup available":"আউটলেট থেকে পিকআপ পাওয়া যাবে",
+"COD · bKash · Nagad · Cards":"COD · বিকাশ · নগদ · কার্ড",
+});
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
 export function translateText(input:string, lang:"en"|"bn"):string{
   if(lang==="en"||!input.trim()) return input;
@@ -241,7 +270,15 @@ export function translateText(input:string, lang:"en"|"bn"):string{
   let out=core;
   for(const [en,bn] of FRAGMENTS){ if(out.includes(en)) out=out.split(en).join(bn); }
   // small dynamic fragments
-  out=out.replace(/\bitem\(s\)/g,"আইটেম").replace(/\bproduct\(s\)/g,"প্রোডাক্ট")
+  out=out.replace(/^Place order ·/,"অর্ডার করুন ·").replace(/^Add to bag ·/,"ব্যাগে যোগ করুন ·")
+         .replace(/^Move to bag ·/,"ব্যাগে নিন ·").replace(/^Add bouquet ·/,"বুকে যোগ করুন ·")
+         .replace(/^Add full routine ·/,"পুরো রুটিন যোগ করুন ·").replace(/^Add all 3 to bag ·/,"৩টাই ব্যাগে যোগ করুন ·")
+         .replace(/^Add (?=৳)/,"আরো ").replace(/· \+ Add$/,"· + যোগ করুন")
+         .replace(/^· (Trending|New|Best Seller)$/,(_m,b)=>"· "+({Trending:"ট্রেন্ডিং",New:"নতুন","Best Seller":"বেস্ট সেলার"} as Record<string,string>)[b])
+         .replace(/^Call (?=\d)/,"কল করুন ").replace(/^Remove (?=[A-Z])/,"সরিয়ে ফেলুন ")
+         .replace(/^Add (.+) to bag$/,"$1 ব্যাগে যোগ করুন")
+         .replace(/(\d+) saved item\(s\)/,"$1 সেভ করা আইটেম")
+         .replace(/\bitem\(s\)/g,"আইটেম").replace(/\bproduct\(s\)/g,"প্রোডাক্ট")
          .replace(/\bresults\b/g,"রেজাল্ট").replace(/\bresult\b/g,"রেজাল্ট")
          .replace(/^Step 0(\d) ·/,"ধাপ ০$1 ·").replace(/\bSTEP 0(\d)\b/g,"ধাপ ০$1");
   return lead+out+trail;
