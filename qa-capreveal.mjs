@@ -2,7 +2,7 @@ import {chromium} from "playwright-core";
 import fs from "fs";
 const exe=process.env.HOME+"/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell";
 const browser=await chromium.launch({executablePath:exe});
-const dir="screenshots/cap-reveal-a/";fs.mkdirSync(dir,{recursive:true});
+const dir="screenshots/cap-reveal-fix/";fs.mkdirSync(dir,{recursive:true});
 const out={errors:[]};
 async function frames(w,h,label){
  const p=await browser.newPage({viewport:{width:w,height:h}});
