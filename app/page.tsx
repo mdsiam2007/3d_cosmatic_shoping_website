@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS,BRANDS} from "@/lib/products";
-import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
+import {motion,AnimatePresence,useReducedMotion,useScroll,useTransform,useSpring,useMotionValue,useMotionValueEvent} from "framer-motion";
 import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
 import {ShieldCheck,Truck,Headset,Play,X,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin,ScanFace,Sparkles,Sun,Heart} from "lucide-react";
 
@@ -9,18 +9,57 @@ const WA="https://wa.me/8801716400425";
 /* Brand wordmark styles for marquee — typographic, brand-flavoured, no fake logo files */
 const BRAND_STYLE:Record<string,string>={"Charlotte Tilbury":"bm-serif","Huda Beauty":"bm-caps","Rare Beauty":"bm-italic","Dior":"bm-luxe","e.l.f.":"bm-sans","NYX":"bm-black","Sheglam":"bm-italic","Maybelline":"bm-caps","CeraVe":"bm-sans","COSRX":"bm-black","The Ordinary":"bm-mono","Anua":"bm-italic","Medicube":"bm-sans","Beauty of Joseon":"bm-serif","Fenty Beauty":"bm-caps","Bobbi Brown":"bm-serif","NARS":"bm-luxe","YSL":"bm-luxe","Kiko Milano":"bm-italic","Haus Labs":"bm-black"};
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
+
+function Pearl({p,left,top,size,dx,dy}:{p:any,left:string,top:string,size:number,dx:number,dy:number}){
+ const x=useTransform(p,[0,.15,.45,.75,.9,1],[0,dx*.3,dx*.7,dx,dx*.6,dx*.4]);
+ const y=useTransform(p,[0,.15,.45,.75,.9,1],[0,dy*.3,dy*.7,dy,dy*.5,dy*.3]);
+ const opacity=useTransform(p,[0,.12,.3,.75,.92,1],[.55,1,1,1,.7,.35]);
+ return <motion.span className="cr-pearl" style={{left,top,width:size,height:size,x,y,opacity}} aria-hidden="true"/>;
+}
 export default function Home(){
  const s=useStore();const reduce=useReducedMotion();
  useEffect(()=>{const el=document.querySelector(".marquee");if(!el)return;const io=new IntersectionObserver(es=>es.forEach(e=>el.classList.toggle("mq-live",e.isIntersecting)),{rootMargin:"80px"});io.observe(el);const vis=()=>document.documentElement.classList.toggle("mq-hidden",document.hidden);document.addEventListener("visibilitychange",vis);return()=>{io.disconnect();document.removeEventListener("visibilitychange",vis)}},[]);const [par,setPar]=useState({x:0,y:0});const [reel,setReel]=useState<any>(null);
  const words=["The","trust","you","know,"];
+ const crRef=useRef<HTMLDivElement>(null);
+ const {scrollYProgress:crRaw}=useScroll({target:crRef,offset:["start start","end end"]});
+ const crSmooth=useSpring(crRaw,{stiffness:150,damping:30,mass:.35});
+ const crZero=useMotionValue(0);
+ const p=reduce?crZero:crSmooth;
+ const [isMobile,setIsMobile]=useState(false);
+ useEffect(()=>{const f=()=>setIsMobile(innerWidth<=680);f();addEventListener("resize",f);return()=>removeEventListener("resize",f)},[]);
+ const [copyLive,setCopyLive]=useState(true);
+ useMotionValueEvent(p,"change",v=>setCopyLive(v<0.08));
+ const F=[0,.15,.3,.45,.6,.75,.9,1];
+ const lipX=useTransform(p,F,isMobile?["0vw","0vw","0vw","0vw","0vw","3vw","32vw","36vw"]:["0vw","0vw","0vw","-2vw","-5vw","-8vw","-31vw","15vw"]);
+ const lipY=useTransform(p,F,isMobile?["0vh","-2vh","-3vh","-5vh","-17vh","-31vh","-20vh","-28vh"]:["0vh","-1vh","-1vh","-2vh","-3vh","-4vh","17vh","22vh"]);
+ const lipScale=useTransform(p,F,isMobile?[1,1.05,1.1,1.16,1.32,1.52,.78,.55]:[1,1.02,1.04,1.07,1.12,1.24,.58,.44]);
+ const lipRotate=useTransform(p,F,[0,-2,-2,-3,-4,-3,7,9]);
+ const lipOpacity=useTransform(p,[0,.9,1],[1,1,.96]);
+ const capY=useTransform(p,F,isMobile?["0%","-3%","-34%","-60%","-98%","-150%","-62%","0%"]:["0%","-3%","-34%","-60%","-80%","-135%","-170%","-170%"]);
+ const capX=useTransform(p,F,isMobile?["0%","0%","5%","22%","155%","195%","40%","0%"]:["0%","0%","5%","22%","88%","125%","150%","150%"]);
+ const capRotate=useTransform(p,F,isMobile?[0,0,3,10,25,36,14,0]:[0,0,3,10,25,36,44,44]);
+ const capOpacity=useTransform(p,F,isMobile?[1,1,1,1,1,.9,1,1]:[1,1,1,1,1,.35,0,0]);
+ const copyOpacity=useTransform(p,[0,.15,.3,.45,.6],[1,.55,.34,.16,0]);
+ const copyY=useTransform(p,[0,.45,.6],[0,-26,-48]);
+ const archOpacity=useTransform(p,[0,.3,.45,.6,.75,.9],[1,.92,.78,.5,.2,0]);
+ const archScale=useTransform(p,[0,.6,.75],[1,.97,.93]);
+ const badgeOpacity=useTransform(p,[0,.15,.3],[1,.5,0]);
+ const trustOpacity=useTransform(p,[0,.78,.9,1],[0,0,1,1]);
+ const trustY=useTransform(p,[0,.78,.9,1],[130,130,0,0]);
+ const ringOpacity=useTransform(p,[0,.3,.45,.6,.75,.9,1],[0,0,.55,1,1,.35,0]);
+ const ringScale=useTransform(p,[0,.45,.75,.9],[.7,.9,1.08,.8]);
+ const shineOpacity=useTransform(p,[0,.3,.45,.6,.75],[0,0,.85,.5,0]);
+ const shineX=useTransform(p,[.3,.6],["-130%","130%"]);
+
  const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
  const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
  const best=PRODUCTS.filter(p=>p.badge).slice(0,8);
  const reels=[{t:"Mim Mahmud — founder",img:"/assets/original/mim-mahmud.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Wedding dala & basket",img:"/assets/original/wedding-basket.webp",p:byId("rare-highlighter")},{t:"Makeup bouquet",img:"/assets/original/makeup-bouquet.webp",p:byId("elf-lip-oil")}];
  return <div className="wrap">
-  {/* HERO — redesigned 2026-12-27: founder trust + problem first, original photos only */}
+  {/* HERO — Concept A Cap Reveal, storyboard frame-by-frame (Md approved 2026-12-27) */}
+  <div className={"cr-wrap"+(reduce?" cr-static":"")} ref={crRef}><div className="cr-sticky">
   <section className="hero2" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
-   <div className="hero2-copy">
+   <motion.div className="hero2-copy" style={{opacity:copyOpacity,y:copyY,pointerEvents:copyLive?"auto":"none"}}>
     <motion.div className="hero2-pill" initial={{opacity:0,y:-14}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
      <img src="/assets/original/logo.webp" alt="Go Go Gorgeous logo"/><span>Since 2014 · 4 outlets · Dhaka | Chattogram</span>
     </motion.div>
@@ -40,17 +79,32 @@ export default function Home(){
      <a className="btn" href="#concerns">Find my solution <ArrowRight size={16}/></a>
      <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
     </motion.div>
-   </div>
+   </motion.div>
    <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} style={{x:par.x*-9,y:par.y*-7}}>
-    <div className="hero2-arch">
+    <motion.div className="hero2-arch" style={{opacity:archOpacity,scale:archScale}}>
      <img src="/assets/ai/hero-consultant.webp" alt="Beauty consultant with a luxury lipstick at Go Go Gorgeous"/>
      <div className="hero2-nameplate"><b>Your beauty, guided with care</b><span>Authentic imported beauty · trusted since 2014</span></div>
-    </div>
-    <div className="hero2-badge"><ShieldCheck size={17}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></div>
-    <motion.div className="hero2-badge hero2-badge-outlets" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.75,duration:.6,ease:[.2,.8,.25,1]}}><MapPin size={17}/><span><b>4 outlets</b><small>Dhaka &amp; Chattogram</small></span></motion.div>
-    <motion.div className="hero2-badge hero2-badge-shade" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.92,duration:.6,ease:[.2,.8,.25,1]}}><MessageCircle size={17}/><span><b>Shade checked by consultant</b><small>Free on WhatsApp</small></span></motion.div>
+    </motion.div>
+    <motion.div className="hero2-badge" style={{opacity:badgeOpacity}}><ShieldCheck size={22}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></motion.div>
+    <motion.div className="hero2-badge hero2-badge-outlets" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.75,duration:.6,ease:[.2,.8,.25,1]}} style={{opacity:badgeOpacity}}><MapPin size={22}/><span><b>4 outlets</b><small>Dhaka &amp; Chattogram</small></span></motion.div>
+    <motion.div className="hero2-badge hero2-badge-shade" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.92,duration:.6,ease:[.2,.8,.25,1]}} style={{opacity:badgeOpacity}}><MessageCircle size={22}/><span><b>Shade checked by consultant</b><small>Free on WhatsApp</small></span></motion.div>
+   </motion.div>
+
+   <motion.div className="cr-ring" style={{opacity:ringOpacity,scale:ringScale}} aria-hidden="true"/>
+   <Pearl p={p} left="50%" top="16%" size={34} dx={-70} dy={-46}/>
+   <Pearl p={p} left="63%" top="10%" size={22} dx={64} dy={-58}/>
+   <Pearl p={p} left="70%" top="34%" size={42} dx={86} dy={26}/>
+   <Pearl p={p} left="49%" top="58%" size={27} dx={-84} dy={40}/>
+   <Pearl p={p} left="66%" top="66%" size={20} dx={70} dy={58}/>
+   <Pearl p={p} left="57%" top="78%" size={30} dx={-40} dy={72}/>
+   <Pearl p={p} left="76%" top="52%" size={18} dx={92} dy={-20}/>
+   <motion.div className="cr-lip" style={{x:lipX,y:lipY,scale:lipScale,rotate:lipRotate,opacity:lipOpacity}} aria-hidden="true">
+    <img className="cr-lip-open" src="/assets/hero-anim/lip-open.webp" alt=""/>
+    <motion.span className="cr-shine" style={{opacity:shineOpacity,x:shineX}}/>
+    <motion.img className="cr-lip-cap" src="/assets/hero-anim/lip-cap.webp" alt="" style={{x:capX,y:capY,rotate:capRotate,opacity:capOpacity}}/>
    </motion.div>
   </section>
+  <motion.div className="cr-trust" style={{opacity:trustOpacity,y:trustY}}>
   {/* TRUST — two separate sections below hero image, before marquee (Md correction 2026-12-27) */}
   <motion.section className="trust-services" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">
    <span className="trust-item"><ShieldCheck size={21}/><span><b>100% Authentic</b><small>Imported &amp; verified · sealed</small></span></span>
@@ -64,8 +118,10 @@ export default function Home(){
    <span className="trust-stat"><b><CountUp to={2014}/></b><small>trusted since</small></span>
    <span className="trust-stat"><b>COD</b><small>cash on delivery</small></span>
   </motion.section>
+  </motion.div>
+  </div></div>
   <div className="marquee" aria-label="Brands we carry">
-   <p className="marquee-label"><Sparkles size={13}/> Brands we carry <Sparkles size={13}/></p>
+   <p className="marquee-label"><Sparkles size={18}/> Brands we carry <Sparkles size={18}/></p>
    <div className="marquee-viewport"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i} className={"brandmark "+(BRAND_STYLE[b]||"bm-serif")} aria-hidden={i>=BRANDS.length}>{b}<i/></span>)}</div></div>
   </div>
 
@@ -145,9 +201,9 @@ export default function Home(){
   <Reveal><section className="block" id="proof">
    <div className="sechead"><div><h2>Authentic, always.</h2><p className="sub">Proof, not just a promise.</p></div></div>
    <div className="proof">
-    <div><b><PackageCheck size={20}/> Sealed parcel</b><p className="sub">Every order leaves sealed, with batch &amp; expiry checked before dispatch.</p></div>
-    <div><b><ScanSearch size={20}/> Batch &amp; expiry verified</b><p className="sub">Ask us on WhatsApp and we will share your unit&rsquo;s seal and expiry before it ships.</p></div>
-    <div><b><StoreIcon size={20}/> Outlet pickup</b><p className="sub">Order online, pick up from Banani, Dhanmondi, Uttara or Chattogram — or get delivery nationwide.</p></div>
+    <div><b><PackageCheck size={27}/> Sealed parcel</b><p className="sub">Every order leaves sealed, with batch &amp; expiry checked before dispatch.</p></div>
+    <div><b><ScanSearch size={27}/> Batch &amp; expiry verified</b><p className="sub">Ask us on WhatsApp and we will share your unit&rsquo;s seal and expiry before it ships.</p></div>
+    <div><b><StoreIcon size={27}/> Outlet pickup</b><p className="sub">Order online, pick up from Banani, Dhanmondi, Uttara or Chattogram — or get delivery nationwide.</p></div>
    </div>
    <div className="grid outlets" style={{marginTop:16}}>
     {OUTLETS.map(o=><div className="outlet" key={o.name}><b>{o.name}</b><p>{o.address}</p>{o.phone&&<p className="phoneline"><Phone size={14}/> {o.phone}</p>}<span className="chip">Pickup available</span></div>)}
@@ -199,16 +255,16 @@ export default function Home(){
   {/* LOYALTY */}
   <Reveal><section className="block">
    <div className="grid loyal">
-    <article className="perk"><span className="perk-ic"><Gift size={20}/></span><h3>Free Samples</h3><p>Coming soon with orders</p><span className="perk-badge">Coming soon</span></article>
-    <article className="perk"><span className="perk-ic"><Crown size={20}/></span><h3>Go Gorgeous Rewards</h3><p>Earn points on every purchase — launching soon</p><span className="perk-badge">Launching soon</span></article>
-    <article className="perk"><span className="perk-ic"><Mail size={20}/></span><h3>Members get early access</h3><p>New launches &amp; restocks first</p><span className="perk-badge">Members first</span></article>
-    <article className="perk"><span className="perk-ic"><TruckIcon size={20}/></span><h3>Free delivery</h3><p>On orders over ৳3,000</p><span className="perk-badge">৳3,000+</span></article>
+    <article className="perk"><span className="perk-ic"><Gift size={27}/></span><h3>Free Samples</h3><p>Coming soon with orders</p><span className="perk-badge">Coming soon</span></article>
+    <article className="perk"><span className="perk-ic"><Crown size={27}/></span><h3>Go Gorgeous Rewards</h3><p>Earn points on every purchase — launching soon</p><span className="perk-badge">Launching soon</span></article>
+    <article className="perk"><span className="perk-ic"><Mail size={27}/></span><h3>Members get early access</h3><p>New launches &amp; restocks first</p><span className="perk-badge">Members first</span></article>
+    <article className="perk"><span className="perk-ic"><TruckIcon size={27}/></span><h3>Free delivery</h3><p>On orders over ৳3,000</p><span className="perk-badge">৳3,000+</span></article>
    </div>
    <div className="panel" style={{marginTop:18,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
     <img src="/assets/ai/chat-consultant.webp" alt="Go Go Gorgeous beauty consultant" style={{width:84,height:84,objectFit:"cover",objectPosition:"center 18%",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
     <div style={{flex:1,minWidth:240}}><h2 style={{fontSize:28}}>Confused where to start?</h2>
      <p className="sub">Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p></div>
-    <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a>
+    <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={22}/> Chat on WhatsApp</a>
    </div>
   </section></Reveal>
   <AnimatePresence>{reel&&<motion.div className="reelmodal" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25,ease:"easeOut"}} onClick={e=>{if(e.target===e.currentTarget)setReel(null)}}>
@@ -276,7 +332,7 @@ function ShadeFinder(){
    <div className="sf-orbs">
     {SHADES.map((sh,i)=><button key={sh.name} role="radio" aria-checked={depth===i} className={"sf-orb"+(depth===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}>
      <motion.i style={{background:`radial-gradient(circle at 32% 28%,#ffffff88,transparent 46%),${sh.hex}`}} animate={{scale:depth===i?1.04:1}} transition={{type:"spring",stiffness:320,damping:20}}/>
-     <span>{sh.name}</span>{depth===i&&<Check size={13} className="sf-orbcheck"/>}
+     <span>{sh.name}</span>{depth===i&&<Check size={18} className="sf-orbcheck"/>}
     </button>)}
    </div>
   </div>
@@ -293,7 +349,7 @@ function ShadeFinder(){
    </div>
    <p className="sf-under-desc">{UNDERTONE_DESC[undertone]}</p>
   </div>
-  <div className="sf-matches-head"><Sparkles size={17}/><b>Matched for you</b><span>{SHADES[depth].name} · {undertone}</span></div>
+  <div className="sf-matches-head"><Sparkles size={22}/><b>Matched for you</b><span>{SHADES[depth].name} · {undertone}</span></div>
   <div className="grid products sf-matches" key={depth+undertone}>
    {matches.map((m,i)=><motion.div key={m.id} className="sf-match" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:i*.08,duration:.45,ease:[.2,.8,.25,1]}}>
     <span className="sf-role">{m.role}</span><ProductCard p={byId(m.id)}/><p className="sf-why">{m.why}</p></motion.div>)}
@@ -328,5 +384,5 @@ function RoutineBuilder(){
    <a href={WA} target="_blank" rel="noreferrer" style={{color:"#f3d3dc",fontSize:13.5}}>Check this routine with a consultant →</a></div>
  </div>;
 }
-import {useState,useEffect} from "react";
+import {useState,useEffect,useRef} from "react";
 function useStateSafe(){return useState<string[]>(["dr-althea-345","ordinary-niacinamide","elf-halo-filter"])}
