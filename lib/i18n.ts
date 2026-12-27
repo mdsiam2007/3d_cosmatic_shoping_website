@@ -267,6 +267,7 @@ Object.assign(BN,{
 "Dhaka & Chattogram":"ঢাকা ও চট্টগ্রাম",
 "Shade checked by consultant":"কনসালট্যান্ট দিয়ে শেড চেক",
 "Free on WhatsApp":"WhatsApp-এ ফ্রি",
+"Visit Us":"আমাদের ঠিকানা","Chat with our beauty consultant":"আমাদের বিউটি কনসালট্যান্টের সঙ্গে কথা বলুন",
 });
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
 export function translateText(input:string, lang:"en"|"bn"):string{
