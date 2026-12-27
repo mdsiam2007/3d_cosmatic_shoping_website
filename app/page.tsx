@@ -43,8 +43,8 @@ export default function Home(){
    </div>
    <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} style={{x:par.x*-9,y:par.y*-7}}>
     <div className="hero2-arch">
-     <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous"/>
-     <div className="hero2-nameplate"><b>Mim Mahmud</b><span>Founder · trusted since 2014</span></div>
+     <img src="/assets/ai/hero-consultant.webp" alt="Beauty consultant with a luxury lipstick at Go Go Gorgeous"/>
+     <div className="hero2-nameplate"><b>Your beauty, guided with care</b><span>Authentic imported beauty · trusted since 2014</span></div>
     </div>
     <div className="hero2-badge"><ShieldCheck size={17}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></div>
     <motion.div className="hero2-badge hero2-badge-outlets" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.75,duration:.6,ease:[.2,.8,.25,1]}}><MapPin size={17}/><span><b>4 outlets</b><small>Dhaka &amp; Chattogram</small></span></motion.div>
@@ -165,6 +165,29 @@ export default function Home(){
    </div>
   </section></Reveal>
 
+
+  {/* FOUNDER INFORMATION — verified facts from gogogorgeous.com.bd/mim-mahmud/ */}
+  <Reveal><section className="block" id="founder">
+   <div className="founder-card">
+    <motion.div className="founder-photo" initial={{opacity:0,scale:.96,y:24}} whileInView={{opacity:1,scale:1,y:0}} viewport={{once:true,margin:"-40px"}} transition={{duration:.8,ease:[.2,.8,.25,1]}}>
+     <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous" loading="lazy"/>
+     <span className="founder-plate"><b>Mim Mahmud</b><small>Founder, Go Go Gorgeous</small></span>
+    </motion.div>
+    <div className="founder-copy">
+     <p className="eyebrow">Founder Information</p>
+     <h2>Meet the founder behind the trust</h2>
+     <p>Mim Mahmud — a mother, a wife, a businesswoman and the founder of Go Go Gorgeous — began her online cosmetics business on Facebook in 2014, when her son was still an infant. Balancing home and work, she built the brand on a simple conviction: authenticity first, and honest advice always.</p>
+     <p>In 2016 she opened the first Go Go Gorgeous outlet at Finlay Square, Chattogram — among the first shops in the city to offer imported, authentic branded beauty for spot purchase. Today the brand serves customers from four outlets across Dhaka and Chattogram, bringing drugstore to high-end brands together in one place as a complete beauty solution.</p>
+     <blockquote>“I would never sell anything to customers that I will not put on my own skin. Authenticity is our priority and quality service is a promise at Go Go Gorgeous.”</blockquote>
+     <div className="founder-timeline">
+      <span><b>2014</b><small>Started online on Facebook</small></span>
+      <span><b>2016</b><small>First outlet, Finlay Square, Chattogram</small></span>
+      <span><b>Today</b><small>4 outlets · Dhaka &amp; Chattogram</small></span>
+     </div>
+     <p className="sub" style={{fontSize:13}}>Source: <a href="https://gogogorgeous.com.bd/mim-mahmud/" target="_blank" rel="noreferrer">gogogorgeous.com.bd/mim-mahmud</a></p>
+    </div>
+   </div>
+  </section></Reveal>
   {/* EID / BRIDAL + BOUQUET */}
   <Reveal><section className="block"><div className="split">
    <button className="banner" onClick={()=>s.openRoutine("shade")}><img src="/assets/original/wedding-basket.webp" alt="Wedding dala basket by Go Go Gorgeous — original photo" style={{objectPosition:"center 38%"}}/>
@@ -182,7 +205,7 @@ export default function Home(){
     <article className="perk"><span className="perk-ic"><TruckIcon size={20}/></span><h3>Free delivery</h3><p>On orders over ৳3,000</p><span className="perk-badge">৳3,000+</span></article>
    </div>
    <div className="panel" style={{marginTop:18,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
-    <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous" style={{width:84,height:84,objectFit:"cover",objectPosition:"center 18%",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
+    <img src="/assets/ai/chat-consultant.webp" alt="Go Go Gorgeous beauty consultant" style={{width:84,height:84,objectFit:"cover",objectPosition:"center 18%",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
     <div style={{flex:1,minWidth:240}}><h2 style={{fontSize:28}}>Confused where to start?</h2>
      <p className="sub">Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p></div>
     <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a>
