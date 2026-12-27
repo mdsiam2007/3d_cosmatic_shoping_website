@@ -17,7 +17,7 @@ export default function ProductPage({params}:{params:Promise<{id:string}>}){
  if(!p)return <div className="wrap pagepad" style={{textAlign:"center"}}><h2>Product not found</h2><Link className="btn" href="/shop" style={{marginTop:16}}>Back to shop</Link></div>;
  const related=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
  const pairing=(CONCERNS.find(c=>c.routine.includes(p.id))?.routine.filter(x=>x!==p.id)||["ordinary-niacinamide","elf-halo-filter"]).slice(0,2).map(byId);
- const gallery=[{src:p.img,label:"Product"},{src:"/assets/site/founder.webp",label:"In store"},{src:"/assets/site/outlet.webp",label:"Outlet"},{src:"/assets/site/bouquet.webp",label:"Gift wrap"}];
+ const gallery=[{src:p.img,label:"Product"},{src:"/assets/original/mim-mahmud.webp",label:"Founder"},{src:"/assets/original/trending-now.webp",label:"Trending now"},{src:"/assets/original/makeup-bouquet.webp",label:"Gift wrap"}];
  const wished=s.wish.includes(p.id);
  const buyNow=()=>{s.add(p.id,q);router.push("/checkout")};
  return <div className="wrap">
@@ -63,7 +63,7 @@ export default function ProductPage({params}:{params:Promise<{id:string}>}){
     </ul>
     <div className="pdpactions">
      <span className="qty"><button aria-label="Decrease" onClick={()=>setQ(Math.max(1,q-1))}><Minus size={15}/></button>{q}<button aria-label="Increase" onClick={()=>setQ(q+1)}><Plus size={15}/></button></span>
-     <motion.button className="btn" whileHover={{y:-2}} whileTap={{scale:.97}} onClick={e=>{s.add(p.id,q,{x:e.clientX,y:e.clientY});s.openCart()}}><ShoppingBag size={16}/> Add to bag · {taka(p.price*q)}</motion.button>
+     <motion.button className="btn" whileHover={{y:-2}} whileTap={{scale:.97}} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add(p.id,q,{x:r.left+r.width/2,y:r.top,img:p.img});setTimeout(()=>s.openCart(),1750)}}><ShoppingBag size={16}/> Add to bag · {taka(p.price*q)}</motion.button>
      <motion.button className="btn buynow" whileHover={{y:-2}} whileTap={{scale:.97}} onClick={buyNow}><Zap size={16}/> Buy now</motion.button>
      <motion.button className="btn ghost" whileTap={{scale:.94}} onClick={()=>s.toggleWish(p.id)}><Heart size={16} fill={wished?"currentColor":"none"}/> {wished?"Saved":"Wishlist"}</motion.button>
     </div>
@@ -79,7 +79,7 @@ export default function ProductPage({params}:{params:Promise<{id:string}>}){
 
   <motion.div className="stickybuy" initial={{y:90}} animate={{y:0}} transition={{type:"spring",stiffness:260,damping:26,delay:.25}}>
    <img src={p.img} alt=""/><div><b>{p.brand}</b><span>{taka(p.price)} · {shades[shadeName]}</span></div>
-   <button className="btn small" onClick={e=>{s.add(p.id,q,{x:e.clientX,y:e.clientY});s.openCart()}}>Add to bag</button>
+   <button className="btn small" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add(p.id,q,{x:r.left+r.width/2,y:r.top,img:p.img});setTimeout(()=>s.openCart(),1750)}}>Add to bag</button>
    <button className="btn small buynow" onClick={buyNow}>Buy now</button>
   </motion.div>
  </div>;

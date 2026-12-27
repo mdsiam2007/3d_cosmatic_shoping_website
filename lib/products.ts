@@ -172,7 +172,7 @@ export const CONCERNS=[
  {id:"dull",title:"Dull & Dry",sub:"Deep hydration, lit-from-within",img:"/assets/gg/ct-magic-cream.webp",routine:["ct-magic-cream","medicube-gel-mask","elf-highlight-wand"]},
  {id:"oily",title:"Oily & Pores",sub:"Balance oil, refine pores",img:"/assets/gg/elf-setting-powder.webp",routine:["ordinary-niacinamide","elf-camo","elf-setting-powder"]},
  {id:"shade",title:"Find My Shade",sub:"Lip & base, matched to you",img:"/assets/gg/ct-foundation.webp",routine:["ct-foundation","maybelline-age-rewind","ct-lipstick"]},
- {id:"bouquet",title:"Makeup Bouquet",sub:"Curated gift sets",img:"/assets/site/bouquet.webp",routine:["ct-lipstick","rare-highlighter","elf-lip-oil"]},
+ {id:"bouquet",title:"Makeup Bouquet",sub:"Curated gift sets",img:"/assets/original/makeup-bouquet.webp",routine:["ct-lipstick","rare-highlighter","elf-lip-oil"]},
 ];
 export const SHADES=[{name:"Fair",hex:"#f3d7c3"},{name:"Light",hex:"#eac3a6"},{name:"Medium",hex:"#dda77e"},{name:"Tan",hex:"#c98d5f"},{name:"Deep",hex:"#a96f45"},{name:"Rich",hex:"#7d4f30"}];
 
