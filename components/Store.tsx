@@ -5,7 +5,7 @@ import {usePathname,useRouter} from "next/navigation";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
 import {translateText} from "@/lib/i18n";
-import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone,ChevronDown,ShieldCheck,Truck,BadgeCheck,Banknote} from "lucide-react";
+import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone,ChevronDown,ShieldCheck,Truck,BadgeCheck,Banknote,ScanFace} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
 type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number,origin?:{x:number;y:number;img?:string})=>void;setQty:(id:string,q:number)=>void;clearCart:()=>void;toggleWish:(id:string)=>void;moveWishToCart:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
@@ -134,7 +134,7 @@ export default function Store({children}:{children:React.ReactNode}){
    <nav className="nav">
     <button className="iconbtn burger" aria-label="Open menu" aria-expanded={panel==="menu"} onClick={()=>setPanel("menu")}><Menu {...IC}/></button>
     <Link href="/" className="logo"><b>GO GO</b> <i>Gorgeous</i><small>BANGLADESH · LUXURY BEAUTY</small></Link>
-    <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><Link href="/bouquet">Bouquet</Link><button type="button" onClick={()=>setPanel("stores")} aria-haspopup="dialog">Outlets</button></div>
+    <div className="links"><Link href="/shop">Shop</Link><Link href="/shop?cat=Brands">Brands</Link><a href="/#concerns">Concerns</a><Link href="/bouquet">Bouquet</Link><Link href="/virtual-mirror">Virtual Mirror</Link><button type="button" onClick={()=>setPanel("stores")} aria-haspopup="dialog">Outlets</button></div>
     <button className="iconbtn searchicon" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
     <button className="iconbtn desktoponly" aria-label="Our Stores" onClick={()=>setPanel("stores")}><MapPin {...IC}/></button>
     <Link className="iconbtn desktoponly" href="/wishlist" aria-label="Wishlist"><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<span className="badge">{wish.length}</span>}</Link>
@@ -397,6 +397,7 @@ function MenuDrawer({close,openSearch,openBouquet,openQuiz,openStores,wishCount,
    {link(<Tag size={19} strokeWidth={1.9}/>,"Brands","Brands A–Z","/shop?cat=Brands")}
    {link(<Sparkles size={19} strokeWidth={1.9}/>,"Concerns","Problem → solution, one tap","/#concerns")}
    {item(<Gift size={19} strokeWidth={1.9}/>,"Makeup Bouquet","Build & wrap your gift",openBouquet)}
+   {link(<ScanFace size={19} strokeWidth={1.9}/>,"Virtual Mirror","Live camera shade scan, on your device","/virtual-mirror")}
    {item(<MapPin size={19} strokeWidth={1.9}/>,"Outlets","Banani · Dhanmondi · Uttara · Chattogram",openStores)}
    <p className="menulabel">Help &amp; account</p>
    {item(<Sparkles size={19} strokeWidth={1.9}/>,"60-second skin quiz","Personal routine, no sign-up",openQuiz)}
