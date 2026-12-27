@@ -264,6 +264,9 @@ Object.assign(BN,{
 "Pay with bKash, Nagad, Rocket, cards & more — or cash on delivery.":"বিকাশ, নগদ, রকেট, কার্ডসহ আরও অনেক মাধ্যমে পেমেন্ট করুন — অথবা ক্যাশ অন ডেলিভারি।",
 "Verified by":"যাচাইকৃত",
 "Sealed & batch-checked":"সিল ও ব্যাচ চেক করা",
+"Dhaka & Chattogram":"ঢাকা ও চট্টগ্রাম",
+"Shade checked by consultant":"কনসালট্যান্ট দিয়ে শেড চেক",
+"Free on WhatsApp":"WhatsApp-এ ফ্রি",
 });
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
 export function translateText(input:string, lang:"en"|"bn"):string{
