@@ -7,10 +7,10 @@ import {PRODUCTS,byId,taka} from "@/lib/products";
 import {useStore} from "@/components/Store";
 
 const SLOTS=[
- {x:50,y:6,s:1.05,r:0,z:30},{x:32,y:12,s:.95,r:-9,z:26},{x:68,y:12,s:.95,r:9,z:26},
- {x:18,y:24,s:.9,r:-16,z:22},{x:82,y:24,s:.9,r:16,z:22},{x:41,y:20,s:1,r:-5,z:34},
- {x:59,y:20,s:1,r:5,z:34},{x:26,y:34,s:.92,r:-12,z:38},{x:74,y:34,s:.92,r:12,z:38},
- {x:50,y:30,s:1.08,r:0,z:42},{x:37,y:40,s:.95,r:-7,z:46},{x:63,y:40,s:.95,r:7,z:46},
+ {x:50,y:5,s:1,r:0,z:24},{x:37,y:10,s:.92,r:-8,z:22},{x:63,y:10,s:.92,r:8,z:22},
+ {x:29,y:18,s:.88,r:-13,z:26},{x:71,y:18,s:.88,r:13,z:26},{x:43,y:14,s:.98,r:-4,z:30},
+ {x:57,y:14,s:.98,r:4,z:30},{x:31,y:25,s:.92,r:-10,z:34},{x:69,y:25,s:.92,r:10,z:34},
+ {x:50,y:21,s:1.05,r:0,z:38},{x:40,y:31,s:.94,r:-6,z:42},{x:60,y:31,s:.94,r:6,z:42},
 ];
 export default function BouquetPage(){
  const s=useStore();const reduce=useReducedMotion();
@@ -41,12 +41,10 @@ export default function BouquetPage(){
    <section className="bouquet-stage" aria-label="Your bouquet preview">
     <div className="bouquet-scene"
      onPointerDown={e=>{drag.current={x:e.clientX,rot};(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)}}
-     onPointerMove={e=>{if(drag.current)setRot(Math.max(-30,Math.min(30,drag.current.rot+(e.clientX-drag.current.x)*0.22)))}}
+     onPointerMove={e=>{if(drag.current)setRot(Math.max(-14,Math.min(14,drag.current.rot+(e.clientX-drag.current.x)*0.22)))}}
      onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>
      <motion.div className="bouquet-3d" animate={{rotateY:rot}} transition={reduce?{duration:0}:{type:"spring",stiffness:120,damping:18}}>
-      <div className="bq-fan bq-fan-l"/><div className="bq-fan bq-fan-c"/><div className="bq-fan bq-fan-r"/>
-      <span className="bq-flower f1"/><span className="bq-flower f2"/><span className="bq-flower f3"/>
-      <span className="bq-flower f4"/><span className="bq-flower f5"/><span className="bq-leaf l1"/><span className="bq-leaf l2"/>
+      <img className="bq-base" src="/assets/original/bouquet-wrap.webp" alt="" aria-hidden="true" draggable={false}/>
       <AnimatePresence>
       {flat.slice(0,12).map((it,i)=>{const p=byId(it.id),slot=SLOTS[i];
        return <motion.img key={it.key} src={p.img} alt={`${p.brand} ${p.name}`} className="bq-product"
@@ -57,8 +55,7 @@ export default function BouquetPage(){
         transition={reduce?{duration:0}:{type:"spring",stiffness:210,damping:17}}/>})}
       </AnimatePresence>
       {count===0&&<div className="bq-empty"><Gift size={30}/><span>Add products and they will stand in your bouquet</span></div>}
-      <div className="bq-wrap"/><div className="bq-wrap-fold"/>
-      <div className="bq-ribbon"><i/><b>GO GO <em>Gorgeous</em></b><i/></div>
+      <img className="bq-front" src="/assets/original/bouquet-wrap.webp" alt="" aria-hidden="true" draggable={false}/>
      </motion.div>
      <div className="bq-shadow"/>
     </div>
@@ -107,7 +104,7 @@ export default function BouquetPage(){
     <button className="btn bq-add" disabled={count<5} onClick={addToBag}>
      {count<5?`Add ${5-count} more to complete your bouquet`:`Add bouquet to bag · ${taka(total)}`}
     </button>
-    <p className="sub" style={{textAlign:"center"}}>Sealed &amp; batch-checked · <Link href="/checkout" style={{color:"var(--maroon)",fontWeight:700}}>Go to checkout</Link> after adding</p>
+    <p className="sub" style={{textAlign:"center"}}>Sealed &amp; batch-checked · <Link href="/checkout" style={{color:"var(--maroon)",fontWeight:600}}>Go to checkout</Link> after adding</p>
    </section>
   </div>
  </div>;
