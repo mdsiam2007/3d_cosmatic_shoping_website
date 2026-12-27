@@ -42,4 +42,4 @@ function ShopInner(){
   :<motion.div className="grid products" layout><AnimatePresence mode="popLayout">{list.map((p,i)=><motion.div key={p.id} layout initial={{opacity:0,y:26,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,scale:.94}} transition={{delay:Math.min(i,11)*.045,duration:.45,ease:[.2,.8,.25,1]}}><ProductCard p={p}/></motion.div>)}</AnimatePresence></motion.div>}
  </div>;
 }
-export default function Shop(){return <Suspense fallback={<div className="wrap" style={{padding:40}}>Loading shop…</div>}><ShopInner/></Suspense>}
+export default function Shop(){return <Suspense fallback={<div className="wrap pagepad"><div className="skel-line" style={{width:180}}/><div className="skel-line big"/><div className="grid products" style={{marginTop:22}}>{Array.from({length:8}).map((_,i)=><div className="skeletoncard" key={i}><i/><b/><span/><span className="short"/></div>)}</div></div>}><ShopInner/></Suspense>}

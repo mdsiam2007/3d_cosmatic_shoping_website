@@ -24,4 +24,5 @@ for (const f of files.sort()) {
   }
 }
 flush();
+fs.writeFileSync(path.join(out,"manifest.json"),JSON.stringify({chunks:Array.from({length:idx},(_,i)=>`chunk-${String(i).padStart(3,"0")}.txt`),files:files.map(f=>path.relative("public",f)).sort()},null,2)+"\n");
 console.log(`packed ${files.length} files into ${idx} chunks`);

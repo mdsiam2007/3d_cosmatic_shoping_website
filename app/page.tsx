@@ -13,37 +13,55 @@ export default function Home(){
  const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
  const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
  const best=PRODUCTS.filter(p=>p.badge).slice(0,8);
- const reels=[{t:"Morning glow routine",img:"/assets/site/founder.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Bridal soft glam",img:"/assets/site/bridal.webp",p:byId("rare-highlighter")},{t:"Bouquet unboxing",img:"/assets/site/bouquet.webp",p:byId("elf-lip-oil")}];
+ const reels=[{t:"Mim Mahmud — founder",img:"/assets/original/mim-mahmud.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Wedding dala & basket",img:"/assets/original/wedding-basket.webp",p:byId("rare-highlighter")},{t:"Makeup bouquet",img:"/assets/original/makeup-bouquet.webp",p:byId("elf-lip-oil")}];
  return <div className="wrap">
-  {/* HERO */}
-  <section className="hero" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
-   <div>
-    <motion.p className="eyebrow" initial={{opacity:0,x:-24}} animate={{opacity:1,x:0}} transition={{duration:.6}}>Since 2014 · 4 outlets · Dhaka | Chattogram</motion.p>
-    <h1 className="herowords">{words.map((w,i)=><motion.span key={w} custom={i} variants={wordV} initial="hidden" animate="show">{w}&nbsp;</motion.span>)}<br/><motion.em custom={4} variants={wordV} initial="hidden" animate="show">now online.</motion.em></h1>
-    <motion.p className="lead" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.62,duration:.65}}>Authentic imported cosmetics, loved across Bangladesh since 2014. Prices shown upfront — no inbox needed. Tell us your concern, we match your solution.</motion.p>
-    <motion.div className="herocta" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.78,duration:.6}}>
+  {/* HERO — redesigned 2026-12-27: founder trust + problem first, original photos only */}
+  <section className="hero2" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
+   <div className="hero2-copy">
+    <motion.div className="hero2-pill" initial={{opacity:0,y:-14}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
+     <img src="/assets/original/logo.webp" alt="Go Go Gorgeous logo"/><span>Since 2014 · 4 outlets · Dhaka | Chattogram</span>
+    </motion.div>
+    <h1 className="herowords hero2-title">{words.map((w,i)=><motion.span key={w} custom={i} variants={wordV} initial="hidden" animate="show">{w}&nbsp;</motion.span>)}<motion.em custom={4} variants={wordV} initial="hidden" animate="show">now in your hands.</motion.em></h1>
+    <motion.p className="lead" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.62,duration:.65}}>Mim Mahmud built Go Go Gorgeous on one promise — 100% authentic imported beauty, with honest advice. Tell us your concern, we match your solution. Prices upfront, no inbox needed.</motion.p>
+    <motion.div className="hero2-concerns" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.72,duration:.55}} aria-label="Start from your concern">
+     <span>আপনার সমস্যা কোনটা?</span>
+     <div className="badge-row hero2-chips">
+      <button className="chip" onClick={()=>s.openRoutine("acne")}>Acne &amp; marks</button>
+      <button className="chip" onClick={()=>s.openRoutine("pigmentation")}>Pigmentation</button>
+      <button className="chip" onClick={()=>s.openRoutine("dull")}>Dull &amp; dry</button>
+      <button className="chip" onClick={()=>document.getElementById("shade")?.scrollIntoView({behavior:"smooth"})}>Find my shade</button>
+      <button className="chip" onClick={s.openBouquet}>Makeup bouquet</button>
+     </div>
+    </motion.div>
+    <motion.div className="herocta" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.82,duration:.6}}>
      <a className="btn" href="#concerns">Find my solution <ArrowRight size={16}/></a>
      <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
     </motion.div>
-    <div className="trustrow">
-     <div><b><ShieldCheck size={17}/> 100% Authentic</b><span>Imported &amp; verified</span></div>
-     <div><b><Truck size={17}/> Fast Delivery</b><span>Inside &amp; outside Dhaka</span></div>
-     <div><b><Headset size={17}/> Expert Advice</b><span>Free skin consultation</span></div>
-    </div>
-    <motion.div className="herostats" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.95,duration:.6}}>
-     <span><b><CountUp to={4}/></b> outlets</span><span><b><CountUp to={100} suffix="%"/></b> authentic</span><span><b><CountUp to={2014}/></b> trusted since</span>
-    </motion.div>
    </div>
-   <motion.div className="archwrap" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.9,delay:.2,ease:[.2,.8,.25,1]}} style={{x:par.x*-10,y:par.y*-8}}>
-    <div className="archring"/>
-    <div className="arch"><img src="/assets/site/founder.webp" alt="Founder portrait placeholder — replace with Mim Mahmud's real photo"/></div>
-    <img className="floatprod fp1" src="/assets/gg/ct-setting-spray.webp" alt=""/>
-    <img className="floatprod fp2" src="/assets/gg/elf-lip-oil.webp" alt=""/>
-    <div className="floatcard fc1"><b><ShieldCheck size={17}/> 100% Authentic</b>Imported &amp; verified<br/>Sealed · batch-checked</div>
-    <div className="floatcard fc2"><b><MessageCircle size={16}/> Ask on WhatsApp</b>Real advice, fast reply</div>
-    <div className="floatcard fc3"><b><Check size={16}/> Since 2014</b>A decade of trust · 4 outlets</div>
+   <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} style={{x:par.x*-9,y:par.y*-7}}>
+    <div className="hero2-arch">
+     <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous"/>
+     <div className="hero2-nameplate"><b>Mim Mahmud</b><span>Founder · trusted since 2014</span></div>
+    </div>
+    <motion.button className="hero2-card hero2-card-a" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add("ct-lipstick",1,{x:r.left+r.width/2,y:r.top,img:byId("ct-lipstick").img})}} whileTap={{scale:.96}} aria-label="Add Charlotte Tilbury Matte Revolution Lipstick to bag">
+     <img src="/assets/gg/ct-lipstick.webp" alt="Charlotte Tilbury Matte Revolution Lipstick"/>
+     <span><b>Charlotte Tilbury</b><small>Matte Revolution</small></span><i>+ Add</i>
+    </motion.button>
+    <motion.button className="hero2-card hero2-card-b" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();s.add("elf-lip-oil",1,{x:r.left+r.width/2,y:r.top,img:byId("elf-lip-oil").img})}} whileTap={{scale:.96}} aria-label="Add e.l.f. Glow Reviver Lip Oil to bag">
+     <img src="/assets/gg/elf-lip-oil.webp" alt="e.l.f. Glow Reviver Lip Oil"/>
+     <span><b>e.l.f. Lip Oil</b><small>Glow Reviver</small></span><i>+ Add</i>
+    </motion.button>
+    <div className="hero2-badge"><ShieldCheck size={17}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></div>
+    <img className="hero2-trending" src="/assets/original/trending-now.webp" alt="Trending now at Go Go Gorgeous — original store banner"/>
    </motion.div>
   </section>
+  {/* TRUST ROW — below hero image, before brand marquee (Md correction 2026-12-27) */}
+  <motion.div className="trust-strip" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">
+   <span className="trust-item"><ShieldCheck size={21}/><span><b>100% Authentic</b><small>Imported &amp; verified · sealed</small></span></span>
+   <span className="trust-item"><Truck size={21}/><span><b>Fast Delivery</b><small>Inside &amp; outside Dhaka · ৳80 / ৳130</small></span></span>
+   <span className="trust-item"><Headset size={21}/><span><b>Expert Advice</b><small>Free skin consultation &amp; shade check</small></span></span>
+   <span className="trust-item trust-stats"><span><b><CountUp to={4}/></b><small>outlets</small></span><i/><span><b><CountUp to={100} suffix="%"/></b><small>authentic</small></span><i/><span><b><CountUp to={2014}/></b><small>trusted since</small></span></span>
+  </motion.div>
   <div className="marquee" aria-label="Brands we carry"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i}>{b}<i/></span>)}</div></div>
 
   {/* RECENTLY VIEWED */}
@@ -72,7 +90,7 @@ export default function Home(){
     <div className="dots"><i className="on"/><i/><i/><i/></div>
     <button className="btn" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff"}} onClick={s.openQuiz}>Start skin quiz →</button>
     <p style={{fontSize:13}}>Free · personalised · no sign-up needed</p></div>
-   <img src="/assets/site/outlet.webp" alt="Inside a Go Go Gorgeous outlet" style={{width:"100%",height:300,objectFit:"cover",borderRadius:20}}/>
+   <img src="/assets/original/new-arrivals.webp" alt="New arrivals at Go Go Gorgeous — original store photo" className="quizimg"/>
   </div></section></Reveal>
 
   {/* ROUTINE + SHADE */}
@@ -98,6 +116,17 @@ export default function Home(){
      <span className="meta"><b>{r.t}</b><span>{r.p.brand} · {taka(r.p.price)} · + Add</span></span></motion.button>)}
    </div>
    <div className="grid products" style={{marginTop:8}}>{picks.slice(0,4).map(p=><ProductCard key={p.id} p={p}/>)}</div>
+  </section></Reveal>
+
+  {/* ORIGINAL STORE BANNERS */}
+  <Reveal><section className="block">
+   <div className="sechead"><div><h2>Shop the store edits</h2><p className="sub">Original Go Go Gorgeous banners — tap to shop the edit.</p></div></div>
+   <div className="bannerrail">
+    <Link href="/shop?q=sunscreen" className="editcard"><img src="/assets/original/sun-protection.webp" alt="Sun protection edit — original Go Go Gorgeous banner" loading="lazy"/></Link>
+    <Link href="/shop" className="editcard"><img src="/assets/original/hair-care.webp" alt="Hair care edit — original Go Go Gorgeous banner" loading="lazy"/></Link>
+    <button className="editcard" onClick={s.openBouquet}><img src="/assets/original/pink-bouquet.webp" alt="Pink makeup bouquet — original Go Go Gorgeous photo" loading="lazy"/></button>
+    <button className="editcard" onClick={s.openBouquet}><img src="/assets/original/gift-crate.webp" alt="Gift crate by Go Go Gorgeous — original photo" loading="lazy"/></button>
+   </div>
   </section></Reveal>
 
   {/* INGREDIENTS */}
@@ -141,9 +170,9 @@ export default function Home(){
 
   {/* EID / BRIDAL + BOUQUET */}
   <Reveal><section className="block"><div className="split">
-   <button className="banner" onClick={()=>s.openRoutine("shade")}><img src="/assets/site/bridal.webp" alt="Bridal soft glam"/>
+   <button className="banner" onClick={()=>s.openRoutine("shade")}><img src="/assets/original/wedding-basket.webp" alt="Wedding dala basket by Go Go Gorgeous — original photo" style={{objectPosition:"center 38%"}}/>
     <span className="tx"><span className="eyebrow" style={{color:"var(--gold2)"}}>Eid &amp; Bridal Edit</span><h2>Glow for Eid, curated.</h2><p>Festive skin prep, soft glam &amp; gifts — handpicked for the season.</p><span className="btn small" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff"}}>Shop the look →</span></span></button>
-   <button className="banner" onClick={s.openBouquet}><img src="/assets/site/bouquet.webp" alt="Makeup bouquet"/>
+   <button className="banner" onClick={s.openBouquet}><img src="/assets/original/bouquet-banner.webp" alt="Build your own makeup bouquet — original Go Go Gorgeous banner" style={{objectPosition:"78% center"}}/>
     <span className="tx"><span className="eyebrow" style={{color:"var(--gold2)"}}>Makeup Bouquet</span><h2>Wrap it your way.</h2><p>Some flowers fade. A bouquet of her favourite makeup doesn&rsquo;t. Classic ৳1,500 · Luxury ৳2,500 wrapping.</p><span className="btn small" style={{background:"#fff",color:"var(--maroon)",borderColor:"#fff"}}>Build your bouquet →</span></span></button>
   </div></section></Reveal>
 
@@ -156,7 +185,7 @@ export default function Home(){
     <div><b><TruckIcon size={20}/> Free delivery</b><span>On orders over ৳3,000</span></div>
    </div>
    <div className="panel" style={{marginTop:18,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
-    <img src="/assets/site/founder.webp" alt="" style={{width:84,height:84,objectFit:"cover",objectPosition:"top",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
+    <img src="/assets/original/mim-mahmud.webp" alt="Mim Mahmud, founder of Go Go Gorgeous" style={{width:84,height:84,objectFit:"cover",objectPosition:"center 18%",borderRadius:"50%",border:"3px solid #fff",boxShadow:"var(--shadow)"}}/>
     <div style={{flex:1,minWidth:240}}><h2 style={{fontSize:28}}>Confused where to start?</h2>
      <p className="sub">Chat with our beauty consultant on WhatsApp for free advice — shade check included.</p></div>
     <a className="btn" style={{background:"var(--green)",borderColor:"var(--green)"}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a>

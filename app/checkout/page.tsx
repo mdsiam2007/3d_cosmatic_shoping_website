@@ -2,7 +2,7 @@
 import Link from "next/link";
 import {useMemo,useState} from "react";
 import {motion,AnimatePresence} from "framer-motion";
-import {Banknote,CheckCircle2,CreditCard,MapPin,Minus,PackageCheck,Phone,Plus,ShieldCheck,Smartphone,User,Wallet} from "lucide-react";
+import {Banknote,CheckCircle2,CreditCard,Loader2,MapPin,Minus,PackageCheck,Phone,Plus,ShieldCheck,Smartphone,User,Wallet} from "lucide-react";
 import {byId,taka} from "@/lib/products";
 import {useStore,Reveal} from "@/components/Store";
 
@@ -25,6 +25,7 @@ export default function CheckoutPage(){
  const [pay,setPay]=useState<Pay>("cod");
  const [errors,setErrors]=useState<Record<string,string>>({});
  const [placed,setPlaced]=useState<null|{no:string;total:number;pay:string;items:number;name:string}>(null);
+ const [placing,setPlacing]=useState(false);
  const set=(k:string,v:string)=>{setForm(f=>({...f,[k]:v}));setErrors(e=>({...e,[k]:""}))};
  const summary=useMemo(()=>items.map(([id,q])=>({p:byId(id),q})),[s.cart]);
 
@@ -37,10 +38,10 @@ export default function CheckoutPage(){
   if(!form.city.trim())er.city="Please enter your city / area";
   setErrors(er);
   if(Object.keys(er).length)return;
+  if(placing)return;setPlacing(true);
   const no="GGG-"+Date.now().toString().slice(-8);
-  setPlaced({no,total,pay:PAYMENTS.find(x=>x.id===pay)!.label,items:items.reduce((a,[,q])=>a+q,0),name:form.name});
-  s.clearCart();
-  scrollTo({top:0,behavior:"smooth"});
+  const snapshot={no,total,pay:PAYMENTS.find(x=>x.id===pay)!.label,items:items.reduce((a,[,q])=>a+q,0),name:form.name};
+  setTimeout(()=>{setPlaced(snapshot);setPlacing(false);s.clearCart();scrollTo({top:0,behavior:"smooth"})},950);
  }
 
  if(placed)return <div className="wrap pagepad"><Reveal><div className="panel successbox">
@@ -95,7 +96,7 @@ export default function CheckoutPage(){
     <div className="sumrow"><span>Subtotal</span><b>{taka(subtotal)}</b></div>
     <div className="sumrow"><span>Delivery ({area==="inside"?"Dhaka/Chattogram":"outside"})</span><b>{delivery===0?"Free":taka(delivery)}</b></div>
     <div className="sumrow total"><span>Total</span><motion.b key={total} initial={{scale:1.18}} animate={{scale:1}}>{taka(total)}</motion.b></div>
-    <motion.button className="btn placeorder" type="submit" whileHover={{y:-2}} whileTap={{scale:.98}}>Place order · {taka(total)}</motion.button>
+    <motion.button className="btn placeorder" type="submit" disabled={placing} aria-busy={placing} whileHover={{y:-2}} whileTap={{scale:.98}}>{placing?<><Loader2 size={18} className="spin"/> Packing your order…</>:`Place order · ${taka(total)}`}</motion.button>
     <p className="sub" style={{fontSize:12.5,textAlign:"center"}}><MapPin size={13}/> Outlet pickup also available · <Phone size={13}/> consultant confirms before dispatch</p>
    </motion.aside>
   </form>

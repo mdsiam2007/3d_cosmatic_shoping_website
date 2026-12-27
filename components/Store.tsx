@@ -4,10 +4,10 @@ import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
-import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag} from "lucide-react";
+import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
-type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number,origin?:{x:number;y:number})=>void;setQty:(id:string,q:number)=>void;clearCart:()=>void;toggleWish:(id:string)=>void;moveWishToCart:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
+type Ctx={cart:Record<string,number>;wish:string[];add:(id:string,q?:number,origin?:{x:number;y:number;img?:string})=>void;setQty:(id:string,q:number)=>void;clearCart:()=>void;toggleWish:(id:string)=>void;moveWishToCart:(id:string)=>void;openCart:()=>void;openSearch:()=>void;quick:(p:Product)=>void;openQuiz:()=>void;openBouquet:()=>void;openRoutine:(id:string)=>void;toast:(m:string)=>void;shade:number;setShade:(n:number)=>void;recent:string[];view:(id:string)=>void};
 const C=createContext<Ctx>(null as any);
 export const useStore=()=>useContext(C);
 const WA="https://wa.me/8801716400425";
@@ -26,7 +26,7 @@ export function CountUp({to,suffix=""}:{to:number;suffix?:string}){
 }
 
 export function ProductCard({p}:{p:Product}){
- const s=useStore();const [burst,setBurst]=useState(0);
+ const s=useStore();const [burst,setBurst]=useState(0);const [adding,setAdding]=useState(false);
  const wished=s.wish.includes(p.id);
  return <motion.article className="card" whileHover={{y:-7}} whileTap={{scale:.985}} transition={{type:"spring",stiffness:320,damping:24}}>
   <div className="im" style={{background:p.bg}}>
@@ -37,7 +37,7 @@ export function ProductCard({p}:{p:Product}){
   <div className="bd"><span className="brand">{p.brand}</span>
    <h3><Link href={`/product/${p.id}`} onClick={()=>s.view(p.id)}>{p.name}</Link></h3>
    <div className="cardfoot"><span className="price">{p.priceNote?p.priceNote+" ":""}{taka(p.price)}</span>
-   <span style={{display:"flex",gap:6}}><button className="chip" onClick={()=>s.quick(p)}>Quick view</button><button className="addbtn" onClick={e=>s.add(p.id,1,{x:e.clientX,y:e.clientY})}>+ Add</button></span></div>
+   <span style={{display:"flex",gap:6}}><button className="chip" onClick={()=>s.quick(p)}>Quick view</button><button className="addbtn" disabled={adding} aria-busy={adding} onClick={e=>{if(adding)return;setAdding(true);const card=e.currentTarget.closest(".card");const im=card?.querySelector(".im img") as HTMLElement|null;const r=(im||e.currentTarget).getBoundingClientRect();s.add(p.id,1,{x:r.left+r.width/2,y:r.top+r.height/2,img:p.img});setTimeout(()=>setAdding(false),1700)}}>{adding?<><Loader2 size={15} className="spin"/> Packing…</>:"+ Add"}</button></span></div>
   </div></motion.article>;
 }
 
@@ -47,15 +47,35 @@ export default function Store({children}:{children:React.ReactNode}){
  const [recent,setRecent]=useState<string[]>([]);
  const [shade,setShadeState]=useState(2);
  const [panel,setPanel]=useState<null|"cart"|"search"|"quiz"|"bouquet"|"routine"|"menu">(null);
- const pathname=usePathname();const router=useRouter();const [fly,setFly]=useState<{id:number;x:number;y:number}|null>(null);
+ const pathname=usePathname();const router=useRouter();
+ const [pack,setPack]=useState<{id:number;x:number;y:number;bx:number;by:number;tx:number;ty:number;img:string;brand:string}|null>(null);
+ const reduceMotion=useReducedMotion();
+ const [bagPulse,setBagPulse]=useState(0);
+ const [intro,setIntro]=useState(false);
+ const [routeLoad,setRouteLoad]=useState(false);
+ const firstPath=useRef(true);
  const [qv,setQv]=useState<Product|null>(null);
  const [routineId,setRoutineId]=useState("acne");
  const [msg,setMsg]=useState("");
  useEffect(()=>{try{const d=JSON.parse(localStorage.getItem("ggg")||"{}");if(d.cart)setCart(d.cart);if(d.wish)setWish(d.wish);if(d.recent)setRecent(d.recent);if(typeof d.shade==="number")setShadeState(d.shade)}catch{}},[]);
+ useEffect(()=>{try{if(!sessionStorage.getItem("ggg-intro")){setIntro(true);sessionStorage.setItem("ggg-intro","1");const t=setTimeout(()=>setIntro(false),1900);return()=>clearTimeout(t)}}catch{}},[]);
+ useEffect(()=>{if(firstPath.current){firstPath.current=false;return}setRouteLoad(true);const t=setTimeout(()=>setRouteLoad(false),520);return()=>clearTimeout(t)},[pathname]);
  useEffect(()=>{try{localStorage.setItem("ggg",JSON.stringify({cart,wish,recent,shade}))}catch{}},[cart,wish,recent,shade]);
  const toast=(m:string)=>{setMsg(m);setTimeout(()=>setMsg(""),2600)};
  const ctx:Ctx={cart,wish,recent,shade,
-  add:(id,q=1,origin)=>{setCart(c=>({...c,[id]:(c[id]||0)+q}));toast(`${byId(id).brand} added to your bag`);if(origin){const fid=Date.now();setFly({id:fid,x:origin.x,y:origin.y});setTimeout(()=>setFly(f=>f?.id===fid?null:f),850)}},
+  add:(id,q=1,origin)=>{setCart(c=>({...c,[id]:(c[id]||0)+q}));
+   if(origin&&typeof document!=="undefined"&&!reduceMotion){
+    const targets=[...document.querySelectorAll<HTMLElement>("[data-bag-target]")].filter(el=>el.offsetParent!==null||getComputedStyle(el).position==="fixed");
+    const el=targets.find(e=>e.getBoundingClientRect().width>0);
+    const r=el?.getBoundingClientRect();
+    const tx=r?r.left+r.width/2:innerWidth-48, ty=r?r.top+r.height/2:innerHeight-70;
+    const bx=innerWidth/2, by=innerHeight-(innerWidth<700?215:190);
+    const fid=Date.now()+Math.random();
+    setPack({id:fid,x:origin.x,y:origin.y,bx,by,tx,ty,img:origin.img||byId(id).img,brand:byId(id).brand});
+    setTimeout(()=>toast(`${byId(id).brand} packed into your bag`),1180);
+    setTimeout(()=>setBagPulse(Date.now()),1500);
+    setTimeout(()=>setPack(f=>f?.id===fid?null:f),1680);
+   }else{setBagPulse(Date.now());toast(`${byId(id).brand} packed into your bag`);}},
   setQty:(id,q)=>setCart(c=>{const n={...c};if(q<=0)delete n[id];else n[id]=q;return n}),
   clearCart:()=>setCart({}),
   moveWishToCart:id=>{setWish(w=>w.filter(x=>x!==id));setCart(c=>({...c,[id]:(c[id]||0)+1}));toast(`${byId(id).brand} moved to your bag`)},
@@ -69,6 +89,17 @@ export default function Store({children}:{children:React.ReactNode}){
  const count=Object.values(cart).reduce((a,b)=>a+b,0);
  const subtotal=Object.entries(cart).reduce((a,[id,q])=>a+byId(id).price*q,0);
  return <C.Provider value={ctx}>
+  <AnimatePresence>{intro&&<motion.div className="intro" role="status" aria-label="Loading Go Go Gorgeous" onClick={()=>setIntro(false)} exit={{opacity:0,y:-26}} transition={{duration:.42,ease:[.2,.8,.25,1]}}>
+   <motion.img src="/assets/original/logo.webp" alt="Go Go Gorgeous logo" initial={{scale:.72,opacity:0,rotate:-6}} animate={{scale:1,opacity:1,rotate:0}} transition={{type:"spring",stiffness:210,damping:17}}/>
+   <motion.div className="intro-brand" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.16,duration:.5}}>GO GO <i>Gorgeous</i></motion.div>
+   <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.3}}>The trust you know, now in your hands</motion.p>
+   <div className="intro-bar"><motion.i initial={{x:"-110%"}} animate={{x:"0%"}} transition={{duration:1.05,ease:"easeInOut"}}/></div>
+   <span className="intro-skip">Tap to skip</span>
+  </motion.div>}</AnimatePresence>
+  <AnimatePresence>{routeLoad&&<motion.div className="routeload" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} aria-hidden="true">
+   <motion.i initial={{x:"-100%"}} animate={{x:"0%"}} transition={{duration:.48,ease:"easeOut"}}/>
+   <span className="routeload-pill"><Loader2 size={15} className="spin"/> Loading…</span>
+  </motion.div>}</AnimatePresence>
   <header className="site"><div className="wrap">
    <nav className="nav">
     <button className="iconbtn burger" aria-label="Open menu" aria-expanded={panel==="menu"} onClick={()=>setPanel("menu")}><Menu {...IC}/></button>
@@ -78,7 +109,7 @@ export default function Store({children}:{children:React.ReactNode}){
     <button className="iconbtn" aria-label="Search" onClick={()=>setPanel("search")}><Search {...IC}/></button>
     <a className="iconbtn" aria-label="WhatsApp" href={WA} target="_blank" rel="noreferrer" style={{color:"#1faa59"}}><MessageCircle {...IC}/></a>
     <Link className="iconbtn" aria-label="Wishlist" href="/wishlist"><Heart {...IC} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<motion.span key={wish.length} className="badge" initial={{scale:.4}} animate={{scale:[.4,1.35,1]}} transition={{duration:.45}}>{wish.length}</motion.span>}</Link>
-    <button className="iconbtn" aria-label="Cart" onClick={()=>setPanel("cart")}><ShoppingBag {...IC}/>{count>0&&<motion.span key={count} className="badge" initial={{scale:.4}} animate={{scale:[.4,1.4,1]}} transition={{duration:.45}}>{count}</motion.span>}</button>
+    <button className="iconbtn bagbtn" data-bag-target aria-label="Cart" onClick={()=>setPanel("cart")}><motion.span key={"h"+bagPulse} className="bagicon" animate={bagPulse?{rotate:[0,-14,12,-7,0],scale:[1,1.28,1.12,1]}:{}} transition={{duration:.55}}><ShoppingBag {...IC}/></motion.span>{bagPulse>0&&<motion.span key={"hc"+bagPulse} className="bagcheck" initial={{scale:0,opacity:0}} animate={{scale:[0,1.25,1],opacity:[0,1,0]}} transition={{duration:.9}}><Check size={12} strokeWidth={3}/></motion.span>}{count>0&&<motion.span key={count} className="badge" initial={{scale:.4}} animate={{scale:[.4,1.4,1]}} transition={{duration:.45}}>{count}</motion.span>}</button>
    </nav>
   </div></header>
   <main>{children}</main>
@@ -99,11 +130,37 @@ export default function Store({children}:{children:React.ReactNode}){
    <Link href="/" className={pathname==="/"?"active":""} aria-current={pathname==="/"?"page":undefined}><Home size={20} strokeWidth={1.9}/>Home</Link>
    <Link href="/shop" className={pathname.startsWith("/shop")||pathname.startsWith("/product")?"active":""} aria-current={pathname.startsWith("/shop")?"page":undefined}><StoreIcon size={20} strokeWidth={1.9}/>Shop</Link>
    <Link href="/wishlist" className={pathname.startsWith("/wishlist")?"active":""} aria-current={pathname.startsWith("/wishlist")?"page":undefined}><span className="bnbag"><Heart size={20} strokeWidth={1.9} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<motion.i key={wish.length} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{wish.length}</motion.i>}</span>Wishlist</Link>
-   <button onClick={()=>setPanel("cart")} className={pathname.startsWith("/checkout")?"active":""}><span className="bnbag"><ShoppingBag size={20} strokeWidth={1.9}/>{count>0&&<motion.i key={count} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{count}</motion.i>}</span>Cart</button>
+   <button data-bag-target onClick={()=>setPanel("cart")} className={pathname.startsWith("/checkout")?"active":""}><span className="bnbag"><motion.span key={"b"+bagPulse} className="bagicon" animate={bagPulse?{rotate:[0,-16,13,-8,0],scale:[1,1.35,1.15,1]}:{}} transition={{duration:.55}}><ShoppingBag size={20} strokeWidth={1.9}/></motion.span>{bagPulse>0&&<motion.span key={"bc"+bagPulse} className="bagcheck" initial={{scale:0,opacity:0}} animate={{scale:[0,1.3,1],opacity:[0,1,0]}} transition={{duration:.9}}><Check size={11} strokeWidth={3}/></motion.span>}{count>0&&<motion.i key={count} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{count}</motion.i>}</span>Cart</button>
    <a href={WA} target="_blank" rel="noreferrer"><span className="wa"><MessageCircle size={22} strokeWidth={1.9}/></span>WhatsApp</a>
   </motion.nav>
-  <AnimatePresence>{fly&&<motion.span key={fly.id} className="flydot" initial={{x:fly.x-9,y:fly.y-9,scale:1,opacity:1}} animate={{x:innerWidth-52,y:innerHeight-92,scale:.35,opacity:.7}} exit={{opacity:0}} transition={{duration:.8,ease:[.3,.7,.3,1]}}/>}</AnimatePresence>
-  <AnimatePresence>{msg&&<motion.div className="toast" role="status" initial={{opacity:0,y:26,scale:.94}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:16,scale:.96}} transition={{type:"spring",stiffness:380,damping:28}}>{msg}</motion.div>}</AnimatePresence>
+  <AnimatePresence>{pack&&<React.Fragment key={pack.id}>
+   {/* product lifts, arcs over the bag mouth, drops inside */}
+   <motion.span className="packfly" aria-hidden="true"
+    initial={{x:pack.x-46,y:pack.y-54,scale:1,rotate:0,opacity:1}}
+    animate={{x:[pack.x-46,(pack.x+pack.bx)/2-40,pack.bx-34,pack.bx-30],y:[pack.y-54,Math.min(pack.y,pack.by)-190,pack.by-196,pack.by-104],scale:[1,.8,.62,.5],rotate:[0,-8,5,0],opacity:[1,1,1,1]}}
+    exit={{opacity:0}}
+    transition={{duration:1.02,times:[0,.45,.78,1],ease:[.3,.7,.3,1]}}>
+    <img src={pack.img} alt=""/><i className="packfly-ring"/>
+   </motion.span>
+   {/* realistic Go Go Gorgeous shopping bag: pops up, receives product, shakes packed, flies to cart */}
+   <motion.div className="packbag" aria-hidden="true"
+    initial={{x:pack.bx-78,y:pack.by+150,scale:.55,rotate:-4,opacity:0}}
+    animate={{x:[pack.bx-78,pack.bx-78,pack.bx-82,pack.bx-74,pack.bx-78,pack.tx-20],y:[pack.by+150,pack.by-88,pack.by-88,pack.by-84,pack.by-88,pack.ty-24],scale:[.55,1,1.03,.99,1,.16],rotate:[-4,0,-2.4,2,0,10],opacity:[0,1,1,0]}}
+    exit={{opacity:0}}
+    transition={{duration:1.62,times:[0,.2,.68,.76,.84,1],ease:[.25,.8,.3,1],opacity:{duration:1.62,times:[0,.1,.9,1],ease:"linear"}}}>
+    <span className="packbag-handle left"/><span className="packbag-handle right"/>
+    <span className="packbag-mouth"/>
+    <span className="packbag-body">
+     <img src="/assets/original/logo.webp" alt=""/>
+     <b>GO GO <i>Gorgeous</i></b>
+     <small>Yes! You&rsquo;re Gorgeous</small>
+    </span>
+    <motion.span className="packbag-check" initial={{scale:0,opacity:0}} animate={{scale:[0,1.35,1],opacity:[0,1,1]}} transition={{delay:1.04,duration:.34,ease:"backOut"}}><Check size={17} strokeWidth={3.2}/></motion.span>
+    <motion.span className="packbag-packed" initial={{opacity:0,y:8}} animate={{opacity:[0,0,1],y:[8,8,0]}} transition={{delay:1.02,duration:.3}}>Packed</motion.span>
+    {[0,1,2,3,4].map(i=><motion.i key={i} className="packbag-spark" style={{left:`${14+i*18}%`}} initial={{opacity:0,y:0,scale:.4}} animate={{opacity:[0,1,0],y:-34-i*5,scale:[.4,1,.5]}} transition={{delay:1.02+i*.045,duration:.5}}/>)}
+   </motion.div>
+  </React.Fragment>}</AnimatePresence>
+  <AnimatePresence>{msg&&<motion.div className="toast" role="status" initial={{opacity:0,x:"-50%",y:26,scale:.94}} animate={{opacity:1,x:"-50%",y:0,scale:1}} exit={{opacity:0,x:"-50%",y:16,scale:.96}} transition={{type:"spring",stiffness:380,damping:28}}>{msg}</motion.div>}</AnimatePresence>
   {panel&&<div className="overlay" onClick={()=>setPanel(null)}/>}
   {panel==="menu"&&<MenuDrawer close={()=>setPanel(null)} openSearch={()=>setPanel("search")} openBouquet={()=>setPanel("bouquet")} openQuiz={()=>setPanel("quiz")} wishCount={wish.length} cartCount={count} openCart={()=>setPanel("cart")}/>}
   {panel==="cart"&&<CartDrawer close={()=>setPanel(null)} subtotal={subtotal}/>}
@@ -143,13 +200,18 @@ function CartDrawer({close,subtotal}:{close:()=>void;subtotal:number}){
 function SearchModal({close}:{close:()=>void}){
  const s=useStore();const [q,setQ]=useState("");
  const res=useMemo(()=>{const t=q.trim().toLowerCase();if(!t)return PRODUCTS.slice(0,5);
-  return PRODUCTS.filter(p=>(p.brand+" "+p.name+" "+p.cat+" "+p.tags.join(" ")).toLowerCase().includes(t)).slice(0,8)},[q]);
- return <div className="modal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox searchbox" style={{padding:26}}>
-  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h2 style={{fontSize:28}}>Search</h2><button className="iconbtn" onClick={close} aria-label="Close"><X size={18} strokeWidth={1.9}/></button></div>
-  <input className="searchinput" autoFocus placeholder="Try “niacinamide”, “lipstick”, “Charlotte Tilbury”…" value={q} onChange={e=>setQ(e.target.value)} style={{marginTop:14}}/>
-  <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:14}}>{["sunscreen","niacinamide","lipstick","foundation","vitamin C","concealer"].map(t=><button key={t} className="chip" onClick={()=>setQ(t)}>{t}</button>)}</div>
-  {res.length===0?<p className="sub">No match for “{q}” — try a brand or concern, or ask us on WhatsApp.</p>
+  return PRODUCTS.filter(p=>(p.brand+" "+p.name+" "+p.cat+" "+p.tags.join(" ")).toLowerCase().includes(t)).slice(0,24)},[q]);
+ return <div className="modal searchmodal" onClick={e=>{if(e.target===e.currentTarget)close()}}><div className="modalbox searchbox">
+  <div className="searchhead">
+   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h2 style={{fontSize:28}}>Search</h2><button className="iconbtn" onClick={close} aria-label="Close search"><X size={18} strokeWidth={1.9}/></button></div>
+   <input className="searchinput" autoFocus placeholder="Try “niacinamide”, “lipstick”, “Charlotte Tilbury”…" value={q} onChange={e=>setQ(e.target.value)} style={{marginTop:14}}/>
+   <div className="badge-row" style={{marginTop:12}}>{["sunscreen","niacinamide","lipstick","foundation","vitamin C","concealer"].map(t=><button key={t} className="chip" onClick={()=>setQ(t)}>{t}</button>)}</div>
+   <p className="sub searchcount">{q.trim()?`${res.length} result${res.length===1?"":"s"} for “${q.trim()}”`:"Popular right now"}</p>
+  </div>
+  <div className="searchresults">
+  {res.length===0?<div className="searchempty"><p className="sub">No match for “{q}” — try a brand or concern, or ask us on WhatsApp.</p></div>
   :res.map(p=><button key={p.id} className="sresult" onClick={()=>{close();s.quick(p)}}><img src={p.img} alt=""/><span style={{flex:1}}><span className="brand">{p.brand}</span><br/><b>{p.name}</b></span><b style={{color:"var(--maroon)"}}>{taka(p.price)}</b></button>)}
+  </div>
  </div></div>;
 }
 
