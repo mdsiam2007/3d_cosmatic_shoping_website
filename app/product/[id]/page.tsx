@@ -52,6 +52,7 @@ export default function ProductPage({params}:{params:Promise<{id:string}>}){
        <motion.i layout style={{background:sh.hex,width:48,height:48}} animate={{scale:s.shade===i?1.14:1}} transition={{type:"spring",stiffness:320,damping:18}}/>{sh.name}</motion.button>)}
        <span className="depthswatch" style={{background:`linear-gradient(120deg,${SHADES[s.shade].hex} 55%,#a34a3e 56%)`}} title="Swatch on your depth"/></div>
      <a className="btn small" style={{background:"var(--green)",borderColor:"var(--green)",marginTop:14}} href={WA} target="_blank" rel="noreferrer"><MessageCircle size={15}/> Shade check on WhatsApp</a>
+     <Link className="btn small ghost" style={{marginTop:14,marginLeft:8}} href="/virtual-mirror">Not sure of your shade? Scan in the Virtual Mirror</Link>
     </div>
 
     <ul className="checklist pdpchecks">

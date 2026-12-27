@@ -103,6 +103,7 @@ export default function Home(){
      {SHADES.map((sh,i)=><button key={sh.name} className={"shade"+(s.shade===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}><i style={{background:sh.hex}}/>{sh.name}</button>)}
      <div style={{display:"flex",gap:10,alignItems:"center"}}>{["#b85c48","#c97b63","#a34a3e","#d99a82"].map(c=><span key={c} title="Lip swatch on your depth" style={{width:52,height:34,borderRadius:99,background:`linear-gradient(120deg,${SHADES[s.shade].hex} 55%,${c} 56%)`,border:"2px solid #fff",boxShadow:"0 6px 14px rgba(0,0,0,.15)"}}/>)}</div>
     </div>
+    <div className="vm-banner"><span><b>Try the Virtual Mirror</b><small>Scan your face, know your tone, shop your shade</small></span><Link className="btn small" href="/virtual-mirror">Open Virtual Mirror →</Link></div>
     <p className="sub">For foundation, concealer &amp; lip shades · Not sure? <a href={WA} target="_blank" rel="noreferrer" style={{color:"var(--maroon)",fontWeight:600}}>Try our live shade check on WhatsApp →</a></p>
    </div>
   </section></Reveal>

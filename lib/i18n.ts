@@ -291,6 +291,62 @@ Object.assign(BN,{
 "Download bouquet image":"বুকের ছবি ডাউনলোড করুন","Preparing image…":"ছবি তৈরি হচ্ছে…",
 "Bouquet image downloaded":"বুকের ছবি ডাউনলোড হয়েছে","Download failed — please try again":"ডাউনলোড হয়নি — আবার চেষ্টা করুন",
 "Fast delivery, nationwide":"সারাদেশে দ্রুত ডেলিভারি","৳80 Dhaka & Chattogram · ৳130 elsewhere":"ঢাকা ও চট্টগ্রামে ৳৮০ · অন্যত্র ৳১৩০",
+// virtual mirror
+"Virtual Mirror":"ভার্চুয়াল মিরর",
+"Live camera shade scan, on your device":"লাইভ ক্যামেরায় শেড স্ক্যান, আপনার ডিভাইসেই",
+"Live Virtual Mirror · Demo":"লাইভ ভার্চুয়াল মিরর · ডেমো",
+"Scan your face.":"মুখ স্ক্যান করুন।",
+"Know your true shade.":"জানুন আপনার আসল শেড।",
+"Live camera or one photo — we read your skin tone on your device and match foundation, lip and blush shades to you. Right shade, first time.":"লাইভ ক্যামেরা বা একটা ছবি — আপনার ডিভাইসেই স্কিন টোন পড়ে ফাউন্ডেশন, লিপ আর ব্লাশের শেড মিলিয়ে দেব। প্রথমবারেই সঠিক শেড।",
+"Scan":"স্ক্যান",
+"Know your tone":"টোন জানুন",
+"Right shade first time":"প্রথমবারেই সঠিক শেড",
+"Your mirror is ready":"আপনার মিরর তৈরি",
+"Good daylight, no filter — that is all we need.":"ভালো দিনের আলো, ফিল্টার ছাড়া — এটুকুই যথেষ্ট।",
+"Reading your skin tone…":"আপনার স্কিন টোন পড়ছি…",
+"Start live camera":"লাইভ ক্যামেরা চালু করুন",
+"Upload a photo":"ছবি আপলোড করুন",
+"Capture":"ছবি তুলুন",
+"Cancel":"বাতিল",
+"Analyse my skin tone":"আমার স্কিন টোন দেখুন",
+"Retake":"আবার তুলুন",
+"Scan again":"আবার স্ক্যান করুন",
+"Try another photo":"অন্য ছবি দিয়ে দেখুন",
+"Camera is not available or permission was denied — no problem, upload a photo instead.":"ক্যামেরা পাওয়া যাচ্ছে না বা অনুমতি দেওয়া হয়নি — সমস্যা নেই, ছবি আপলোড করুন।",
+"Tip: tap your cheek on the photo for a more precise reading.":"টিপস: আরও নিখুঁত ফলের জন্য ছবিতে আপনার গালে ট্যাপ করুন।",
+"Private by design: analysis happens on your device only. Your photo is never uploaded or stored.":"সম্পূর্ণ প্রাইভেট: বিশ্লেষণ হয় শুধু আপনার ডিভাইসে। আপনার ছবি কখনো আপলোড বা সেভ হয় না।",
+"How it works":"কীভাবে কাজ করে",
+"Live camera or upload — face the light, keep it natural.":"লাইভ ক্যামেরা বা আপলোড — আলোর দিকে মুখ রাখুন, স্বাভাবিক থাকুন।",
+"We read your tone":"আমরা টোন পড়ি",
+"Depth and undertone, matched to our six Shade Finder depths.":"টোন আর আন্ডারটোন, আমাদের ছয়টা শেড ফাইন্ডার টোনের সঙ্গে মিলিয়ে।",
+"Shop your match":"আপনার ম্যাচ কিনুন",
+"Foundation, lip and blush picked for your tone — prices upfront.":"আপনার টোনের জন্য বেছে রাখা ফাউন্ডেশন, লিপ আর ব্লাশ — দাম আগেই দেখা যাবে।",
+"Demo note: lighting changes readings. For a final check, our consultants verify your shade free on WhatsApp.":"ডেমো নোট: আলো বদলালে ফল বদলাতে পারে। শেষ যাচাইয়ের জন্য আমাদের কনসালট্যান্ট WhatsApp-এ ফ্রি শেড চেক করে দেবেন।",
+"Your skin tone":"আপনার স্কিন টোন",
+"Warm":"ওয়ার্ম",
+"Cool":"কুল",
+"Neutral":"নিউট্রাল",
+"undertone":"আন্ডারটোন",
+"Saved to your Shade Finder — swatches across the store now match skin like yours.":"আপনার শেড ফাইন্ডারে সেভ হয়েছে — এখন পুরো স্টোরে আপনার মতো স্কিনেই সোয়াচ দেখাবে।",
+"Try-on tint preview":"ট্রাই-অন টিন্ট প্রিভিউ",
+"Demo tint only — slide to compare":"শুধু ডেমো টিন্ট — স্লাইড করে তুলনা করুন",
+"Confirm my shade on WhatsApp — free":"WhatsApp-এ আমার শেড নিশ্চিত করুন — ফ্রি",
+"Matched to your tone":"আপনার টোনের সঙ্গে মিলিয়ে",
+"Authentic imported, sealed and batch-checked — prices shown upfront, no inbox needed.":"অরিজিনাল ইমপোর্টেড, সিল ও ব্যাচ চেক করা — দাম আগেই দেখা যাবে, ইনবক্স লাগবে না।",
+"Base matched to your depth — no grey cast, no orange mask.":"আপনার টোনের সঙ্গে মেলানো বেস — ধূসর ভাবও না, কমলা মুখোশও না।",
+"Concealer depth that brightens without looking ashy on your tone.":"আপনার টোনে ছাই-রঙা না দেখিয়ে উজ্জ্বল করে এমন কনসিলার।",
+"Warm lip shades lift golden undertones beautifully.":"ওয়ার্ম লিপ শেড সোনালি আন্ডারটোনকে সুন্দরভাবে ফুটিয়ে তোলে।",
+"Cool rose shades harmonise with pink undertones.":"কুল রোজ শেড গোলাপি আন্ডারটোনের সঙ্গে দারুণ মানায়।",
+"Balanced rose-nude shades suit neutral undertones.":"ব্যালান্সড রোজ-নিউড শেড নিউট্রাল আন্ডারটোনে মানানসই।",
+"Blush flush tuned to sit naturally on your skin depth.":"আপনার স্কিন টোনে স্বাভাবিকভাবে বসে এমন ব্লাশ।",
+"Glow base that evens tone before foundation — shade-friendly.":"ফাউন্ডেশনের আগে টোন সমান করা গ্লো বেস — শেড-বান্ধব।",
+"Keeps tone even over time, so your shade keeps matching.":"সময়ের সঙ্গে টোন সমান রাখে, তাই শেডটাও মিলতেই থাকে।",
+"Keep browsing":"আরো দেখুন",
+"This is a demo of shade matching. Your consultant confirms the exact shade before dispatch — that is the Go Go Gorgeous promise since 2014.":"এটা শেড ম্যাচিংয়ের ডেমো। পাঠানোর আগে কনসালট্যান্ট সঠিক শেড নিশ্চিত করে দেবেন — ২০১৪ থেকে এটাই Go Go Gorgeous-এর প্রতিশ্রুতি।",
+"Try the Virtual Mirror":"ভার্চুয়াল মিরর দেখুন",
+"Scan your face, know your tone, shop your shade":"মুখ স্ক্যান করুন, টোন জানুন, নিজের শেড কিনুন",
+"Open Virtual Mirror →":"ভার্চুয়াল মিরর খুলুন →",
+"Not sure of your shade? Scan in the Virtual Mirror":"শেড নিয়ে নিশ্চিত না? ভার্চুয়াল মিররে স্ক্যান করুন",
 });
 const FRAGMENTS = Object.entries(BN).filter(([k])=>k.length>=14).sort((a,b)=>b[0].length-a[0].length);
 export function translateText(input:string, lang:"en"|"bn"):string{
@@ -317,6 +373,10 @@ export function translateText(input:string, lang:"en"|"bn"):string{
          .replace(/^Add (\d+) more to complete your bouquet$/,"বুকেটা শেষ করতে আরো $1টি যোগ করুন")
          .replace(/^Add bouquet to bag ·/,"বুকে ব্যাগে যোগ করুন ·")
          .replace(/^Show (\d+) result\(s\)$/,"$1টি রেজাল্ট দেখুন").replace(/^Up to (?=৳)/,"সর্বোচ্চ ")
+         .replace(/^Picked for (Fair|Light|Medium|Tan|Deep|Rich) skin, (warm|cool|neutral) undertone$/,_m=>{const d:Record<string,string>={"Fair":"ফেয়ার","Light":"লাইট","Medium":"মিডিয়াম","Tan":"ট্যান","Deep":"ডিপ","Rich":"রিচ"};const u:Record<string,string>={"warm":"ওয়ার্ম","cool":"কুল","neutral":"নিউট্রাল"};return `${d[_m.split(" ")[2]]} স্কিন, ${u[_m.split(" ")[4]]} আন্ডারটোনের জন্য বেছে রাখা`})
+         .replace(/^Reading confidence (\d+)% · daylight gives the truest result$/,"রিডিং নিশ্চয়তা $1% · দিনের আলোতেই সবচেয়ে সঠিক ফল")
+         .replace(/^Full match ·/,"পুরো ম্যাচ ·").replace(/^Add my full match to bag ·/,"আমার পুরো ম্যাচ ব্যাগে যোগ করুন ·")
+         .replace(/^(Fair|Light|Medium|Tan|Deep|Rich) · (Warm|Cool|Neutral)$/,_m=>{const d:Record<string,string>={"Fair":"ফেয়ার","Light":"লাইট","Medium":"মিডিয়াম","Tan":"ট্যান","Deep":"ডিপ","Rich":"রিচ"};const u:Record<string,string>={"Warm":"ওয়ার্ম","Cool":"কুল","Neutral":"নিউট্রাল"};const p=_m.split(" · ");return `${d[p[0]]} · ${u[p[1]]}`})
          .replace(/^Step 0(\d) ·/,"ধাপ ০$1 ·").replace(/\bSTEP 0(\d)\b/g,"ধাপ ০$1");
   return lead+out+trail;
 }
