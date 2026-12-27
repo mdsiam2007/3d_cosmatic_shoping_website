@@ -30,23 +30,25 @@ export default function Home(){
  const [copyLive,setCopyLive]=useState(true);
  useMotionValueEvent(p,"change",v=>setCopyLive(v<0.08));
  const F=[0,.15,.3,.45,.6,.75,.9,1];
- const lipX=useTransform(p,F,isMobile?["0vw","7vw","6vw","5vw","4vw","3vw","2vw","0vw"]:["0vw","-3vw","-6vw","-10vw","-12vw","-15vw","-8vw","0vw"]);
- const lipY=useTransform(p,F,isMobile?["0vh","-12vh","-18vh","-22vh","-25vh","-28vh","-14vh","0vh"]:["0vh","14vh","11vh","9vh","7vh","5vh","2vh","0vh"]);
- const lipScale=useTransform(p,F,isMobile?[.34,.7,1.05,1.28,1.52,1.75,.8,.34]:[.38,.72,1.02,1.22,1.45,1.68,.85,.38]);
- const lipRotate=useTransform(p,F,[-8,-4,-2,-2,-3,-3,-5,-8]);
- const lipOpacity=useTransform(p,[0,.94,1],[1,1,0]);
- const closedOpacity=useTransform(p,[0,.16,.25,.88,.97],[1,1,0,0,1]);
- const layersOpacity=useTransform(p,[0,.16,.25,.88,.97],[0,0,1,1,0]);
- const capY=useTransform(p,F,["0%","-4%","-28%","-58%","-92%","-118%","-40%","0%"]);
- const capX=useTransform(p,F,["0%","0%","0%","6%","70%","120%","20%","0%"]);
- const capRotate=useTransform(p,F,[0,0,1,6,22,30,8,0]);
- const capScale=useTransform(p,F,[1,1,1,.96,.82,.68,.85,1]);
- const capOpacity=useTransform(p,F,[1,1,1,1,1,.8,1,1]);
- const copyOpacity=useTransform(p,[0,.18,.32],[1,.4,0]);
- const copyY=useTransform(p,[0,.4],[0,-34]);
- const archOpacity=useTransform(p,[0,.3,.48,.62,.85,1],[1,.85,.35,0,.3,.92]);
- const archScale=useTransform(p,[0,.6],[1,.94]);
- const badgeOpacity=useTransform(p,[0,.12,.22],[1,.4,0]);
+ /* One lipstick: start/end exactly over the lipstick in the model's hand (same axis, no tilt);
+    arch crossfades hand-with-lipstick -> empty hand as it departs, reverse on return. */
+ const lipX=useTransform(p,F,isMobile?["0vw","4vw","6vw","8vw","9vw","9.5vw","5vw","0vw"]:["0vw","-4vw","-8vw","-12vw","-16vw","-20vw","-10vw","0vw"]);
+ const lipY=useTransform(p,F,isMobile?["0vh","-5vh","-8vh","-11vh","-13vh","-15vh","-7vh","0vh"]:["0vh","2vh","0vh","-1vh","-2vh","-2vh","-1vh","0vh"]);
+ const lipScale=useTransform(p,F,isMobile?[.34,.68,1,1.22,1.42,1.55,.8,.34]:[.36,.7,1,1.2,1.4,1.55,.85,.36]);
+ const lipRotate=useTransform(p,F,[0,-2,-2,-3,-3,-3,-2,0]);
+ const closedOpacity=useTransform(p,[0,.2,.28,.86,.94,1],[1,1,0,0,1,1]);
+ const layersOpacity=useTransform(p,[0,.2,.28,.86,.94,1],[0,0,1,1,0,0]);
+ const capY=useTransform(p,[0,.25,.3,.45,.6,.75,.86,1],["0%","0%","-10%","-34%","-68%","-92%","0%","0%"]);
+ const capX=useTransform(p,[0,.3,.45,.6,.75,.86,1],["0%","0%","4%","55%","105%","0%","0%"]);
+ const capRotate=useTransform(p,[0,.3,.45,.6,.75,.86,1],[0,0,5,20,28,0,0]);
+ const capScale=useTransform(p,F,[1,1,1,.97,.85,.72,.9,1]);
+ const capOpacity=useTransform(p,F,[1,1,1,1,1,.85,1,1]);
+ const handOpacity=useTransform(p,[0,.1,.2,.88,.97,1],[1,.8,0,0,.85,1]);
+ const copyOpacity=useTransform(p,[0,.18,.32,.86,1],isMobile?[1,.4,0,0,1]:[1,.4,0,0,0]);
+ const copyY=useTransform(p,[0,.4,.86,1],[0,-34,-34,0]);
+ const archOpacity=useTransform(p,[0,.3,.48,.62,.85,1],[1,.9,.45,.28,.55,1]);
+ const archScale=useTransform(p,[0,.6,.9,1],[1,.96,1,1]);
+ const badgeOpacity=useTransform(p,[0,.12,.22,.9,1],[1,.4,0,0,1]);
  const trustOpacity=useTransform(p,[0,.56,.72,1],[0,0,1,1]);
  const trustY=useTransform(p,[0,.56,.72,1],[90,90,0,0]);
  const ringOpacity=useTransform(p,[0,.35,.5,.62,.75,.9,1],[0,0,.6,1,1,.45,.2]);
@@ -60,6 +62,22 @@ export default function Home(){
  const picks=["ct-lipstick","elf-halo-filter","rare-highlighter","medicube-night-mask","huda-lip-stain"].map(byId);
  const best=PRODUCTS.filter(p=>p.badge).slice(0,8);
  const reels=[{t:"Mim Mahmud — founder",img:"/assets/original/mim-mahmud.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Wedding dala & basket",img:"/assets/original/wedding-basket.webp",p:byId("rare-highlighter")},{t:"Makeup bouquet",img:"/assets/original/makeup-bouquet.webp",p:byId("elf-lip-oil")}];
+ const trustContent=<>
+
+  {/* TRUST — two separate sections below hero image, before marquee (Md correction 2026-12-27) */}
+  <motion.section className="trust-services" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">
+   <span className="trust-item"><ShieldCheck size={21}/><span><b>100% Authentic</b><small>Imported &amp; verified · sealed</small></span></span>
+   <span className="trust-item"><Truck size={21}/><span><b>Fast Delivery</b><small>Inside &amp; outside Dhaka · ৳80 / ৳130</small></span></span>
+   <span className="trust-item"><Headset size={21}/><span><b>Expert Advice</b><small>Free skin consultation &amp; shade check</small></span></span>
+   <span className="trust-item"><StoreIcon size={21}/><span><b>Easy Outlet Pickup</b><small>Order online, pick up in store</small></span></span>
+  </motion.section>
+  <motion.section className="trust-statsbar" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,delay:.08,ease:[.2,.8,.25,1]}} aria-label="Go Go Gorgeous in numbers">
+   <span className="trust-stat"><b><CountUp to={4}/></b><small>outlets</small></span>
+   <span className="trust-stat"><b><CountUp to={100} suffix="%"/></b><small>authentic</small></span>
+   <span className="trust-stat"><b><CountUp to={2014}/></b><small>trusted since</small></span>
+   <span className="trust-stat"><b>COD</b><small>cash on delivery</small></span>
+  </motion.section>
+   </>;
  return <div className="wrap">
   {/* HERO — Concept A Cap Reveal, storyboard frame-by-frame (Md approved 2026-12-27) */}
   <div className={"cr-wrap"+(reduce?" cr-static":"")} ref={crRef}><div className="cr-sticky">
@@ -85,9 +103,10 @@ export default function Home(){
      <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
     </motion.div>
    </motion.div>
-   <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} style={{x:par.x*-9,y:par.y*-7}}>
+   <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} >
     <motion.div className="hero2-arch" style={{opacity:archOpacity,scale:archScale}}>
-     <img src="/assets/ai/hero-consultant.webp" alt="Beauty consultant with a luxury lipstick at Go Go Gorgeous"/>
+     <img src="/assets/ai/hero-consultant-empty.webp" alt="Beauty consultant at Go Go Gorgeous"/>
+     <motion.img className="cr-arch-hand" src="/assets/ai/hero-consultant.webp" alt="" aria-hidden="true" style={{opacity:handOpacity}}/>
      <div className="hero2-nameplate"><b>Your beauty, guided with care</b><span>Authentic imported beauty · trusted since 2014</span></div>
     </motion.div>
     <motion.div className="hero2-badge" style={{opacity:badgeOpacity}}><ShieldCheck size={22}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></motion.div>
@@ -103,7 +122,7 @@ export default function Home(){
    <Pearl p={p} left="66%" top="66%" size={20} dx={70} dy={58}/>
    <Pearl p={p} left="57%" top="78%" size={30} dx={-40} dy={72}/>
    <Pearl p={p} left="76%" top="52%" size={18} dx={92} dy={-20}/>
-   <motion.div className="cr-lip" style={{x:lipX,y:lipY,scale:lipScale,rotate:lipRotate,opacity:lipOpacity}} aria-hidden="true">
+   <motion.div className="cr-lip" style={{x:lipX,y:lipY,scale:lipScale,rotate:lipRotate}} aria-hidden="true">
     <motion.div className="cr-lip-layers" style={{opacity:layersOpacity}}>
      <img className="cr-lip-open" src="/assets/hero-anim/lip-open.webp" alt=""/>
      <motion.span className="cr-shine" style={{opacity:shineOpacity,x:shineX}}/>
@@ -113,22 +132,9 @@ export default function Home(){
    </motion.div>
   </section>
   <motion.div className="cr-next" style={{opacity:nextOpacity,y:nextY}} aria-hidden="true"><span>Brands we carry</span><b>Dior · Charlotte Tilbury · Rare Beauty · COSRX · CeraVe</b></motion.div>
-  <motion.div className="cr-trust" style={{opacity:trustOpacity,y:trustY}}>
-  {/* TRUST — two separate sections below hero image, before marquee (Md correction 2026-12-27) */}
-  <motion.section className="trust-services" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,ease:[.2,.8,.25,1]}} aria-label="Why shop with Go Go Gorgeous">
-   <span className="trust-item"><ShieldCheck size={21}/><span><b>100% Authentic</b><small>Imported &amp; verified · sealed</small></span></span>
-   <span className="trust-item"><Truck size={21}/><span><b>Fast Delivery</b><small>Inside &amp; outside Dhaka · ৳80 / ৳130</small></span></span>
-   <span className="trust-item"><Headset size={21}/><span><b>Expert Advice</b><small>Free skin consultation &amp; shade check</small></span></span>
-   <span className="trust-item"><StoreIcon size={21}/><span><b>Easy Outlet Pickup</b><small>Order online, pick up in store</small></span></span>
-  </motion.section>
-  <motion.section className="trust-statsbar" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-30px"}} transition={{duration:.6,delay:.08,ease:[.2,.8,.25,1]}} aria-label="Go Go Gorgeous in numbers">
-   <span className="trust-stat"><b><CountUp to={4}/></b><small>outlets</small></span>
-   <span className="trust-stat"><b><CountUp to={100} suffix="%"/></b><small>authentic</small></span>
-   <span className="trust-stat"><b><CountUp to={2014}/></b><small>trusted since</small></span>
-   <span className="trust-stat"><b>COD</b><small>cash on delivery</small></span>
-  </motion.section>
-  </motion.div>
+  <motion.div className="cr-trust" style={{opacity:trustOpacity,y:trustY}}>{trustContent}</motion.div>
   </div></div>
+  <div className="cr-trust-mobile" aria-hidden="true">{trustContent}</div>
   <div className="marquee" aria-label="Brands we carry">
    <p className="marquee-label"><Sparkles size={18}/> Brands we carry <Sparkles size={18}/></p>
    <div className="marquee-viewport"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i} className={"brandmark "+(BRAND_STYLE[b]||"bm-serif")} aria-hidden={i>=BRANDS.length}>{b}<i/></span>)}</div></div>

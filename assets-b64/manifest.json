@@ -51,10 +51,15 @@
     "chunk-048.txt",
     "chunk-049.txt",
     "chunk-050.txt",
-    "chunk-051.txt"
+    "chunk-051.txt",
+    "chunk-052.txt",
+    "chunk-053.txt",
+    "chunk-054.txt",
+    "chunk-055.txt"
   ],
   "files": [
     "assets/ai/chat-consultant.webp",
+    "assets/ai/hero-consultant-empty.webp",
     "assets/ai/hero-consultant.webp",
     "assets/bouquet/cutouts/arencia-vitc.webp",
     "assets/bouquet/cutouts/ct-blush-wand.webp",
