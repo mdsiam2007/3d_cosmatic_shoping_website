@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {PRODUCTS,byId,taka,CONCERNS,SHADES,OUTLETS,INGREDIENTS,BRANDS} from "@/lib/products";
-import {motion,AnimatePresence,useReducedMotion,useScroll,useTransform,useSpring,useMotionValue,type MotionValue} from "framer-motion";
+import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
 import {ShieldCheck,Truck,Headset,Play,X,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin,ScanFace,Sparkles,Sun,Heart} from "lucide-react";
 
@@ -9,41 +9,8 @@ const WA="https://wa.me/8801716400425";
 /* Brand wordmark styles for marquee — typographic, brand-flavoured, no fake logo files */
 const BRAND_STYLE:Record<string,string>={"Charlotte Tilbury":"bm-serif","Huda Beauty":"bm-caps","Rare Beauty":"bm-italic","Dior":"bm-luxe","e.l.f.":"bm-sans","NYX":"bm-black","Sheglam":"bm-italic","Maybelline":"bm-caps","CeraVe":"bm-sans","COSRX":"bm-black","The Ordinary":"bm-mono","Anua":"bm-italic","Medicube":"bm-sans","Beauty of Joseon":"bm-serif","Fenty Beauty":"bm-caps","Bobbi Brown":"bm-serif","NARS":"bm-luxe","YSL":"bm-luxe","Kiko Milano":"bm-italic","Haus Labs":"bm-black"};
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
-function useWordFade(p:MotionValue<number>,i:number){const opacity=useTransform(p,[.06+i*.045,.34+i*.045],[1,.18]);const y=useTransform(p,[.06+i*.045,.34+i*.045],[0,-30-i*5]);return{opacity,y}}
-function usePearl(p:MotionValue<number>,dist:number,drift:number){const y=useTransform(p,[0,1],[0,-dist]);const x=useTransform(p,[0,1],[0,drift]);const opacity=useTransform(p,[0,.75,1],[1,.9,0]);return{x,y,opacity}}
 export default function Home(){
  const s=useStore();const reduce=useReducedMotion();
- const heroRef=useRef<HTMLElement>(null);
- const {scrollYProgress:heroRaw}=useScroll({target:heroRef,offset:["start start","end start"]});
- const heroSpring=useSpring(heroRaw,{stiffness:90,damping:26,mass:.4});
- const heroStill=useMotionValue(.58);
- const hp=reduce?heroStill:heroSpring;
- const [isMobile,setIsMobile]=useState(false);
- useEffect(()=>{const mq=matchMedia("(max-width:680px)");const f=()=>setIsMobile(mq.matches);f();mq.addEventListener("change",f);return()=>mq.removeEventListener("change",f)},[]);
- useEffect(()=>{const el=heroRef.current;if(!el)return;const io=new IntersectionObserver(es=>es.forEach(e=>el.classList.toggle("hero-live",e.isIntersecting)),{rootMargin:"60px"});io.observe(el);return()=>io.disconnect()},[]);
- const capX=useTransform(hp,[0,.16,.48,1],[0,0,isMobile?46:66,isMobile?56:82]);
- const capY=useTransform(hp,[0,.16,.48,1],[0,0,isMobile?-66:-92,isMobile?-52:-72]);
- const capRotate=useTransform(hp,[0,.16,.48,1],[0,0,15,20]);
- const bulletY=useTransform(hp,[.16,.5],[30,0]);
- const shineX=useTransform(hp,[.3,.64],[-90,120]);
- const shineOpacity=useTransform(hp,[.28,.4,.56,.68],[0,.9,.9,0]);
- const ringScale=useTransform(hp,[.12,.55,1],[.8,1.1,1.22]);
- const ringOpacity=useTransform(hp,[.08,.42,1],[.3,.95,.25]);
- const ringRotate=useTransform(hp,[0,1],[0,55]);
- const stageX=useTransform(hp,[.6,1],[0,isMobile?-26:-72]);
- const stageY=useTransform(hp,[.6,1],[0,isMobile?118:168]);
- const stageScale=useTransform(hp,[.6,1],[1,.7]);
- const stageRotate=useTransform(hp,[.6,1],[0,-5]);
- const stageOpacity=useTransform(hp,[.84,1],[1,0]);
- const archScale=useTransform(hp,[0,1],[1,.962]);
- const archY=useTransform(hp,[0,1],[0,30]);
- const glowOpacity=useTransform(hp,[0,.75],[0,1]);
- const copyOpacity=useTransform(hp,[0,.45],[1,.28]);
- const copyY=useTransform(hp,[0,.45],[0,-28]);
- const wf0=useWordFade(hp,0),wf1=useWordFade(hp,1),wf2=useWordFade(hp,2),wf3=useWordFade(hp,3),wf4=useWordFade(hp,4);
- const wordFades=[wf0,wf1,wf2,wf3,wf4];
- const pearl1=usePearl(hp,190,-26),pearl2=usePearl(hp,300,34),pearl3=usePearl(hp,140,-44),pearl4=usePearl(hp,250,20),pearl5=usePearl(hp,360,-16);
- const pearls=[pearl1,pearl2,pearl3,pearl4,pearl5];
  useEffect(()=>{const el=document.querySelector(".marquee");if(!el)return;const io=new IntersectionObserver(es=>es.forEach(e=>el.classList.toggle("mq-live",e.isIntersecting)),{rootMargin:"80px"});io.observe(el);const vis=()=>document.documentElement.classList.toggle("mq-hidden",document.hidden);document.addEventListener("visibilitychange",vis);return()=>{io.disconnect();document.removeEventListener("visibilitychange",vis)}},[]);const [par,setPar]=useState({x:0,y:0});const [reel,setReel]=useState<any>(null);
  const words=["The","trust","you","know,"];
  const recent=(s.recent.length?s.recent:["medicube-night-mask","elf-halo-filter","dr-althea-345"]).slice(0,3).map(byId);
@@ -52,13 +19,12 @@ export default function Home(){
  const reels=[{t:"Mim Mahmud — founder",img:"/assets/original/mim-mahmud.webp",p:byId("elf-halo-filter")},{t:"Lip look in 60s",img:"/assets/gg/ct-lipstick.webp",p:byId("ct-lipstick")},{t:"Wedding dala & basket",img:"/assets/original/wedding-basket.webp",p:byId("rare-highlighter")},{t:"Makeup bouquet",img:"/assets/original/makeup-bouquet.webp",p:byId("elf-lip-oil")}];
  return <div className="wrap">
   {/* HERO — redesigned 2026-12-27: founder trust + problem first, original photos only */}
-  <section ref={heroRef} className="hero2 hero-live" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
+  <section className="hero2" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
    <div className="hero2-copy">
     <motion.div className="hero2-pill" initial={{opacity:0,y:-14}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
      <img src="/assets/original/logo.webp" alt="Go Go Gorgeous logo"/><span>Since 2014 · 4 outlets · Dhaka | Chattogram</span>
     </motion.div>
-    <h1 className="herowords hero2-title">{words.map((w,i)=><motion.span key={w} className="hero-word" style={wordFades[i]}><motion.span custom={i} variants={wordV} initial="hidden" animate="show">{w}&nbsp;</motion.span></motion.span>)}<motion.span className="hero-word" style={wordFades[4]}><motion.em custom={4} variants={wordV} initial="hidden" animate="show">now in your hands.</motion.em></motion.span></h1>
-    <motion.div className="hero2-fade" style={{opacity:copyOpacity,y:copyY}}>
+    <h1 className="herowords hero2-title">{words.map((w,i)=><motion.span key={w} custom={i} variants={wordV} initial="hidden" animate="show">{w}&nbsp;</motion.span>)}<motion.em custom={4} variants={wordV} initial="hidden" animate="show">now in your hands.</motion.em></h1>
     <motion.p className="lead" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.62,duration:.65}}>Mim Mahmud built Go Go Gorgeous on one promise — 100% authentic imported beauty, with honest advice. Tell us your concern, we match your solution. Prices upfront, no inbox needed.</motion.p>
     <motion.div className="hero2-concerns" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.72,duration:.55}} aria-label="Start from your concern">
      <span>What&rsquo;s your concern?</span>
@@ -74,23 +40,12 @@ export default function Home(){
      <a className="btn" href="#concerns">Find my solution <ArrowRight size={16}/></a>
      <Link className="btn ghost" href="/shop">Shop bestsellers</Link>
     </motion.div>
-    </motion.div>
    </div>
    <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} style={{x:par.x*-9,y:par.y*-7}}>
-    <motion.div className="hero-glow" style={{opacity:glowOpacity}} aria-hidden="true"/>
-    <motion.div className="hero2-arch" style={{scale:archScale,y:archY}}>
+    <div className="hero2-arch">
      <img src="/assets/ai/hero-consultant.webp" alt="Beauty consultant with a luxury lipstick at Go Go Gorgeous"/>
      <div className="hero2-nameplate"><b>Your beauty, guided with care</b><span>Authentic imported beauty · trusted since 2014</span></div>
-    </motion.div>
-    {pearls.map((st,i)=><motion.span key={i} className={"hero-pearl pearl-"+(i+1)} style={st} aria-hidden="true"><i/></motion.span>)}
-    <motion.div className="hero-lipstage" style={{x:stageX,y:stageY,scale:stageScale,rotate:stageRotate,opacity:stageOpacity}} aria-hidden="true">
-     <motion.span className="hero-ring" style={{scale:ringScale,opacity:ringOpacity,rotate:ringRotate}}/>
-     <span className="hero-lipshadow"/>
-     <motion.img className="hero-lip hero-lip-bullet" src="/assets/hero/lipstick-bullet.webp" alt="" style={{y:bulletY}}/>
-     <img className="hero-lip" src="/assets/hero/lipstick-base.webp" alt=""/>
-     <motion.img className="hero-lip hero-lip-cap" src="/assets/hero/lipstick-cap.webp" alt="" style={{x:capX,y:capY,rotate:capRotate}}/>
-     <motion.span className="hero-shine" style={{x:shineX,opacity:shineOpacity}}/>
-    </motion.div>
+    </div>
     <div className="hero2-badge"><ShieldCheck size={17}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></div>
     <motion.div className="hero2-badge hero2-badge-outlets" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.75,duration:.6,ease:[.2,.8,.25,1]}}><MapPin size={17}/><span><b>4 outlets</b><small>Dhaka &amp; Chattogram</small></span></motion.div>
     <motion.div className="hero2-badge hero2-badge-shade" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{delay:.92,duration:.6,ease:[.2,.8,.25,1]}}><MessageCircle size={17}/><span><b>Shade checked by consultant</b><small>Free on WhatsApp</small></span></motion.div>
@@ -373,5 +328,5 @@ function RoutineBuilder(){
    <a href={WA} target="_blank" rel="noreferrer" style={{color:"#f3d3dc",fontSize:13.5}}>Check this routine with a consultant →</a></div>
  </div>;
 }
-import {useState,useEffect,useRef} from "react";
+import {useState,useEffect} from "react";
 function useStateSafe(){return useState<string[]>(["dr-althea-345","ordinary-niacinamide","elf-halo-filter"])}
