@@ -107,7 +107,7 @@ export default function VirtualMirror(){
  function runAnalysis(){
   if(!imgSrc)return;setMode("scanning");
   const img=new Image();
-  img.onload=()=>{const out=analyze(img,tap);setTimeout(()=>{setRes(out);s.setShade(out.depth);setMode("result")},1900)};
+  img.onload=()=>{const out=analyze(img,tap);setTimeout(()=>{setRes(out);s.setShade(out.depth);try{localStorage.setItem("ggg-vm-result",JSON.stringify({depth:out.depth,undertone:out.undertone}));localStorage.setItem("ggg-shade-undertone",out.undertone)}catch{}setMode("result")},1900)};
   img.src=imgSrc;
  }
  function reset(){stopCam();setImgSrc("");setRes(null);setTap(null);setMode("idle")}
