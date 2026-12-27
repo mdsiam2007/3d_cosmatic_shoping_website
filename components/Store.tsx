@@ -54,7 +54,7 @@ export default function Store({children}:{children:React.ReactNode}){
  const [pack,setPack]=useState<{id:number;x:number;y:number;bx:number;by:number;tx:number;ty:number;img:string;brand:string}|null>(null);
  const reduceMotion=useReducedMotion();
  const [bagPulse,setBagPulse]=useState(0);
- const [intro,setIntro]=useState(false);
+ const [intro,setIntro]=useState(true);
  const [lang,setLang]=useState<"en"|"bn">("en");
  const [langOpen,setLangOpen]=useState(false);
  useEffect(()=>{try{const l=localStorage.getItem("ggg-lang");if(l==="bn")setLang("bn")}catch{}},[]);
@@ -84,7 +84,16 @@ export default function Store({children}:{children:React.ReactNode}){
  const [routineId,setRoutineId]=useState("acne");
  const [msg,setMsg]=useState("");
  useEffect(()=>{try{const d=JSON.parse(localStorage.getItem("ggg")||"{}");if(d.cart)setCart(d.cart);if(d.wish)setWish(d.wish);if(d.recent)setRecent(d.recent);if(typeof d.shade==="number")setShadeState(d.shade)}catch{}},[]);
- useEffect(()=>{try{if(!sessionStorage.getItem("ggg-intro")){setIntro(true);sessionStorage.setItem("ggg-intro","1");const t=setTimeout(()=>setIntro(false),1900);return()=>clearTimeout(t)}}catch{}},[]);
+ /* Intro/spinner on EVERY full load (incl. desktop hard reload — Md 2026-12-27):
+    SSR-rendered so it covers first paint, stays a minimum ~850ms, and on the
+    homepage waits until the hero model image is ready (2.4s fallback). */
+ useEffect(()=>{const t0=performance.now();let heroReady=pathname!=="/"||(window as any).__gggHeroReady===true;let timer:ReturnType<typeof setTimeout>|undefined;
+  const maybe=()=>{if(!heroReady)return;const wait=Math.max(0,850-(performance.now()-t0));timer=setTimeout(()=>setIntro(false),wait)};
+  const onReady=()=>{heroReady=true;maybe()};
+  addEventListener("ggg-hero-ready",onReady);
+  const fallback=setTimeout(()=>{heroReady=true;maybe()},2400);
+  maybe();
+  return()=>{removeEventListener("ggg-hero-ready",onReady);clearTimeout(fallback);if(timer)clearTimeout(timer)}},[]);
  useEffect(()=>{document.body.dataset.page=pathname.startsWith("/product")?"product":"site"},[pathname]);
  useEffect(()=>{if(firstPath.current){firstPath.current=false;return}setRouteLoad(true);const t=setTimeout(()=>setRouteLoad(false),520);return()=>clearTimeout(t)},[pathname]);
  useEffect(()=>{try{localStorage.setItem("ggg",JSON.stringify({cart,wish,recent,shade}))}catch{}},[cart,wish,recent,shade]);
@@ -125,6 +134,7 @@ export default function Store({children}:{children:React.ReactNode}){
    <motion.img src="/assets/original/logo.webp" alt="Go Go Gorgeous logo" initial={{scale:.72,opacity:0,rotate:-6}} animate={{scale:1,opacity:1,rotate:0}} transition={{type:"spring",stiffness:210,damping:17}}/>
    <motion.div className="intro-brand" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.16,duration:.5}}>GO GO <i>Gorgeous</i></motion.div>
    <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.3}}>The trust you know, now in your hands</motion.p>
+   <span className="intro-spinner" aria-hidden="true"><Loader2 size={26} strokeWidth={2.2} className="spin"/></span>
    <div className="intro-bar"><motion.i initial={{x:"-110%"}} animate={{x:"0%"}} transition={{duration:1.05,ease:"easeInOut"}}/></div>
    <span className="intro-skip">Tap to skip</span>
   </motion.div>}</AnimatePresence>

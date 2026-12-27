@@ -2006,3 +2006,10 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
  .cr-lip{width:72px;left:31.3%;top:56.8%}
 }
 @media(max-width:400px){.cr-lip{width:68px;left:31.3%}}
+
+/* Loading order + spinner (Md 2026-12-27): intro spinner visible on every
+   full load incl. desktop hard reload; lipstick/animation layers hidden
+   until the model image loads, then fade in. */
+.intro-spinner{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.75);color:var(--maroon);box-shadow:0 14px 34px rgba(109,16,40,.18)}
+.cr-wrap .cr-lip,.cr-wrap .cr-pearl,.cr-wrap .cr-ring{transition:opacity .5s ease}
+.cr-wrap.model-loading .cr-lip,.cr-wrap.model-loading .cr-pearl,.cr-wrap.model-loading .cr-ring{opacity:0!important}

@@ -28,6 +28,12 @@ export default function Home(){
  const [isMobile,setIsMobile]=useState(false);
  useEffect(()=>{const f=()=>setIsMobile(innerWidth<=680);f();addEventListener("resize",f);return()=>removeEventListener("resize",f)},[]);
  const [copyLive,setCopyLive]=useState(true);
+ /* Model-first loading (Md 2026-12-27): lipstick/animation layers stay hidden
+    until the model/arch image has loaded, then fade in — no lipstick sitting
+    in an empty position on hard reload. */
+ const [modelReady,setModelReady]=useState(false);
+ useEffect(()=>{const img=document.querySelector<HTMLImageElement>(".hero2-arch img");if(img?.complete&&img.naturalWidth>0)setModelReady(true)},[]);
+ useEffect(()=>{if(!modelReady)return;(window as any).__gggHeroReady=true;dispatchEvent(new Event("ggg-hero-ready"))},[modelReady]);
  useMotionValueEvent(p,"change",v=>setCopyLive(v<0.08));
  const F=[0,.15,.3,.45,.6,.75,.9,1];
  /* One long lipstick, model empty hand always: start/end held in her empty hand,
@@ -78,8 +84,9 @@ export default function Home(){
   </motion.section>
    </>;
  return <div className="wrap">
+  <link rel="preload" as="image" href="/assets/ai/hero-consultant-empty.webp" fetchPriority="high"/>
   {/* HERO — Concept A Cap Reveal, storyboard frame-by-frame (Md approved 2026-12-27) */}
-  <div className={"cr-wrap"+(reduce?" cr-static":"")} ref={crRef}><div className="cr-sticky">
+  <div className={"cr-wrap"+(reduce?" cr-static":"")+(modelReady?" model-ready":" model-loading")} ref={crRef}><div className="cr-sticky">
   <section className="hero2" onMouseMove={e=>{if(reduce||innerWidth<900)return;const r=e.currentTarget.getBoundingClientRect();setPar({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5})}} onMouseLeave={()=>setPar({x:0,y:0})}>
    <motion.div className="hero2-copy" style={{opacity:copyOpacity,y:copyY,pointerEvents:copyLive?"auto":"none"}}>
     <motion.div className="hero2-pill" initial={{opacity:0,y:-14}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
@@ -104,7 +111,7 @@ export default function Home(){
    </motion.div>
    <motion.div className="hero2-visual" initial={{opacity:0,scale:.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.18,ease:[.2,.8,.25,1]}} >
     <motion.div className="hero2-arch" style={{opacity:archOpacity,scale:archScale}}>
-     <img src="/assets/ai/hero-consultant-empty.webp" alt="Beauty consultant at Go Go Gorgeous"/>
+     <img src="/assets/ai/hero-consultant-empty.webp" alt="Beauty consultant at Go Go Gorgeous" fetchPriority="high" loading="eager" decoding="async" onLoad={()=>setModelReady(true)} onError={()=>setModelReady(true)}/>
      <div className="hero2-nameplate"><b>Your beauty, guided with care</b><span>Authentic imported beauty · trusted since 2014</span></div>
     </motion.div>
     <motion.div className="hero2-badge" style={{opacity:badgeOpacity}}><ShieldCheck size={22}/><span><b>100% Authentic</b><small>Sealed · batch-checked</small></span></motion.div>
@@ -122,11 +129,11 @@ export default function Home(){
    <Pearl p={p} left="76%" top="52%" size={18} dx={92} dy={-20}/>
    <motion.div className="cr-lip" style={{x:lipX,y:lipY,scale:lipScale,rotate:lipRotate}} aria-hidden="true">
     <motion.div className="cr-lip-layers" style={{opacity:layersOpacity}}>
-     <img className="cr-lip-open" src="/assets/hero-anim/lip-open.webp" alt=""/>
+     <img className="cr-lip-open" src="/assets/hero-anim/lip-open.webp" alt="" fetchPriority="low"/>
      <motion.span className="cr-shine" style={{opacity:shineOpacity,x:shineX}}/>
-     <motion.img className="cr-lip-cap" src="/assets/hero-anim/lip-cap.webp" alt="" style={{x:capX,y:capY,rotate:capRotate,scale:capScale,opacity:capOpacity}}/>
+     <motion.img className="cr-lip-cap" src="/assets/hero-anim/lip-cap.webp" alt="" fetchPriority="low" style={{x:capX,y:capY,rotate:capRotate,scale:capScale,opacity:capOpacity}}/>
     </motion.div>
-    <motion.img className="cr-lip-closed" src="/assets/hero-anim/lip-closed.webp" alt="" style={{opacity:closedOpacity}}/>
+    <motion.img className="cr-lip-closed" src="/assets/hero-anim/lip-closed.webp" alt="" fetchPriority="low" style={{opacity:closedOpacity}}/>
    </motion.div>
   </section>
   <motion.div className="cr-next" style={{opacity:nextOpacity,y:nextY}} aria-hidden="true"><span>Brands we carry</span><b>Dior · Charlotte Tilbury · Rare Beauty · COSRX · CeraVe</b></motion.div>
