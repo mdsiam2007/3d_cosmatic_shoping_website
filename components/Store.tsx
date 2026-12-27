@@ -5,6 +5,7 @@ import {usePathname,useRouter} from "next/navigation";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 import {PRODUCTS,byId,taka,CONCERNS,OUTLETS,type Product} from "@/lib/products";
 import {translateText} from "@/lib/i18n";
+import Chatbot from "./Chatbot";
 import {Search,MessageCircle,Heart,ShoppingBag,X,Home,Store as StoreIcon,Check,ArrowLeftRight,Plus,Minus,Trash2,PackageOpen,Menu,ChevronRight,MapPin,Sparkles,Gift,LayoutGrid,Tag,Loader2,Languages,Phone,ChevronDown,ShieldCheck,Truck,BadgeCheck,Banknote,ScanFace} from "lucide-react";
 const IC={size:19,strokeWidth:1.9} as const;
 
@@ -84,6 +85,7 @@ export default function Store({children}:{children:React.ReactNode}){
  const [msg,setMsg]=useState("");
  useEffect(()=>{try{const d=JSON.parse(localStorage.getItem("ggg")||"{}");if(d.cart)setCart(d.cart);if(d.wish)setWish(d.wish);if(d.recent)setRecent(d.recent);if(typeof d.shade==="number")setShadeState(d.shade)}catch{}},[]);
  useEffect(()=>{try{if(!sessionStorage.getItem("ggg-intro")){setIntro(true);sessionStorage.setItem("ggg-intro","1");const t=setTimeout(()=>setIntro(false),1900);return()=>clearTimeout(t)}}catch{}},[]);
+ useEffect(()=>{document.body.dataset.page=pathname.startsWith("/product")?"product":"site"},[pathname]);
  useEffect(()=>{if(firstPath.current){firstPath.current=false;return}setRouteLoad(true);const t=setTimeout(()=>setRouteLoad(false),520);return()=>clearTimeout(t)},[pathname]);
  useEffect(()=>{try{localStorage.setItem("ggg",JSON.stringify({cart,wish,recent,shade}))}catch{}},[cart,wish,recent,shade]);
  const toast=(m:string)=>{setMsg(m);setTimeout(()=>setMsg(""),2600)};
@@ -191,13 +193,13 @@ export default function Store({children}:{children:React.ReactNode}){
    </div>
    <div className="copy"><span>© {new Date().getFullYear()} Go Go Gorgeous. All rights reserved.</span><span>100% Authentic · Sealed &amp; Verified · Made with care in Bangladesh</span></div>
   </div></footer>
-  <motion.nav className="bottomnav" aria-label="Mobile navigation" initial={{y:80,opacity:0}} animate={{y:0,opacity:1}} transition={{type:"spring",stiffness:260,damping:26,delay:.15}}>
+  {!pathname.startsWith("/product")&&<motion.nav className="bottomnav" aria-label="Mobile navigation" initial={{y:80,opacity:0}} animate={{y:0,opacity:1}} transition={{type:"spring",stiffness:260,damping:26,delay:.15}}>
    <Link href="/" className={pathname==="/"?"active":""} aria-current={pathname==="/"?"page":undefined}><Home size={20} strokeWidth={1.9}/>Home</Link>
    <Link href="/shop" className={pathname.startsWith("/shop")||pathname.startsWith("/product")?"active":""} aria-current={pathname.startsWith("/shop")?"page":undefined}><StoreIcon size={20} strokeWidth={1.9}/>Shop</Link>
    <button onClick={()=>setPanel("stores")} aria-haspopup="dialog"><MapPin size={20} strokeWidth={1.9}/>Stores</button>
    <Link href="/wishlist" className={pathname.startsWith("/wishlist")?"active":""} aria-current={pathname.startsWith("/wishlist")?"page":undefined}><span className="bnbag"><Heart size={20} strokeWidth={1.9} fill={wish.length?"currentColor":"none"}/>{wish.length>0&&<motion.i key={wish.length} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{wish.length}</motion.i>}</span>Wishlist</Link>
    <button data-bag-target onClick={()=>setPanel("cart")} className={pathname.startsWith("/checkout")?"active":""}><span className="bnbag"><motion.span key={"b"+bagPulse} className="bagicon" animate={bagPulse?{rotate:[0,-16,13,-8,0],scale:[1,1.35,1.15,1]}:{}} transition={{duration:.55}}><ShoppingBag size={20} strokeWidth={1.9}/></motion.span>{bagPulse>0&&<motion.span key={"bc"+bagPulse} className="bagcheck" initial={{scale:0,opacity:0}} animate={{scale:[0,1.3,1],opacity:[0,1,0]}} transition={{duration:.9}}><Check size={11} strokeWidth={3}/></motion.span>}{count>0&&<motion.i key={count} initial={{scale:.4}} animate={{scale:[.4,1.4,1]}}>{count}</motion.i>}</span>Cart</button>
-  </motion.nav>
+  </motion.nav>}
   <AnimatePresence>{pack&&<React.Fragment key={pack.id}>
    {/* product lifts, arcs over the bag mouth, drops inside */}
    <motion.span className="packfly" aria-hidden="true"
@@ -219,7 +221,8 @@ export default function Store({children}:{children:React.ReactNode}){
     {[0,1,2,3,4].map(i=><motion.i key={i} className="packbag-spark" style={{left:`${14+i*18}%`}} initial={{opacity:0,y:0,scale:.4}} animate={{opacity:[0,1,0],y:-34-i*5,scale:[.4,1,.5]}} transition={{delay:1.02+i*.045,duration:.5}}/>)}
    </motion.div>
   </React.Fragment>}</AnimatePresence>
-  <a className="wafloat" href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={24} strokeWidth={1.9}/></a>
+  <Chatbot lang={lang} onStores={()=>setPanel("stores")} onQuiz={()=>setPanel("quiz")}/>
+  <a className="wafloat" href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp"><img src="/assets/pay/whatsapp.svg" alt="" width={28} height={28}/></a>
   <AnimatePresence>{msg&&<motion.div className="toast" role="status" initial={{opacity:0,x:"-50%",y:26,scale:.94}} animate={{opacity:1,x:"-50%",y:0,scale:1}} exit={{opacity:0,x:"-50%",y:16,scale:.96}} transition={{type:"spring",stiffness:380,damping:28}}>{msg}</motion.div>}</AnimatePresence>
   <AnimatePresence>
   {panel&&<motion.div key="overlay" className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.22,ease:"easeOut"}} onClick={()=>setPanel(null)}/>}
