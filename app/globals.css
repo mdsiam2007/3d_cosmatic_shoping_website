@@ -1778,3 +1778,18 @@ html.mq-hidden .marquee-track{animation-play-state:paused!important}
 /* Hero: transform-only floats get their own layer; big-image Ken Burns off on mobile */
 .hero2-badge,.hero2-card{will-change:transform}
 @media(max-width:860px){.hero2-arch img{animation:none}}
+
+/* --- Md 2026-12-27: routine connector vertical on mobile + no white overscroll --- */
+html{background:#fdf8f2}
+footer.site{box-shadow:0 60vh 0 60vh #38060f;margin-top:40px}
+main{padding-bottom:8px}
+@media(max-width:680px){
+ .routinegrid{row-gap:34px}
+ .connector{top:calc(100% + 3px);right:auto;left:50%;transform:translateX(-50%);width:3px;height:26px;overflow:visible}
+ .connector i{width:100%;height:45%;animation:connectorFlowY 1.7s ease-in-out infinite}
+ .connector:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--gold)}
+ footer.site{margin-top:28px}
+ .copy{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+@keyframes connectorFlowY{0%{transform:translateY(-110%)}100%{transform:translateY(240%)}}
+@media(prefers-reduced-motion:reduce){.connector i{animation:none!important}}
