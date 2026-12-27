@@ -6,6 +6,8 @@ import {useStore,ProductCard,Reveal,CountUp} from "@/components/Store";
 import {ShieldCheck,Truck,Headset,Play,X,PackageCheck,ScanSearch,Store as StoreIcon,Phone,Gift,Crown,Mail,Truck as TruckIcon,MessageCircle,ArrowLeftRight,ArrowRight,Check,MapPin,ScanFace,Sparkles,Sun,Heart} from "lucide-react";
 
 const WA="https://wa.me/8801716400425";
+/* Brand wordmark styles for marquee — typographic, brand-flavoured, no fake logo files */
+const BRAND_STYLE:Record<string,string>={"Charlotte Tilbury":"bm-serif","Huda Beauty":"bm-caps","Rare Beauty":"bm-italic","Dior":"bm-luxe","e.l.f.":"bm-sans","NYX":"bm-black","Sheglam":"bm-italic","Maybelline":"bm-caps","CeraVe":"bm-sans","COSRX":"bm-black","The Ordinary":"bm-mono","Anua":"bm-italic","Medicube":"bm-sans","Beauty of Joseon":"bm-serif","Fenty Beauty":"bm-caps","Bobbi Brown":"bm-serif","NARS":"bm-luxe","YSL":"bm-luxe","Kiko Milano":"bm-italic","Haus Labs":"bm-black"};
 const wordV={hidden:{opacity:0,y:44,rotateX:55},show:(i:number)=>({opacity:1,y:0,rotateX:0,transition:{delay:.12+i*.13,duration:.72,ease:[.2,.8,.25,1] as const}})};
 export default function Home(){
  const s=useStore();const reduce=useReducedMotion();const [par,setPar]=useState({x:0,y:0});const [reel,setReel]=useState<any>(null);
@@ -61,7 +63,10 @@ export default function Home(){
    <span className="trust-stat"><b><CountUp to={2014}/></b><small>trusted since</small></span>
    <span className="trust-stat"><b>COD</b><small>cash on delivery</small></span>
   </motion.section>
-  <div className="marquee" aria-label="Brands we carry"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i}>{b}<i/></span>)}</div></div>
+  <div className="marquee" aria-label="Brands we carry">
+   <p className="marquee-label"><Sparkles size={13}/> Brands we carry <Sparkles size={13}/></p>
+   <div className="marquee-viewport"><div className="marquee-track">{[...BRANDS,...BRANDS].map((b,i)=><span key={i} className={"brandmark "+(BRAND_STYLE[b]||"bm-serif")} aria-hidden={i>=BRANDS.length}>{b}<i/></span>)}</div></div>
+  </div>
 
   {/* RECENTLY VIEWED */}
   <Reveal><section className="block"><div className="panel grid recent">
@@ -246,7 +251,7 @@ function ShadeFinder(){
    <motion.span className="sf-thumb" animate={{left:`${(depth+.5)/6*100}%`,backgroundColor:SHADES[depth].hex}} transition={{type:"spring",stiffness:260,damping:24}} aria-hidden="true"/>
    <div className="sf-orbs">
     {SHADES.map((sh,i)=><button key={sh.name} role="radio" aria-checked={depth===i} className={"sf-orb"+(depth===i?" on":"")} onClick={()=>s.setShade(i)} aria-label={sh.name}>
-     <motion.i style={{background:`radial-gradient(circle at 32% 28%,#ffffff88,transparent 46%),${sh.hex}`}} animate={{scale:depth===i?1.22:1}} transition={{type:"spring",stiffness:320,damping:20}}/>
+     <motion.i style={{background:`radial-gradient(circle at 32% 28%,#ffffff88,transparent 46%),${sh.hex}`}} animate={{scale:depth===i?1.04:1}} transition={{type:"spring",stiffness:320,damping:20}}/>
      <span>{sh.name}</span>{depth===i&&<Check size={13} className="sf-orbcheck"/>}
     </button>)}
    </div>
