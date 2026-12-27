@@ -1980,3 +1980,20 @@ header.site{top:calc(10px + var(--sat));margin-top:calc(10px + var(--sat))}
 .cr-next{max-width:62%;margin:0 auto}
 @media(max-width:680px){.cr-lip{left:31%;top:62%}.cr-next{max-width:100%}}
 @media(max-width:400px){.cr-lip{left:31%}}
+
+/* Cap Reveal corrections 2026-12-27: one lipstick, empty hand, tight cap, glossy base, clean phone end */
+.cr-lip{left:69.6%;top:13.7%}
+.cr-lip-closed{top:11.3%}
+.cr-lip-cap{top:11%}
+.cr-sticky .hero2-arch img{animation:none}
+.cr-arch-hand{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 16%;pointer-events:none}
+.cr-trust-mobile{display:none}
+@media(max-width:680px){
+ .cr-lip{left:31.3%;top:56.8%}
+ .cr-arch-hand{object-position:28% 12%}
+ .cr-next{display:none}
+ .cr-trust{display:none}
+ .cr-trust-mobile{display:block;margin:6px 0 18px}
+ .cr-trust-mobile .trust-services{margin:0 0 10px}
+ .cr-trust-mobile .trust-statsbar{margin:0}
+}
